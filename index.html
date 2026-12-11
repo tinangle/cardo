@@ -430,7 +430,7 @@
   <script>
     const CARD_DB = {
       "updated_at": "2026-12",
-      "built_at": "2026-12-11T23:30:00+08:00",
+      "built_at": "2026-12-12T01:08:00+08:00",
       "cards_rules": [
         {
           "id": "ep01",
@@ -1548,7 +1548,7 @@
         {
           "id": "c11",
           "bank": "玉山銀行",
-          "card_name": "玉山 UBear 卡（網購／指定行動支付）",
+          "card_name": "玉山 UBear 卡（國內外網購／Epic／行動支付 3%）",
           "card_type": "信用卡",
           "category": "網購",
           "only_specific": false,
@@ -1563,7 +1563,13 @@
             "LINE Pay",
             "街口",
             "街口支付",
-            "全支付"
+            "全支付",
+            "Epic",
+            "Epic Games",
+            "Epic Games Store",
+            "海外網購",
+            "線上刷卡",
+            "數位遊戲"
           ],
           "rate_num": 3,
           "rate_text": "3% 現金回饋（一般消費含歐洲實體 1% 無上限）",
@@ -1572,8 +1578,8 @@
             "無腦刷",
             "需帳戶自動扣繳"
           ],
-          "eligible_scope": "國內外一般網路消費、APP綁卡及 LINE Pay／街口／全支付等行動支付（須帳單e化+玉山自扣）。",
-          "excluded_note": "實體門市感應Apple/Google Pay不算網購；排除超商、全聯/大全聯、繳費與保費；採逐筆無條件捨去。",
+          "eligible_scope": "國內外不限通路網路消費（含 Epic Games Store、momo、蝦皮、海外線上刷卡）與指定行動支付享 3% 現金回饋（須帳單 e 化＋玉山自扣）。",
+          "excluded_note": "注意：UBear 10% 指定娛樂影音僅含 Steam／PlayStation／Nintendo／Netflix／ChatGPT／Gemini，不含 Epic Games Store（Epic 以一般網購 3% 計；海外請款另收 1.5% 手續費）。",
           "end_date": "2027/02/28",
           "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
           "scope_type": "general",
@@ -1595,14 +1601,72 @@
             "全支付"
           ],
           "short_label": "玉山 UBear",
-          "region_scope": "domestic",
+          "region_scope": "both",
           "is_high_barrier": false,
           "accepted_by_payment": [
             "physical_card",
             "line_pay",
             "jkopay",
             "pxpay_plus"
-          ]
+          ],
+          "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
+          "fx_fee_exempt": false
+        },
+        {
+          "id": "c11_sub",
+          "bank": "玉山銀行",
+          "card_name": "玉山 UBear 卡（指定娛樂影音：Steam／PSN／Nintendo 10%）",
+          "card_type": "信用卡",
+          "category": "網購",
+          "scope_type": "merchant_only",
+          "region_scope": "both",
+          "keywords": [
+            "Steam",
+            "Nintendo",
+            "eShop",
+            "Switch",
+            "PlayStation",
+            "PSN",
+            "PS Store",
+            "Netflix",
+            "ChatGPT",
+            "Gemini"
+          ],
+          "rate_num": 10,
+          "rate_text": "指定娛樂／影音數位訂閱平台 10% 現金回饋（每期上限 $100，約刷 $1,000，至 2027/2/28）",
+          "min_spend": "無低消（須帳單 e 化＋玉山自扣）",
+          "min_spend_per_tx_num": 0,
+          "per_tx_cap_spend": "無單筆上限",
+          "per_tx_cap_num": 0,
+          "monthly_cap_spend": "每期最高刷 $1,000（上限 $100，超過不計一般 1%）",
+          "monthly_cap_num": 1000,
+          "eligible_scope": "限指定數位訂閱與遊戲平台：Steam、Nintendo、PlayStation、Netflix、ChatGPT、Gemini（至 2027/2/28）。",
+          "excluded_note": "不含 Epic Games Store、Xbox、Battle.net；此類消費不列入一般 1% 計算，海外請款另收 1.5% 手續費。",
+          "condition_tags": [
+            "無腦刷",
+            "免登錄",
+            "免切換",
+            "需帳戶自動扣繳"
+          ],
+          "best_path": "於 Steam／PlayStation／Nintendo 官網或主機商店直接線上刷 UBear 卡",
+          "path_type": "direct",
+          "small_payment_ok": false,
+          "small_payment_bypass": false,
+          "is_limited_promo": false,
+          "is_high_barrier": false,
+          "accepted_by_payment": [
+            "physical_card"
+          ],
+          "stack_layer": "funding",
+          "funding_type": "credit_card",
+          "stack_wallet": "",
+          "stack_wallets": [],
+          "short_label": "玉山 UBear 10%",
+          "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
+          "fx_fee_exempt": false,
+          "end_date": "2027/02/28",
+          "source_url": "https://www.cardu.com.tw/message/detail.php?48369",
+          "updated_at": "2026-12-12T01:08:00+08:00"
         },
         {
           "id": "c11_hsr",
@@ -2791,7 +2855,13 @@
             "MOS",
             "拿坡里",
             "必勝客",
-            "Pizza Hut"
+            "Pizza Hut",
+            "Nintendo",
+            "eShop",
+            "Switch",
+            "PlayStation",
+            "PSN",
+            "PS Store"
           ],
           "rate_num": 10,
           "rate_text": "10% 現金積點（僅限 40+ 指定精選：遊戲／影音／外送／速食／蝦皮淘寶）",
@@ -2819,12 +2889,10 @@
           "stack_wallet": "",
           "stack_wallets": [],
           "short_label": "星展傳說對決聯名卡",
-          "region_scope": "domestic",
+          "region_scope": "both",
           "is_high_barrier": false,
           "accepted_by_payment": [
-            "physical_card",
-            "google_pay",
-            "samsung_pay"
+            "physical_card"
           ]
         },
         {
@@ -3984,7 +4052,16 @@
             "iHerb",
             "Agoda",
             "Klook",
-            "Trip.com"
+            "Trip.com",
+            "PlayStation",
+            "PSN",
+            "PS Store",
+            "Nintendo",
+            "eShop",
+            "Switch",
+            "Xbox",
+            "Battle.net",
+            "Blizzard"
           ],
           "rate_num": 6,
           "rate_text": "天天 6% 現金回饋（免登錄、免自扣）",
@@ -4012,9 +4089,7 @@
           "region_scope": "both",
           "is_high_barrier": false,
           "accepted_by_payment": [
-            "physical_card",
-            "google_pay",
-            "samsung_pay"
+            "physical_card"
           ]
         },
         {
@@ -9039,6 +9114,59 @@
           "end_date": "2026/12/31",
           "source_url": "https://dealradar.tw/deals/U317f5335",
           "updated_at": "2026-12-11T23:30:00+08:00"
+        },
+        {
+          "id": "c55_game",
+          "bank": "合作金庫",
+          "card_name": "合庫卡納赫拉聯名卡（指定遊戲影音：Steam／Nintendo／PSN 11%）",
+          "card_type": "信用卡",
+          "category": "網購",
+          "only_specific": true,
+          "keywords": [
+            "Steam",
+            "Nintendo",
+            "eShop",
+            "Switch",
+            "PlayStation",
+            "PSN",
+            "Netflix",
+            "Spotify",
+            "YouTube",
+            "Disney+"
+          ],
+          "rate_num": 11,
+          "rate_text": "6 大行動支付／綠能／遊戲影音 11% 現金（國內外一般 1% 無上限）",
+          "monthly_cap_spend": "每期最高刷 $1,000（加碼上限 $100）",
+          "condition_tags": [
+            "限指定支付"
+          ],
+          "eligible_scope": "指定遊戲平台（Steam／Nintendo／PlayStation 等）與串流影音線上刷卡享 11%（須當期一般消費滿 $2,999，加碼上限 $100）。",
+          "excluded_note": "不含台灣高鐵與一般國內實體刷卡；當期一般消費須入帳滿 $2,999。",
+          "end_date": "2026/12/31",
+          "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/kanahei",
+          "scope_type": "merchant_only",
+          "small_payment_ok": false,
+          "small_payment_bypass": true,
+          "best_path": "LINE Pay／街口支付／悠遊付／台灣Pay → 綁定合庫卡納赫拉（環保綠，須當期滿 2,999 元）",
+          "path_type": "bypass",
+          "min_spend": "當期一般消費滿 $2,999",
+          "min_spend_per_tx_num": 0,
+          "per_tx_cap_spend": "無單筆上限",
+          "per_tx_cap_num": 0,
+          "monthly_cap_num": 1000,
+          "stack_layer": "funding",
+          "funding_type": "credit_card",
+          "stack_wallet": "",
+          "stack_wallets": [],
+          "short_label": "合庫卡納赫拉",
+          "region_scope": "both",
+          "is_high_barrier": false,
+          "accepted_by_payment": [
+            "physical_card"
+          ],
+          "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
+          "fx_fee_exempt": false,
+          "updated_at": "2026-12-12T01:08:00+08:00"
         }
       ],
       "monthly_calendar": [
@@ -10202,6 +10330,16 @@
         include_mobile_payment_general: true,
         region: "domestic",
         note: "支援實體卡、Google Pay／Samsung Pay、LINE Pay、街口支付、台灣 Pay。💡 若門市位於百貨商場內，可改看對應百貨錢包（skm pay／Breeze Pay／HAPPY GO Pay）。"
+      },
+      {
+        key: "digital_gaming",
+        label: "數位遊戲平台（海外線上刷卡）",
+        match: ["epic", "epic games", "epic store", "epic games store", "steam", "playstation", "psn", "ps store", "nintendo", "eshop", "switch", "xbox", "battle.net"],
+        supported_payments: ["physical_card"],
+        expanded_tags: ["數位遊戲", "海外網購", "網購"],
+        is_online: true,
+        region: "overseas",
+        note: "僅限線上刷卡（信用卡／簽帳金融卡），屬海外請款（可能收 1.5% 海外手續費），已嚴格排除台灣實體掃碼電支與實體餐廳活動。"
       }
     ];
 
@@ -10209,7 +10347,7 @@
       "海外", "國外", "外幣", "出國", "旅遊", "日本", "日幣", "日圓", "東京", "大阪", "沖繩", "京都", "北海道",
       "韓國", "韓幣", "首爾", "泰國", "泰銖", "曼谷", "歐洲", "歐元", "英國", "英鎊", "美國", "美元", "美金",
       "新加坡", "香港", "澳洲", "agoda", "booking", "klook", "kkday", "amazon", "iherb", "淘寶", "天貓",
-      "航空", "機票", "訂房", "paypay", "zeropay", "suica", "icoca"
+      "航空", "機票", "訂房", "paypay", "zeropay", "suica", "icoca", "epic", "steam", "playstation", "psn", "nintendo", "eshop", "xbox", "battle.net"
     ];
 
     function isOverseasQuery(qLower) {
@@ -10229,10 +10367,36 @@
       return accepted.some(p => supported.includes(p));
     }
 
+    function getGeneralFallbackRules(isOverseas, isOnline) {
+      const allRules = getMergedDatabaseRules();
+      return allRules.filter(r => {
+        if (!r || r.is_secret) return false;
+        if (isMerchantOnly(r)) return false;
+        if (r.category === "實體餐廳" || r.category === "繳費電信保費" || r.category === "超商") return false;
+        if (r.stack_layer === "platform") return false;
+        if (state.hideHighBarrier && r.is_high_barrier) return false;
+        if (state.easyOnly && !isEasyRule(r)) return false;
+        const amt = Number(state.amount) || 0;
+        if (amt > 0 && (Number(r.min_spend_per_tx_num) || 0) > amt) return false;
+        if (isOnline && !(r.accepted_by_payment || []).includes("physical_card")) return false;
+        if (isOverseas) {
+          if (r.region_scope === "domestic") return false;
+          if (isOnline && /(當地實體|日韓泰新美歐實體|日本實體|海外實體一般|海外實體與)/.test(r.card_name || "")) return false;
+          return r.category === "旅遊海外" || r.category === "網購" || r.category === "國內一般";
+        }
+        return r.region_scope !== "overseas" && r.category === "國內一般";
+      });
+    }
+
     function applyGlobalSafetyFilters(rulesList, rawQuery, opts) {
       const qLower = String(rawQuery || "").trim().toLowerCase();
       const profile = (opts && opts.paymentProfile) || detectMerchantPaymentProfile(qLower);
       const isOverseas = (opts && typeof opts.isOverseas === "boolean") ? opts.isOverseas : isOverseasQuery(qLower);
+      const isOnline = Boolean((opts && opts.isOnline) || (profile && profile.is_online));
+      const allowedPayments = (opts && Array.isArray(opts.allowedPayments) && opts.allowedPayments.length > 0)
+        ? opts.allowedPayments
+        : (profile ? profile.supported_payments : null);
+      const strictMerchantBrand = Boolean(opts && opts.strictMerchantBrand);
       const hideHighBarrier = state.hideHighBarrier;
       const amt = Number(state.amount) || 0;
 
@@ -10241,11 +10405,21 @@
         if (r.is_secret) return true;
         // 1. Domestic vs Overseas hard boundary
         if (qLower && !isOverseas && r.region_scope === "overseas") return false;
-        // 2. Channel payment-support filter
-        if (profile && !isPaymentCompatibleWithProfile(r, profile)) return false;
-        // 3. High-barrier toggle (>= $10,000 or top-N ranking)
+        if (qLower && isOverseas && isOnline && r.region_scope === "domestic") return false;
+        // 2. Online-only filter: block physical restaurant & in-store-only QR promos
+        if (isOnline && (r.category === "實體餐廳" || r.category === "超商" || /(當地實體|日韓泰新美歐實體|日本實體|海外實體一般|海外實體與)/.test(r.card_name || ""))) return false;
+        // 3. Channel payment-support filter
+        if (allowedPayments) {
+          const accepted = Array.isArray(r.accepted_by_payment) && r.accepted_by_payment.length > 0
+            ? r.accepted_by_payment
+            : ["physical_card", "google_pay", "samsung_pay"];
+          if (!accepted.some(p => allowedPayments.includes(p))) return false;
+        }
+        // 4. Exclude merchant_only unless rule explicitly matches query brand
+        if (strictMerchantBrand && isMerchantOnly(r) && !ruleExplicitlyMatchesQuery(r, qLower, [])) return false;
+        // 5. High-barrier toggle (>= $10,000 or top-N ranking)
         if (hideHighBarrier && r.is_high_barrier) return false;
-        // 4. Amount below min_spend hard exclusion from Top 5
+        // 6. Amount below min_spend hard exclusion from Top 5
         if (amt > 0) {
           const minTx = Number(r.min_spend_per_tx_num) || 0;
           if (minTx > 0 && amt < minTx) return false;
@@ -10359,18 +10533,26 @@
 
       const payProfile = detectMerchantPaymentProfile(qLower);
       if (payProfile) {
+        const isOverseasProf = payProfile.region === "overseas";
+        const isOnlineProf = Boolean(payProfile.is_online);
         const matched = activeRules.filter(r => {
-          if (r.region_scope === "overseas") return false;
+          if (!isOverseasProf && r.region_scope === "overseas") return false;
+          if (isOverseasProf && r.region_scope === "domestic") return false;
+          if (isOnlineProf && (r.category === "實體餐廳" || r.category === "超商" || r.category === "量販百貨")) return false;
           if (r.category === "繳費電信保費") return false;
           if (!isPaymentCompatibleWithProfile(r, payProfile)) return false;
           const kws = (r.keywords || []).map(k => String(k).toLowerCase());
           const nameLower = String(r.card_name || "").toLowerCase();
           if (isMerchantOnly(r)) {
-            // For sports_apparel, only match merchant_only rules that match the user's ACTUAL query (e.g. 摩曼頓 matches 摩曼頓, NOT 迪卡儂!)
-            if (payProfile.key === "sports_apparel") {
+            if (payProfile.key === "sports_apparel" || payProfile.key === "digital_gaming") {
               return ruleExplicitlyMatchesQuery(r, qLower, []);
             }
             return payProfile.match.some(m => kws.some(k => k === m || k.includes(m)) || nameLower.includes(m));
+          }
+          if (isOverseasProf) {
+            // Exclude physical-store-only overseas cards (like 日韓實體商店 5%) when buying online!
+            if (isOnlineProf && /(當地實體|日韓泰新美歐實體|日本實體|海外實體一般|海外實體與)/.test(r.card_name || "")) return false;
+            return r.category === "旅遊海外" || r.category === "網購";
           }
           if (payProfile.include_mobile_payment_general && r.category === "行動支付") return true;
           if (payProfile.expanded_tags.some(t => kws.some(k => k === t.toLowerCase()) || nameLower.includes(t.toLowerCase()))) return true;
@@ -10944,8 +11126,26 @@
 
         const allDbRulesForStack = getMergedDatabaseRules();
         if (state.easyOnly) picks = picks.filter(x => isEasyRule(x.rule));
-        const safeAiIds = new Set(applyGlobalSafetyFilters(picks.map(x => x.rule), state.query, {}).map(r => r.id));
+        const aiSafetyOpts = {
+          isOverseas: Boolean(state.aiResult.isOverseas || isOverseasQuery(state.query.trim().toLowerCase())),
+          isOnline: Boolean(state.aiResult.isOnline),
+          allowedPayments: Array.isArray(state.aiResult.allowedPayments) && state.aiResult.allowedPayments.length > 0 ? state.aiResult.allowedPayments : null,
+          strictMerchantBrand: true
+        };
+        const safeAiIds = new Set(applyGlobalSafetyFilters(picks.map(x => x.rule), state.query, aiSafetyOpts).map(r => r.id));
         picks = picks.filter(x => safeAiIds.has(x.rule.id));
+
+        // Never fall back to unrelated high-rate promos (like 悠遊付指定餐廳 13%)!
+        if (picks.length === 0 && !state.aiResult.isExcluded) {
+          const fallbackRules = getGeneralFallbackRules(aiSafetyOpts.isOverseas, aiSafetyOpts.isOnline);
+          picks = fallbackRules.map(r => ({
+            rule: r,
+            reason: aiSafetyOpts.isOverseas ? "保底海外／網購一般消費推薦（已排除限定餐廳與不支援電支）" : "保底國內一般無腦刷推薦（已排除限定活動）",
+            bestPath: r.best_path || "",
+            pathType: r.path_type || "direct"
+          }));
+        }
+
         picks = picks.map(x => {
           const stacked = applyAutoStacking([x.rule], allDbRulesForStack, state.easyOnly, state.amount)[0];
           return { ...x, rule: stacked, bestPath: stacked.is_stacked ? stacked.best_path : x.bestPath };
@@ -11047,34 +11247,40 @@
       aiAnalysisBanner.innerHTML = `<div class="flex items-center gap-2 font-semibold text-indigo-900"><span class="ai-spinner"></span><span>AI 正在比對 51 張卡、NCCC 小額風險與排除條款...</span></div>`;
 
       const activeDbRules = getMergedDatabaseRules();
-      const compactRules = activeDbRules.map(r => ({
-        id: r.id,
-        bank: r.bank,
-        card_name: r.card_name,
-        category: r.category,
-        rate_num: r.rate_num,
-        scope_type: r.scope_type || "general",
-        region_scope: r.region_scope || "domestic",
-        small_payment_ok: Boolean(r.small_payment_ok),
-        min_spend: r.min_spend || "無低消",
-        stack_wallet: r.stack_wallet || ""
-      }));
+      const aiIdToRule = new Map();
+      const compactRules = activeDbRules.map((r, idx) => {
+        const shortId = "r" + (idx + 1);
+        aiIdToRule.set(shortId, r);
+        aiIdToRule.set(r.id.toLowerCase(), r);
+        return {
+          id: shortId,
+          bank: r.bank,
+          card_name: r.card_name,
+          category: r.category,
+          rate_num: r.rate_num,
+          scope_type: r.scope_type || "general",
+          region_scope: r.region_scope || "domestic",
+          small_payment_ok: Boolean(r.small_payment_ok),
+          min_spend: r.min_spend || "無低消",
+          stack_wallet: r.stack_wallet || ""
+        };
+      });
 
-      const compactTricks = state.secretTricks.map(t => ({
-        id: t.id, is_secret_trick: true, keywords: t.keywords, card_name: t.card_name, path: t.path, rate_num: t.rate_num, note: t.note
-      }));
+      const compactTricks = state.secretTricks.map((t, idx) => {
+        const shortId = "t" + (idx + 1);
+        aiIdToRule.set(shortId, trickToRule(t));
+        aiIdToRule.set(t.id.toLowerCase(), trickToRule(t));
+        return { id: shortId, keywords: t.keywords, card_name: t.card_name, path: t.path, rate_num: t.rate_num };
+      });
 
       const prompt = [
         "你是台灣信用卡與行動支付理財專家。使用者輸入：「" + q + "」" + (state.amount > 0 ? "（消費金額：NT$" + state.amount + "）" : "") + "。",
-        "1. 先判斷 is_excluded_category（水電瓦斯/稅費/學費/保費/超商代收/全聯/醫療）與 is_small_payment_risk（手搖飲/速食/早餐小吃/連鎖咖啡 NCCC 小額支付）。",
-        "2. is_excluded_category=true 時嚴禁選國內一般卡充數；is_small_payment_risk=true 時嚴禁選 small_payment_ok=false 且 small_payment_bypass=false 的直刷卡。",
-        "3. 泛用大類詞（海外/餐廳/網購/百貨/超商）嚴禁選 scope_type=merchant_only；子情境須階層向上展開納入上位 general 卡。",
-        "4. 重要：使用者不使用 Apple Pay（僅使用 Google Pay／Samsung Pay 與台灣各電支／百貨／超商錢包），嚴禁推薦 Apple Pay！",
-        "5. 嚴格過濾通路實際支援支付方式：台灣高鐵僅支援實體卡/Google Pay/Samsung Pay/悠遊卡自由座感應，嚴禁推薦僅限 LINE Pay/街口/悠遊付/台灣Pay 的卡（如合庫卡納赫拉 11%）；台鐵才支援 9 大掃碼電支。",
-        "6. 國內消費（如高鐵/台鐵/國內餐廳/超商）嚴禁推薦 region_scope=overseas 的海外專屬卡（如永豐幣倍卡 6%）；星展 eco 卡高鐵僅 1% 一般消費；若金額低於 min_spend 或屬萬元排名活動（is_high_barrier=true）嚴禁排入前 5 名。",
-        "7. 嚴禁因為 excluded_note（排除提醒，例如「2027年起高鐵升等停辦」）出現查詢關鍵字而將該卡納入 picks；excluded_note 僅能作為排除條件，絕不可作為命中依據！",
-        "8. 同時思考直刷與超商/百貨錢包/電支雙重疊加組合技，優先納入符合的 secret_tricks，每筆皆寫出精簡 best_path。",
-        "只回傳純 JSON：{\"is_excluded_category\":false,\"excluded_category_label\":\"無\",\"is_small_payment_risk\":false,\"analysis\":\"一句話說明\",\"intermediary_channels\":[],\"picks\":[{\"id\":\"id\",\"path_type\":\"secret|direct|bypass\",\"best_path\":\"路徑\",\"reason\":\"原因\"}]}。",
+        "1. 判斷業態 inferred_category、is_online（是否為線上消費）、is_overseas（是否為海外／外幣請款，如 Epic Games Store/Steam/PSN/Nintendo/Amazon 等皆為 true）、allowed_payments（僅限實際支援的支付代碼：physical_card, google_pay, samsung_pay, easycard_autoload, line_pay, jkopay, easywallet, pxpay_plus, pluspay, icash_pay, taiwan_pay）。",
+        "2. 線上海外平台（如 Epic Games Store）allowed_payments 僅為 [\"physical_card\"]，嚴禁選實體餐廳、台灣實體掃碼電支（悠遊付/街口/全支付等）或未點名該品牌的 merchant_only 卡！",
+        "3. 台灣高鐵僅支援 physical_card/google_pay/samsung_pay/easycard_autoload；使用者不使用 Apple Pay，嚴禁推薦 Apple Pay。",
+        "4. 國內消費嚴禁選 region_scope=overseas 的卡；未達 min_spend 或萬元排名活動嚴禁選入；絕不可因排除提醒文字選卡。",
+        "5. 只回傳純 JSON（matched_ids 嚴格填上方清單中的短 id，如 \"r12\"，依推薦排序給 5～8 個）：",
+        "{\"summary\":\"一句話說明\",\"inferred_category\":\"分類\",\"is_online\":false,\"is_overseas\":false,\"allowed_payments\":[\"physical_card\"],\"is_excluded_category\":false,\"excluded_category_label\":\"無\",\"is_small_payment_risk\":false,\"intermediary_channels\":[],\"matched_ids\":[\"r1\",\"r2\"]}",
         "secret_tricks：" + JSON.stringify(compactTricks),
         "cards_rules：" + JSON.stringify(compactRules)
       ].join("\n");
@@ -11190,30 +11396,44 @@
         const effectiveExcluded = Boolean(parsed.is_excluded_category) || localExcluded.isExcluded;
         const effectiveNcccRisk = Boolean(parsed.is_small_payment_risk) || localNccc.isRisk;
 
+        const rawIds = Array.isArray(parsed.matched_ids) ? parsed.matched_ids : [];
         const rawPicks = Array.isArray(parsed.picks) ? parsed.picks : [];
+        const normalizedItems = rawIds.length > 0
+          ? rawIds.map(id => ({ id: String(id || "").trim() }))
+          : rawPicks;
+
+        const aiIsOnline = Boolean(parsed.is_online);
+        const aiIsOverseas = Boolean(parsed.is_overseas || isOverseasQuery(q.toLowerCase()));
+        const aiAllowedPayments = Array.isArray(parsed.allowed_payments) ? parsed.allowed_payments : [];
+        const inferredCat = String(parsed.inferred_category || "").trim();
+
         const seen = new Set();
         const resolvedPicks = [];
 
         for (const tRule of matchSecretTricks(q)) {
           seen.add(tRule.id);
-          const aiMatch = rawPicks.find(p => String(p.id || "").toLowerCase() === tRule.id.toLowerCase());
-          resolvedPicks.push({ id: tRule.id, path_type: "secret", best_path: (aiMatch && aiMatch.best_path) || tRule.best_path, reason: (aiMatch && aiMatch.reason) || "個人實測私藏神技優先納入。" });
+          resolvedPicks.push({ id: tRule.id, path_type: "secret", best_path: tRule.best_path, reason: "個人實測私藏神技優先納入。" });
         }
-        for (const p of rawPicks) {
-          const rule = matchPickToRule(p);
+        for (const p of normalizedItems) {
+          const shortKey = String((p && (p.id || p.rule_id)) || "").trim().toLowerCase();
+          const rule = aiIdToRule.get(shortKey) || matchPickToRule(p);
           if (!rule || seen.has(rule.id)) continue;
-          const pType = String(p.path_type || (rule.is_secret ? "secret" : "direct")).toLowerCase();
+          const pType = String(p.path_type || (rule.is_secret ? "secret" : (rule.path_type || "direct"))).toLowerCase();
           if (BROAD_CATEGORY_MAP[q] && isMerchantOnly(rule) && !rule.is_secret) continue;
+          if (!rule.is_secret && isMerchantOnly(rule) && !ruleExplicitlyMatchesQuery(rule, q.toLowerCase(), [])) continue;
           if (effectiveNcccRisk && !rule.is_secret && !rule.small_payment_ok && !rule.small_payment_bypass && !(isMerchantOnly(rule) && ruleExplicitlyMatchesQuery(rule, q.toLowerCase(), []))) continue;
           if (effectiveExcluded && !rule.is_secret) {
             if (rule.category === "國內一般" && pType !== "bypass") continue;
             if (localExcluded.isExcluded && pType === "direct" && isRuleBlockedByFirewall(rule, localExcluded, q)) continue;
           }
           seen.add(rule.id);
-          resolvedPicks.push({ id: rule.id, path_type: pType, best_path: p.best_path || rule.best_path || "", reason: p.reason || "符合此消費情境" });
+          resolvedPicks.push({
+            id: rule.id,
+            path_type: pType,
+            best_path: p.best_path || rule.best_path || "",
+            reason: p.reason || (inferredCat ? ("符合【" + inferredCat + "】消費情境") : "符合此消費情境")
+          });
         }
-
-        if (!effectiveExcluded && resolvedPicks.length === 0) throw new Error("AI 未回傳有效卡片，已切回本機引擎。");
 
         state.aiResult = {
           query: q,
@@ -11222,7 +11442,10 @@
           intermediaryChannels: Array.isArray(parsed.intermediary_channels) && parsed.intermediary_channels.length > 0 ? parsed.intermediary_channels : localExcluded.intermediaries,
           isSmallPaymentRisk: effectiveNcccRisk,
           ncccLabel: localNccc.label || "小額支付高風險店家",
-          analysis: (parsed.analysis || "已完成雙路徑判讀") + "（" + state.workingModel + "）",
+          isOnline: aiIsOnline,
+          isOverseas: aiIsOverseas,
+          allowedPayments: aiAllowedPayments,
+          analysis: ((parsed.summary || parsed.analysis || "已完成 AI 情境判讀") + (inferredCat ? "｜業態：" + inferredCat : "") + "（" + state.workingModel + "）"),
           picks: resolvedPicks
         };
         renderSearchResults();
