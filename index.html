@@ -166,6 +166,15 @@
               <span class="text-xs font-semibold text-slate-700">隱藏已過期</span>
             </label>
 
+            <label for="todayOnlyToggle" class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <span class="relative inline-block w-9 h-5">
+                <input id="todayOnlyToggle" type="checkbox" checked class="sr-only peer">
+                <span class="block w-9 h-5 bg-slate-300 rounded-full peer-checked:bg-sky-600 transition-colors"></span>
+                <span class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4"></span>
+              </span>
+              <span id="todayOnlyLabel" class="text-xs font-semibold text-sky-900">📅 只看今天可用</span>
+            </label>
+
             <label for="hideHighBarrierToggle" class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <span class="relative inline-block w-9 h-5">
                 <input id="hideHighBarrierToggle" type="checkbox" checked class="sr-only peer">
@@ -430,12 +439,12 @@
   <script>
     const CARD_DB = {
   "updated_at": "2026-12",
-  "built_at": "2026-12-12T01:30:00+08:00",
+  "built_at": "2026-12-12T16:00:00+08:00",
   "cards_rules": [
     {
-      "id": "ep01",
+      "id": "ep01_base",
       "bank": "悠遊付",
-      "card_name": "悠遊付｜指定餐廳週週領券（含三商餐飲）",
+      "card_name": "悠遊付｜指定餐廳週週領券（含三商餐飲・最高 11%）",
       "card_type": "電子支付",
       "category": "實體餐廳",
       "only_specific": true,
@@ -453,8 +462,8 @@
         "聚餐",
         "悠遊付"
       ],
-      "rate_num": 13,
-      "rate_text": "週週領券 8%＋月級挑戰最高 3%＋週五會員日 2% ＝ 最高 13% 回饋金",
+      "rate_num": 11,
+      "rate_text": "週週領券 8%＋月級挑戰最高 3% ＝ 最高 11% 回饋金",
       "monthly_cap_spend": "每週限領 1 張（聚餐券滿千上限 $150）",
       "condition_tags": [
         "需登錄",
@@ -480,12 +489,72 @@
       "accepted_by_payment": [
         "easywallet"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
-      "id": "ep02",
+      "id": "ep01_fri",
       "bank": "悠遊付",
-      "card_name": "悠遊付｜月級挑戰＋週五會員日",
+      "card_name": "悠遊付｜指定餐廳週週領券＋週五會員日（含三商餐飲・最高 13%）",
+      "card_type": "電子支付",
+      "category": "實體餐廳",
+      "only_specific": true,
+      "keywords": [
+        "三商餐飲",
+        "三商集團",
+        "三商巧福",
+        "拿坡里",
+        "福勝亭",
+        "三商炸雞",
+        "品川蘭",
+        "鮮五丼",
+        "指定餐廳",
+        "日常餐飲",
+        "聚餐",
+        "悠遊付"
+      ],
+      "rate_num": 13,
+      "rate_text": "週週領券 8%＋月級挑戰最高 3%＋週五會員日 2% ＝ 週五最高 13% 回饋金",
+      "monthly_cap_spend": "每週限領 1 張（聚餐券滿千上限 $150）",
+      "condition_tags": [
+        "需登錄",
+        "限指定支付"
+      ],
+      "eligible_scope": "每週四領券，於指定日常/聚餐品牌實體門市以悠遊付錢包或銀行帳戶結帳（含三商巧福、拿坡里、福勝亭、品川蘭等，三商另享套餐加價購至2027/3/31）。",
+      "excluded_note": "不適用百貨商場內門市、非該品牌開發票門市、外送平台及他行TWQR立牌；8%券須每週四搶領。",
+      "end_date": "2026/12/31",
+      "source_url": "https://easywallet.easycard.com.tw/benefit/content.php?id=1789526598",
+      "scope_type": "merchant_only",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "單筆滿 $100",
+      "min_spend_per_tx_num": 100,
+      "per_tx_cap_spend": "單筆最高刷 $187（餐券上限 $15）",
+      "per_tx_cap_num": 187,
+      "monthly_cap_num": 1875,
+      "stack_layer": "platform",
+      "stack_wallet": "悠遊付",
+      "allowed_funding": [],
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easywallet"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "ep02_base",
+      "bank": "悠遊付",
+      "card_name": "悠遊付｜月級挑戰（白金最高 3%）",
       "card_type": "電子支付",
       "category": "行動支付",
       "only_specific": false,
@@ -498,14 +567,14 @@
         "一般消費",
         "週五"
       ],
-      "rate_num": 5,
-      "rate_text": "月級挑戰最高 3%（白金）＋週五會員日 2% ＝ 最高 5% 回饋金",
+      "rate_num": 3,
+      "rate_text": "月級挑戰天天最高 3% 回饋金（白金級 3%／黃金 2%／一般 1%）",
       "monthly_cap_spend": "每月最高刷 $10,000（白金上限 $300）",
       "condition_tags": [
         "需數位帳戶任務",
         "限指定支付"
       ],
-      "eligible_scope": "全通路可使用悠遊付之店家，以錢包或綁定銀行帳戶扣款依前月筆數/金額享銀2%/金2.5%/白金3%，週五再+2%。",
+      "eligible_scope": "悠遊付天天一般消費依會員月級享最高 3% 回饋金（白金級上限 300 元／月）。",
       "excluded_note": "月級3%限錢包或銀行帳戶扣款（綁信用卡不計月級，僅享週五2%）；週五活動至12/25。",
       "end_date": "2026/12/31",
       "source_url": "https://easywallet.easycard.com.tw/benefit/content.php?id=1790160236",
@@ -529,7 +598,66 @@
       "accepted_by_payment": [
         "easywallet"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "ep02_fri",
+      "bank": "悠遊付",
+      "card_name": "悠遊付｜月級挑戰 + 週五會員日（合計最高 5%）",
+      "card_type": "電子支付",
+      "category": "行動支付",
+      "only_specific": false,
+      "keywords": [
+        "悠遊付",
+        "行動支付",
+        "實體餐廳",
+        "小吃",
+        "飲料",
+        "一般消費",
+        "週五"
+      ],
+      "rate_num": 5,
+      "rate_text": "月級挑戰最高 3%＋週五會員日加碼 2% ＝ 週五合計最高 5% 回饋金",
+      "monthly_cap_spend": "每月最高刷 $10,000（白金上限 $300）",
+      "condition_tags": [
+        "需數位帳戶任務",
+        "限指定支付"
+      ],
+      "eligible_scope": "限每週五悠遊付一般消費：月級挑戰最高 3% 疊加週五會員日 2%（合計最高 5%）。",
+      "excluded_note": "月級3%限錢包或銀行帳戶扣款（綁信用卡不計月級，僅享週五2%）；週五活動至12/25。",
+      "end_date": "2026/12/31",
+      "source_url": "https://easywallet.easycard.com.tw/benefit/content.php?id=1790160236",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "無低消（月級須達前月筆數）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 10000,
+      "stack_layer": "funding",
+      "funding_type": "bank_account",
+      "stack_wallet": "悠遊付",
+      "stack_wallets": [
+        "悠遊付"
+      ],
+      "short_label": "悠遊付月級+週五",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easywallet"
+      ],
+      "channel_type": "both",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "ep03",
@@ -561,7 +689,7 @@
       "scope_type": "merchant_only",
       "fx_fee_exempt": true,
       "fx_fee_note": "免收 1.5% 海外手續費",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -576,7 +704,11 @@
       "accepted_by_payment": [
         "pxpay_plus"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "ep04",
@@ -606,7 +738,7 @@
       "end_date": "2027/01/03",
       "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1270",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（全電商滿 $2,000）",
       "min_spend_per_tx_num": 0,
@@ -621,30 +753,28 @@
       "accepted_by_payment": [
         "pxpay_plus"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
-      "id": "ep05",
+      "id": "ep05_fri_drugstore",
       "bank": "街口支付",
-      "card_name": "街口支付｜週週主題日＆指定品牌日",
+      "card_name": "街口支付｜週五藥妝主題日（搭華南帳戶最高 22%）",
       "card_type": "電子支付",
       "category": "指定精選特店",
       "only_specific": true,
       "keywords": [
-        "街口",
-        "街口支付",
-        "麥當勞",
-        "速食",
-        "酷澎",
+        "屈臣氏",
         "康是美",
-        "家樂福",
-        "美妝",
+        "寶雅",
         "藥妝",
-        "Klook",
-        "週三午餐"
+        "街口支付"
       ],
-      "rate_num": 18,
-      "rate_text": "週四五麥當勞最高 18%／週五藥妝 22%／週四酷澎 8%／週日家樂福滿600折50",
+      "rate_num": 12,
+      "rate_text": "週五指定藥妝領券加碼最高 12%（搭華南帳戶 10% 合計最高 22%）",
       "monthly_cap_spend": "每週各品牌限量",
       "condition_tags": [
         "需登錄",
@@ -670,28 +800,125 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
-      "id": "ep06",
+      "id": "ep05_sun_carrefour",
+      "bank": "街口支付",
+      "card_name": "街口支付｜週日家樂福滿 $600 折 $50（8.3%）",
+      "card_type": "電子支付",
+      "category": "指定精選特店",
+      "only_specific": true,
+      "keywords": [
+        "家樂福",
+        "carrefour",
+        "街口支付"
+      ],
+      "rate_num": 8.3,
+      "rate_text": "週日家樂福單筆滿 $600 折 $50（約 8.3%，可疊加底層付款回饋）",
+      "monthly_cap_spend": "每週各品牌限量",
+      "condition_tags": [
+        "需登錄",
+        "限指定支付"
+      ],
+      "eligible_scope": "僅限街口支付指定主題日合作品牌（週四五麥當勞、週五美妝藥妝、週四酷澎、康是美至12/13滿666折66+7%、週日家樂福）。",
+      "excluded_note": "非一般實體餐廳全適用，須於街口APP先領券或登記且名額有限。",
+      "end_date": "2026/12/31",
+      "source_url": "https://mkt.jkopay.com/zh-TW/event/jkothemeday202612",
+      "scope_type": "merchant_only",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "單筆滿 $600",
+      "min_spend_per_tx_num": 600,
+      "per_tx_cap_spend": "依各品牌券上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "platform",
+      "stack_wallet": "街口支付",
+      "allowed_funding": [],
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "jkopay"
+      ],
+      "channel_type": "both",
+      "valid_days": [
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "ep06_mon_agoda",
       "bank": "LINE Pay",
-      "card_name": "LINE Pay｜天天 LINE Pay 週週領券＆指定日",
+      "card_name": "LINE Pay｜週一 Agoda 指定日最高 12%",
+      "card_type": "電子支付",
+      "category": "指定精選特店",
+      "only_specific": true,
+      "keywords": [
+        "Agoda",
+        "訂房",
+        "LINE Pay"
+      ],
+      "rate_num": 12,
+      "rate_text": "每週一透過 LINE Pay 訂房 Agoda 享最高 12% LINE POINTS",
+      "monthly_cap_spend": "每週限領 1 張",
+      "condition_tags": [
+        "需登錄",
+        "限指定支付"
+      ],
+      "eligible_scope": "LINE Pay 好康地圖每週領指定品牌餐廳20元券與8大主題券，及家樂福/LOPIA/迪卡農/寶雅/週一Agoda指定日活動。",
+      "excluded_note": "優惠券採先用先贏制，須事先勾選同意行銷資訊提供政策，且限合作清單門市。",
+      "end_date": "2026/12/31",
+      "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/5fe245b4-3af4-4699-9476-e0e6b8389a00",
+      "scope_type": "merchant_only",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "依券面門檻（多為滿 $120–$300）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每張券限折 1 次",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "platform",
+      "stack_wallet": "LINE Pay",
+      "allowed_funding": [
+        "credit_card"
+      ],
+      "platform_short": "天天 LINE Pay",
+      "region_scope": "overseas",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "line_pay"
+      ],
+      "channel_type": "online_only",
+      "valid_days": [
+        1
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "ep06_daily",
+      "bank": "LINE Pay",
+      "card_name": "LINE Pay｜好康地圖每週領 20 元品牌餐廳券",
       "card_type": "電子支付",
       "category": "指定精選特店",
       "only_specific": true,
       "keywords": [
         "LINE Pay",
-        "品牌餐廳",
-        "家樂福",
-        "LOPIA",
-        "迪卡農",
-        "寶雅",
-        "Agoda",
-        "三井Outlet",
-        "華泰名品城"
+        "餐廳",
+        "好康地圖"
       ],
-      "rate_num": 12,
-      "rate_text": "週一 Agoda 最高 12%／家樂福指定日 8%／LOPIA・迪卡農 6%／每週領 20 元品牌餐廳券",
+      "rate_num": 5,
+      "rate_text": "LINE Pay 好康地圖每週領指定品牌餐廳 20 元券（先用先贏）",
       "monthly_cap_spend": "每週限領 1 張",
       "condition_tags": [
         "需登錄",
@@ -720,7 +947,11 @@
       "accepted_by_payment": [
         "line_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "ep07",
@@ -769,7 +1000,11 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c01",
@@ -841,7 +1076,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c02",
@@ -893,7 +1132,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c03",
@@ -952,7 +1195,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c04",
@@ -1008,7 +1255,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c04b_overseas",
@@ -1066,7 +1317,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c04b_domestic",
@@ -1118,7 +1373,11 @@
       ],
       "best_path": "當日切「趣旅行」→ 高鐵官網／T-EX／車站刷實體卡或 Google Pay／Samsung Pay",
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c05",
@@ -1173,7 +1432,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c06",
@@ -1219,7 +1482,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c07",
@@ -1254,7 +1521,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付／全支付 → 綁定玉山 Unicard 卡（3%–4.5%）",
       "path_type": "bypass",
@@ -1287,7 +1554,11 @@
         "icash_pay",
         "esun_wallet"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c08",
@@ -1355,7 +1626,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T23:08:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c08_hsr",
@@ -1409,7 +1684,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T23:08:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c08_overseas",
@@ -1466,7 +1745,11 @@
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T23:08:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c09",
@@ -1513,7 +1796,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c10",
@@ -1564,7 +1851,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c11",
@@ -1632,7 +1923,11 @@
       ],
       "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c11_sub",
@@ -1689,7 +1984,11 @@
       "end_date": "2027/02/28",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
       "updated_at": "2026-12-12T01:08:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c11_hsr",
@@ -1743,7 +2042,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T23:08:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c12",
@@ -1793,7 +2096,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c13",
@@ -1840,7 +2147,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c14",
@@ -1901,7 +2212,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c15",
@@ -1966,7 +2281,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
       "scope_type": "merchant_only",
-      "small_payment_ok": true,
+      "small_payment_ok": false,
       "small_payment_bypass": false,
       "is_limited_promo": true,
       "best_path": "Richart Life App 消費當日切「Chill 刷」→ 獨立門市實體卡或 Google Pay／Samsung Pay／LINE Pay 結帳",
@@ -1987,7 +2302,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c16",
@@ -2022,7 +2341,7 @@
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "台新 Pay（TWQR）或領券 LINE Pay → 綁定台新 Richart 卡切「Pay 著刷」（3.8%）",
       "path_type": "bypass",
@@ -2045,7 +2364,11 @@
         "line_pay",
         "pluspay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c17_dom",
@@ -2116,7 +2439,11 @@
       ],
       "best_path": "Richart Life 切對應權益（高鐵台鐵切「天天刷」）→ 直刷實體卡或 Google Pay／Samsung Pay",
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c17_overseas",
@@ -2172,7 +2499,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c18",
@@ -2221,7 +2552,14 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": [
+        0,
+        6
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c18_ins",
@@ -2268,7 +2606,17 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c19",
@@ -2316,7 +2664,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c20",
@@ -2364,7 +2716,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c21",
@@ -2409,7 +2765,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c22",
@@ -2470,7 +2830,11 @@
         "jkopay",
         "pi_wallet"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c23",
@@ -2529,7 +2893,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c23_overseas",
@@ -2585,7 +2953,11 @@
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c24",
@@ -2638,7 +3010,11 @@
         "samsung_pay",
         "physical_card"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c25_offline",
@@ -2702,7 +3078,11 @@
         "physical_card",
         "google_pay",
         "samsung_pay"
-      ]
+      ],
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c25_online_select",
@@ -2774,7 +3154,11 @@
       "is_high_barrier": false,
       "accepted_by_payment": [
         "physical_card"
-      ]
+      ],
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c25_general",
@@ -2828,7 +3212,11 @@
         "physical_card",
         "google_pay",
         "samsung_pay"
-      ]
+      ],
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c26",
@@ -2879,7 +3267,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c27",
@@ -2929,7 +3321,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c28",
@@ -2983,7 +3379,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c29",
@@ -3057,7 +3457,11 @@
       "accepted_by_payment": [
         "physical_card"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c30",
@@ -3112,7 +3516,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c30_dom",
@@ -3161,7 +3569,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c31",
@@ -3210,7 +3622,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c32",
@@ -3271,7 +3687,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c33",
@@ -3324,7 +3744,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c34",
@@ -3358,7 +3782,7 @@
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費（淨賺約 0%）",
-      "small_payment_ok": true,
+      "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -3377,7 +3801,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c35",
@@ -3425,7 +3853,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c36",
@@ -3474,7 +3906,13 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c37",
@@ -3528,7 +3966,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c37_overseas",
@@ -3580,7 +4022,11 @@
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c38",
@@ -3629,7 +4075,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c38_dom",
@@ -3678,7 +4128,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c39",
@@ -3723,7 +4177,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c40",
@@ -3772,7 +4230,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c41",
@@ -3835,12 +4297,16 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c42",
       "bank": "遠東商銀",
-      "card_name": "遠銀快樂卡",
+      "card_name": "遠銀快樂卡（JCB 晶緻悠遊聯名卡）",
       "card_type": "信用卡",
       "category": "量販百貨",
       "only_specific": true,
@@ -3871,7 +4337,7 @@
         "需登錄",
         "限指定支付"
       ],
-      "eligible_scope": "SOGO/遠百/巨城/愛買、momo/蝦皮/酷澎、UNIQLO/NET/ZARA、屈臣氏/康是美/寶雅及 LINE Pay 一般消費。",
+      "eligible_scope": "SOGO／遠百／巨城／愛買、momo／蝦皮／酷澎、UNIQLO／NET／ZARA、屈臣氏／康是美／寶雅及 LINE Pay 一般消費 5%；另屬 JCB 晶緻悠遊聯名卡，適用 JCB 悠遊自動加值 10%（每卡年限 3 次）與遠銀悠遊加值 5%。",
       "excluded_note": "須當月登錄（限1萬名）；排除LINE Pay以外行動支付（含HG Pay）與LINE Pay生活繳費。",
       "end_date": "2026/12/31",
       "source_url": "https://www.feib.com.tw/activity?id=1980",
@@ -3901,7 +4367,11 @@
         "line_pay",
         "easycard_autoload"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c43",
@@ -3951,7 +4421,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c43_charge",
@@ -4001,7 +4475,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c44",
@@ -4053,7 +4531,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c44_overseas",
@@ -4101,7 +4583,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c45",
@@ -4145,7 +4631,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c46",
@@ -4183,7 +4673,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付 → 綁定凱基魔 BUY 卡（避開 Google Pay 感應與全支付）",
       "path_type": "bypass",
@@ -4214,7 +4704,11 @@
         "pluspay",
         "taiwan_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c47",
@@ -4277,7 +4771,11 @@
       "accepted_by_payment": [
         "physical_card"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c48",
@@ -4326,7 +4824,14 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": [
+        0,
+        6
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c48_weekday",
@@ -4373,7 +4878,17 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c49",
@@ -4407,7 +4922,7 @@
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付／台灣Pay → 綁定彰銀 My 樂卡（避開全支付與 Google Pay）",
       "path_type": "bypass",
@@ -4437,7 +4952,11 @@
         "pluspay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c49_dom",
@@ -4493,7 +5012,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c49_overseas",
@@ -4547,7 +5070,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c50",
@@ -4600,7 +5127,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c50_overseas",
@@ -4648,7 +5179,11 @@
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c51",
@@ -4675,7 +5210,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.bankchb.com/frontend/mashup.jsp?funcId=3fb35bf115",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -4694,7 +5229,11 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c52",
@@ -4740,12 +5279,16 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c53",
       "bank": "華南銀行",
-      "card_name": "華南 i 網購卡（JCB）",
+      "card_name": "華南 i 網購生活卡（JCB icash 版）",
       "card_type": "信用卡",
       "category": "網購",
       "only_specific": false,
@@ -4756,16 +5299,17 @@
         "街口支付",
         "悠遊付",
         "Pi拍錢包",
-        "JCB"
+        "JCB",
+        "icash"
       ],
       "rate_num": 2,
-      "rate_text": "網購與指定行動支付 2% 現金回饋（單筆須滿 300 元）",
+      "rate_text": "網購與指定行動支付 2% 現金回饋（單筆滿 300 元）；附 icash 功能",
       "monthly_cap_spend": "每期最高刷 $10,000（上限 $200）",
       "condition_tags": [
         "無腦刷"
       ],
-      "eligible_scope": "網路消費與LINE Pay／街口／悠遊付／Pi拍錢包（須電子帳單+華南LINE通知）；另適用2027 JCB晶緻卡搶登優惠。",
-      "excluded_note": "單筆未滿300元零回饋；排除全支付、台灣Pay與分期；非悠遊聯名卡。",
+      "eligible_scope": "網路消費與 LINE Pay／街口／悠遊付／Pi 拍錢包單筆滿 300 元享 2%（須電子帳單＋華南 LINE 通知）；本卡為 JCB icash 版，保留 icash 2.0 消費與聯名 icash 相關優惠。",
+      "excluded_note": "單筆未滿 300 元零回饋；排除全支付、台灣 Pay 與分期；本卡為 JCB icash 版本（非悠遊聯名卡），不適用 JCB 悠遊卡自動加值 10% 活動。",
       "end_date": "2026/12/31",
       "source_url": "https://www.hncb.com.tw/",
       "scope_type": "general",
@@ -4797,12 +5341,16 @@
         "jkopay",
         "easywallet"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c54",
       "bank": "華南銀行",
-      "card_name": "華南 SnY 簽帳卡／一般簽帳卡",
+      "card_name": "華南簽帳卡（JCB 晶緻悠遊 Debit 卡／SnY 簽帳卡）",
       "card_type": "簽帳金融卡",
       "category": "行動支付",
       "only_specific": false,
@@ -4818,12 +5366,12 @@
         "無腦刷",
         "限指定支付"
       ],
-      "eligible_scope": "以台灣Pay綁華南金融卡／帳戶掃碼享2%台灣Pay紅利點數。",
+      "eligible_scope": "以台灣 Pay 綁華南金融卡／帳戶掃碼享 2% 台灣 Pay 紅利點數；另持有之 JCB 晶緻悠遊 Debit 卡適用 2026 JCB 悠遊自動加值 10% 搶登活動。",
       "excluded_note": "排除超商全聯繳費及多數華南信用卡滿額活動。",
       "end_date": "2026/12/31",
       "source_url": "https://www.taiwanpay.com.tw/fisc-tpay/news",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -4842,7 +5390,11 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c55",
@@ -4882,7 +5434,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/kanahei",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付／台灣Pay → 綁定合庫卡納赫拉（環保綠，須當期滿 2,999 元）",
       "path_type": "bypass",
@@ -4911,7 +5463,11 @@
         "taiwan_pay",
         "icash_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c56",
@@ -4947,7 +5503,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付 → 綁定合庫 i 享樂卡（須當期滿 2,999 元）",
       "path_type": "bypass",
@@ -4976,7 +5532,11 @@
         "icash_pay",
         "pluspay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c57",
@@ -5002,7 +5562,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/visa-debit",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -5021,7 +5581,11 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c58",
@@ -5055,7 +5619,7 @@
       "condition_tags": [
         "需登錄"
       ],
-      "eligible_scope": "台高鐵、悠遊卡自動加值、共享充電、指定有機店、健身與指定藥局（須登錄＋當月單筆一般消費滿1,000元）。",
+      "eligible_scope": "台高鐵、悠遊卡自動加值、共享充電、指定有機店、健身與指定藥局（須登錄＋當月單筆一般消費滿 1,000 元；免一銀／iLEO 帳戶自扣）。",
       "excluded_note": "自動加值不算一般消費（無法湊滿千低消）；排除LINE Pay／街口／全支付。",
       "end_date": "2026/12/31",
       "source_url": "https://card.firstbank.com.tw/sites/Satellite?c=CreditCard&cid=1565705148928&d=Touch&pagename=FirstBankCard%2FCreditCard%2Fzh%2FCardActivityDetailView",
@@ -5080,12 +5644,16 @@
       ],
       "region_scope": "domestic",
       "is_high_barrier": false,
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c59_overseas",
       "bank": "第一銀行",
-      "card_name": "一銀桃園市民卡（外幣消費舊戶 4%／新戶最高 5%）",
+      "card_name": "一銀桃園市民卡（外幣消費舊戶 4%・免一銀帳戶版）",
       "card_type": "信用卡",
       "category": "旅遊海外",
       "only_specific": false,
@@ -5101,13 +5669,12 @@
         "桃園市民卡"
       ],
       "rate_num": 4,
-      "rate_text": "外幣消費舊戶 4%／新戶最高 5%（含歐洲實體；須電子帳單／自扣）",
+      "rate_text": "外幣消費舊戶 4%（基本 2%＋電子帳單加碼 2%，免一銀／iLEO 帳戶自扣）",
       "monthly_cap_spend": "每月最高刷 $15,000（依各加碼上限）",
       "condition_tags": [
-        "無腦刷",
-        "需帳戶自動扣繳"
+        "無腦刷"
       ],
-      "eligible_scope": "海外外幣實體與線上消費（含歐洲實體），舊戶享 4%、新戶最高 5%（須電子帳單／自扣）。",
+      "eligible_scope": "海外外幣實體與線上消費（含歐洲實體），僅須申請電子帳單（免一銀／iLEO 帳戶自扣）即可享舊戶 4% 回饋（加碼 2% 上限 $1,000／期）。",
       "excluded_note": "水電瓦斯電信等生活繳費為0%（排除）；2027年起紅利停車取消台灣聯通且高鐵升等停辦。",
       "end_date": "2026/12/31",
       "source_url": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690686039",
@@ -5134,7 +5701,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c59_transit",
@@ -5156,10 +5727,9 @@
       "rate_text": "國內大眾運輸（高鐵／台鐵／捷運／客運）紅利 5 倍送（約 2% 回饋）",
       "monthly_cap_spend": "每月最高刷 $30,000（紅利 5 倍上限 10,000 點）",
       "condition_tags": [
-        "無腦刷",
-        "需帳戶自動扣繳"
+        "無腦刷"
       ],
-      "eligible_scope": "國內高鐵、台鐵、捷運、客運等大眾運輸刷卡享紅利 5 倍（折合現金約 2%）。",
+      "eligible_scope": "國內高鐵、台鐵、捷運、客運等大眾運輸刷卡享紅利 5 倍（折合現金約 2%，免一銀／iLEO 帳戶自扣）。",
       "excluded_note": "水電瓦斯電信等生活繳費為0%（排除）；2027年起紅利停車取消台灣聯通且高鐵升等停辦。",
       "end_date": "2026/12/31",
       "source_url": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690686039",
@@ -5187,7 +5757,11 @@
       ],
       "best_path": "高鐵／台鐵官網、App 或車站直刷實體卡或 Google Pay／Samsung Pay（享紅利 5 倍約 2%）",
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c59_taoyuan",
@@ -5206,17 +5780,16 @@
       "rate_text": "桃園機場捷運 7 折（約省 30%）、桃園市區公車買一送一／單趟折 $9",
       "monthly_cap_spend": "依桃園市政府市民卡優惠上限",
       "condition_tags": [
-        "無腦刷",
-        "需帳戶自動扣繳"
+        "無腦刷"
       ],
-      "eligible_scope": "僅限桃園機場捷運與桃園市區公車感應扣款（不適用台灣高鐵／台鐵）。",
+      "eligible_scope": "僅限桃園機場捷運與桃園市區公車感應扣款（不適用台灣高鐵／台鐵；免一銀／iLEO 帳戶自扣）。",
       "excluded_note": "水電瓦斯電信等生活繳費為0%（排除）；2027年起紅利停車取消台灣聯通且高鐵升等停辦。",
       "end_date": "2026/12/31",
       "source_url": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690686039",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（限記名市民卡）",
       "min_spend_per_tx_num": 0,
@@ -5235,7 +5808,11 @@
       ],
       "best_path": "以桃園市民卡聯名悠遊卡感應搭乘桃園機捷（7 折）或桃園公車",
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c60",
@@ -5289,7 +5866,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c60_ec",
@@ -5336,7 +5917,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c61",
@@ -5382,7 +5967,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c62",
@@ -5410,7 +5999,7 @@
       "end_date": "2026/12/27",
       "source_url": "https://www.linebank.com.tw/notice/events/1187189",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "週五–日切「快點吃 TGIF」＋彈性付 → LINE Pay 滿 600 元綁 LINE Bank 快點卡（10%）",
       "path_type": "bypass",
@@ -5431,12 +6020,20 @@
       "accepted_by_payment": [
         "line_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": [
+        5,
+        6,
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
-      "id": "c63",
+      "id": "c63_yolo",
       "bank": "LINE Bank",
-      "card_name": "LINE Bank 快點簽帳卡（YOLO 網購／TGIF 實體 3.67%）",
+      "card_name": "LINE Bank 快點簽帳卡（週一–四 YOLO 網購 3.67%）",
       "card_type": "簽帳金融卡",
       "category": "網購",
       "only_specific": false,
@@ -5448,7 +6045,7 @@
         "快點卡"
       ],
       "rate_num": 3.67,
-      "rate_text": "週一–四 YOLO 網購／週五–日 TGIF 實體餐飲百貨滿 3 千約 3.67%（至 12/27）",
+      "rate_text": "週一至週四 YOLO 指定網購滿 3 千享約 3.67%（至 12/27）",
       "monthly_cap_spend": "日泰 2.5% 無上限",
       "condition_tags": [
         "需切換權益",
@@ -5481,7 +6078,74 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "online_only",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "c63_tgif",
+      "bank": "LINE Bank",
+      "card_name": "LINE Bank 快點簽帳卡（週五–日 TGIF 實體餐飲百貨 3.67%）",
+      "card_type": "簽帳金融卡",
+      "category": "網購",
+      "only_specific": false,
+      "keywords": [
+        "網購",
+        "實體餐廳",
+        "百貨",
+        "LINE Bank",
+        "快點卡"
+      ],
+      "rate_num": 3.67,
+      "rate_text": "週五至週日 TGIF 實體餐飲／百貨滿 3 千享約 3.67%（至 12/27）",
+      "monthly_cap_spend": "日泰 2.5% 無上限",
+      "condition_tags": [
+        "需切換權益",
+        "限週末"
+      ],
+      "eligible_scope": "週一–四 YOLO 網購直刷、週五–日 TGIF 國內實體餐飲百貨（每週限量）。",
+      "excluded_note": "YOLO/TGIF於12/27收攤；僅扣主帳戶（不含口袋帳戶）。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.linebank.com.tw/notice/events/1187189",
+      "scope_type": "general",
+      "fx_fee_exempt": false,
+      "fx_fee_note": "",
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "min_spend": "依週一–四／週五–日門檻",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每週限量 1 次",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "LINE Bank 快點簽帳卡",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card",
+        "google_pay",
+        "samsung_pay"
+      ],
+      "updated_at": "2026-12-11T22:55:00+08:00",
+      "channel_type": "offline_only",
+      "valid_days": [
+        5,
+        6,
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c63_overseas",
@@ -5532,7 +6196,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c64",
@@ -5598,7 +6266,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c64_overseas",
@@ -5656,7 +6328,11 @@
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c64_dom",
@@ -5710,7 +6386,11 @@
       "fx_fee_note": "",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c65",
@@ -5776,7 +6456,11 @@
         "pluspay",
         "pxpay_plus"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c66",
@@ -5813,7 +6497,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.o-bank.com/zh-tw/retail/event/event-announce/debit_20261231_12",
       "scope_type": "general",
-      "small_payment_ok": true,
+      "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消（須登錄）",
       "min_spend_per_tx_num": 0,
@@ -5832,7 +6516,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c67",
@@ -5883,7 +6571,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c67_ins",
@@ -5931,7 +6623,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c68",
@@ -5976,7 +6672,13 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": [
+        1
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c68_ec",
@@ -6022,7 +6724,15 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": [
+        2,
+        3,
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c69",
@@ -6070,7 +6780,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c70",
@@ -6125,7 +6839,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c71",
@@ -6155,7 +6873,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "全盈+PAY → 綁定永豐三井聯名卡（7%）",
       "path_type": "bypass",
@@ -6176,12 +6894,16 @@
       "accepted_by_payment": [
         "pluspay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "c72",
       "bank": "永豐銀行",
-      "card_name": "永豐三井聯名卡（三井 Outlet 館內／冬祭好物節）",
+      "card_name": "永豐三井聯名卡（JCB 晶緻悠遊聯名卡・館內／冬祭）",
       "card_type": "信用卡",
       "category": "量販百貨",
       "only_specific": true,
@@ -6201,7 +6923,7 @@
       "condition_tags": [
         "無腦刷"
       ],
-      "eligible_scope": "僅限 MITSUI OUTLET PARK 林口、台中港、台南三館開立三井發票專櫃；館外一般消費 0.3% 無上限。",
+      "eligible_scope": "僅限 MITSUI OUTLET PARK 林口、台中港、台南三館開立三井發票專櫃；館外一般消費 0.3% 無上限。本卡為 JCB 晶緻悠遊聯名卡，亦適用 JCB 悠遊自動加值 10% 搶登活動。",
       "excluded_note": "不含台灣 LaLaport 南港／台中，亦排除館內 UNIQLO/GU/MUJI/Starbucks/7-11/威秀等非三井發票專櫃與 LINE Pay；分期 0 豐點。",
       "end_date": "2027/01/03",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
@@ -6225,7 +6947,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c73",
@@ -6275,7 +7001,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c74",
@@ -6326,7 +7056,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c74_dom",
@@ -6375,7 +7109,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c75",
@@ -6406,7 +7144,7 @@
       "end_date": "2027/01/03",
       "source_url": "https://www.yuantabank.com.tw/bankUrl/BJrAJz",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "悠遊付／全盈+PAY／全支付 → 綁定元大台灣吧鑽金／分享黑啤卡（5%）",
       "path_type": "bypass",
@@ -6431,7 +7169,11 @@
         "pluspay",
         "pxpay_plus"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c76",
@@ -6481,7 +7223,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c76_overseas",
@@ -6529,7 +7275,11 @@
         "samsung_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill01",
@@ -6580,7 +7330,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://mkt.jkopay.com/campaign/jkopayebill",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（滿千券須月累 $1,000）",
       "min_spend_per_tx_num": 0,
@@ -6595,7 +7345,11 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill02",
@@ -6641,7 +7395,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=8053",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（須搶登錄）",
       "min_spend_per_tx_num": 0,
@@ -6656,12 +7410,16 @@
       "accepted_by_payment": [
         "pluspay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
-      "id": "bill03",
-      "bank": "悠遊付 × 第一銀行",
-      "card_name": "悠遊付（月級＋週五＋逢 1 黃金疊加生活繳費 7%）",
+      "id": "bill03_base",
+      "bank": "悠遊付",
+      "card_name": "悠遊付｜生活繳費月級挑戰（白金最高 3%）",
       "card_type": "電子支付",
       "category": "繳費電信保費",
       "only_specific": false,
@@ -6694,8 +7452,8 @@
         "悠遊付",
         "第一銀行"
       ],
-      "rate_num": 7,
-      "rate_text": "月級最高 3%＋週五會員日 2%＋逢 1 加碼 2% ＝ 12/11 黃金日最高 7%（週五搭一銀帳戶滿百再 +5%/上限 20 元）",
+      "rate_num": 3,
+      "rate_text": "悠遊付生活繳費天天依月級最高 3% 回饋（已排除一銀帳戶加碼）",
       "monthly_cap_spend": "逢 1 日 $2,500／週五 $5,000／月級 $10,000",
       "condition_tags": [
         "無腦刷",
@@ -6706,7 +7464,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.easycard.com.tw/offer?cls=1506473490,&id=1789720786",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（一銀週五須滿 $100）",
       "min_spend_per_tx_num": 0,
@@ -6721,7 +7479,82 @@
       "accepted_by_payment": [
         "easywallet"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "bill03_fri",
+      "bank": "悠遊付",
+      "card_name": "悠遊付｜週五會員日生活繳費（最高 5%，逢 1 再加 2%）",
+      "card_type": "電子支付",
+      "category": "繳費電信保費",
+      "only_specific": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "悠遊付 App 生活繳費 → 選擇悠遊付錢包或綁定銀行帳戶（週五選第一銀行台幣／iLEO 帳戶滿百再加碼 5%）",
+      "path_type": "direct",
+      "keywords": [
+        "台水",
+        "北水",
+        "水費",
+        "台電",
+        "電費",
+        "瓦斯",
+        "瓦斯費",
+        "中華電信",
+        "台哥大",
+        "遠傳",
+        "電信費",
+        "有線電視",
+        "健保費",
+        "學費",
+        "學雜費",
+        "停車費",
+        "路邊停車",
+        "國民年金",
+        "罰單",
+        "醫療",
+        "地方稅",
+        "繳費",
+        "悠遊付",
+        "第一銀行"
+      ],
+      "rate_num": 5,
+      "rate_text": "限週五：月級最高 3%＋週五會員日 2% ＝ 5%（遇每月 1／11／21／31 日再 +2%）",
+      "monthly_cap_spend": "逢 1 日 $2,500／週五 $5,000／月級 $10,000",
+      "condition_tags": [
+        "無腦刷",
+        "電子支付"
+      ],
+      "eligible_scope": "水費、電費、瓦斯、電信、有線電視、健保費、學雜費、停車費、國民年金、罰鍰、北市聯醫（地方稅僅適用週五 2%）。",
+      "excluded_note": "免登錄但各活動有總額上限（逢 1 日總額 7 萬元常於上午額滿）；月級挑戰須達前月筆數與金額門檻；排除綜所稅。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.easycard.com.tw/offer?cls=1506473490,&id=1789720786",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "無低消（一銀週五須滿 $100）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 10000,
+      "stack_layer": "platform",
+      "stack_wallet": "悠遊付",
+      "allowed_funding": [],
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easywallet"
+      ],
+      "channel_type": "online_only",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill04",
@@ -6763,7 +7596,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=8053",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（須搶登錄）",
       "min_spend_per_tx_num": 0,
@@ -6778,7 +7611,11 @@
       "accepted_by_payment": [
         "pluspay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "bill05",
@@ -6833,7 +7670,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill06",
@@ -6875,7 +7716,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.easycard.com.tw/offer?cls=1506473490,&id=1789720786",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -6890,7 +7731,13 @@
       "accepted_by_payment": [
         "easywallet"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill07",
@@ -6940,7 +7787,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill08",
@@ -6984,7 +7835,7 @@
       "end_date": "2027/01/03",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro",
       "scope_type": "general",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "單筆滿 $500",
       "min_spend_per_tx_num": 500,
@@ -6999,7 +7850,11 @@
       "accepted_by_payment": [
         "pxpay_plus"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "bill09",
@@ -7043,7 +7898,7 @@
       "end_date": "2027/03/31",
       "source_url": "https://mkt.jkopay.com/campaign/jkopayebill",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（限街利存新戶）",
       "min_spend_per_tx_num": 0,
@@ -7058,7 +7913,11 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill10",
@@ -7110,7 +7969,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill11",
@@ -7141,7 +8004,7 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.tbb.com.tw/zh-tw/digital/hokii/promotion/latest/20260626",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
@@ -7156,11 +8019,15 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill12",
-      "bank": "永豐銀行 × JCB",
+      "bank": "JCB × 永豐／遠銀／華南",
       "card_name": "台北市水費專屬：全家悠遊卡自動加值（JCB 10%／永豐大戶 3%–5%）",
       "card_type": "信用卡",
       "category": "繳費電信保費",
@@ -7176,18 +8043,18 @@
         "自來水"
       ],
       "rate_num": 10,
-      "rate_text": "JCB 晶緻悠遊卡自動加值 10%（上限 50 元）；永豐大戶卡 3%–5%（大戶上限 100 元）",
+      "rate_text": "JCB 悠遊自動加值 $500 享 10%（每卡月上限 $50，限永豐三井／遠銀快樂卡／華南簽帳卡）；永豐大戶卡 3%–5%",
       "monthly_cap_spend": "JCB 每月 $500／大戶每月 $3,333",
       "condition_tags": [
         "需登錄",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "僅限台北市自來水費於全家超商以悠遊卡感應代收觸發自動加值（台水不適用）。",
-      "excluded_note": "JCB 10% 須每月 1/11/21 09:00 搶登（每卡年限 3 次，已續至 2027/12/31）；大戶卡須達大戶等級＋自扣。",
+      "eligible_scope": "僅限台北市自來水費於全家超商以悠遊卡感應代收觸發自動加值（台水不適用）。JCB 10% 適用持有之 3 張卡：永豐三井聯名卡（JCB 晶緻悠遊）、遠銀快樂卡（JCB 晶緻悠遊）、華南簽帳卡（JCB 晶緻悠遊 Debit）。",
+      "excluded_note": "JCB 10% 須於每月 1／11／21 日 09:00 搶登（每梯限量 12,500 卡），每卡每月限 1 次、2026 全年每卡限 3 次（3 卡合計最多 9 次）；華南 i 網購為 JCB icash 版不適用；大戶卡須達大戶等級＋自扣。",
       "end_date": "2026/12/31",
-      "source_url": "https://www.jcb.tw/zh/consumers/platinum/easycard/index.html",
+      "source_url": "https://www.specialoffers.jcb/zh-tw/services/transport/autoload2026/",
       "scope_type": "merchant_only",
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "min_spend": "無低消（北水單筆 $1,000 內）",
       "min_spend_per_tx_num": 0,
@@ -7204,7 +8071,11 @@
         "easycard_autoload"
       ],
       "is_high_barrier": false,
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill13",
@@ -7263,7 +8134,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill14",
@@ -7313,7 +8188,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "bill15",
@@ -7369,7 +8248,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo01",
@@ -7432,7 +8315,13 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        1
+      ],
+      "valid_time_range": "07:00-23:59",
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo02",
@@ -7482,7 +8371,14 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        4,
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo03",
@@ -7533,7 +8429,13 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        6
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo04",
@@ -7591,7 +8493,13 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        3
+      ],
+      "valid_time_range": "11:00-15:00",
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo05",
@@ -7643,7 +8551,11 @@
       "accepted_by_payment": [
         "easywallet"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo06",
@@ -7693,7 +8605,11 @@
       "accepted_by_payment": [
         "line_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo07",
@@ -7740,7 +8656,11 @@
       "accepted_by_payment": [
         "pxpay_plus"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "promo08",
@@ -7797,7 +8717,13 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        3
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo09",
@@ -7846,7 +8772,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo10",
@@ -7906,7 +8836,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo11",
@@ -7917,7 +8851,7 @@
       "only_specific": true,
       "scope_type": "merchant_only",
       "is_limited_promo": true,
-      "small_payment_ok": true,
+      "small_payment_ok": false,
       "small_payment_bypass": false,
       "trust_level": "✅ 官方明列",
       "best_path": "玉山 Wallet App 領券 → 每週三於全聯／大全聯實體門市以全支付或 PX Pay 綁玉山 Unicard 單筆滿 1,000 元",
@@ -7955,7 +8889,13 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        3
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo12",
@@ -8009,18 +8949,22 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo13",
       "bank": "台新銀行",
-      "card_name": "台新 Richart 卡｜Richart Life 領券 LINE Pay 加碼 3.8%（週五摩斯 88 折）",
+      "card_name": "台新 Richart 卡｜Richart Life 領券 LINE Pay 加碼 3.8%",
       "card_type": "信用卡",
       "category": "行動支付",
       "only_specific": true,
       "scope_type": "merchant_only",
       "is_limited_promo": true,
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": true,
       "trust_level": "✅ 官方明列",
       "best_path": "Richart Life App 領 12 月 LINE Pay +1.5% 券並切「Pay 著刷」→ 綁 LINE Pay 付款繞過 NCCC（共 3.8%）",
@@ -8037,7 +8981,7 @@
         "速食店"
       ],
       "rate_num": 3.8,
-      "rate_text": "Pay 著刷 LINE Pay 2.3%＋領券加碼 1.5% ＝ 最高 3.8%（另週五領券摩斯套餐 88 折）",
+      "rate_text": "Pay 著刷 LINE Pay 2.3%＋領券加碼 1.5% ＝ 最高 3.8%",
       "monthly_cap_spend": "每月最高刷 $33,333（上限 500 點）",
       "condition_tags": [
         "需登錄",
@@ -8065,7 +9009,67 @@
       "accepted_by_payment": [
         "line_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "promo13_mos_fri",
+      "bank": "台新銀行",
+      "card_name": "台新 Richart 卡｜週五摩斯漢堡領券 88 折（12%）",
+      "card_type": "信用卡",
+      "category": "行動支付",
+      "only_specific": true,
+      "scope_type": "merchant_only",
+      "is_limited_promo": true,
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "trust_level": "✅ 官方明列",
+      "best_path": "Richart Life App 領 12 月 LINE Pay +1.5% 券並切「Pay 著刷」→ 綁 LINE Pay 付款繞過 NCCC（共 3.8%）",
+      "path_type": "bypass",
+      "keywords": [
+        "摩斯",
+        "摩斯漢堡",
+        "MOS"
+      ],
+      "rate_num": 12,
+      "rate_text": "每週五於 Richart Life 領券享摩斯漢堡指定套餐 88 折（約省 12%）",
+      "monthly_cap_spend": "每月最高刷 $33,333（上限 500 點）",
+      "condition_tags": [
+        "需登錄",
+        "需切換權益",
+        "需帳戶自動扣繳"
+      ],
+      "eligible_scope": "支援 LINE Pay 之手搖飲、咖啡、速食、餐廳與一般消費（可成功繞過 NCCC 排除）。",
+      "excluded_note": "須領券＋台新帳戶自扣＋綁定台新官方 LINE 個人化服務；排除四大超商與繳稅費。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
+      "min_spend": "無低消（須領券＋自扣）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 33333,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "LINE Pay",
+      "stack_wallets": [
+        "LINE Pay"
+      ],
+      "short_label": "台新 Richart 領券",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "line_pay"
+      ],
+      "channel_type": "both",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo14",
@@ -8115,7 +9119,11 @@
       "accepted_by_payment": [
         "taiwan_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo15",
@@ -8167,7 +9175,13 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "klook01",
@@ -8178,7 +9192,7 @@
       "only_specific": true,
       "scope_type": "merchant_only",
       "is_limited_promo": true,
-      "small_payment_ok": false,
+      "small_payment_ok": true,
       "small_payment_bypass": false,
       "trust_level": "✅ 官方明列",
       "best_path": "2026/12/07–12/13 於 Klook 結帳選街口支付單筆滿 $3,000 享 10%（另輸 JKOPAY2696Q4 享全站 96 折上限折 $100）",
@@ -8219,7 +9233,11 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "klook02",
@@ -8271,7 +9289,11 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay01",
@@ -8318,7 +9340,11 @@
       "accepted_by_payment": [
         "ipass_money"
       ],
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay02",
@@ -8365,7 +9391,11 @@
       "accepted_by_payment": [
         "ipass_money"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay03",
@@ -8415,7 +9445,11 @@
       "accepted_by_payment": [
         "line_pay_money"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay04",
@@ -8462,7 +9496,11 @@
       "accepted_by_payment": [
         "pluspay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "pay05",
@@ -8515,7 +9553,13 @@
       "accepted_by_payment": [
         "icash_pay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": [
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "pay06",
@@ -8566,7 +9610,11 @@
       "accepted_by_payment": [
         "icash_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true
     },
     {
       "id": "pay07",
@@ -8615,7 +9663,11 @@
       "accepted_by_payment": [
         "twqr"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay08",
@@ -8661,7 +9713,14 @@
       "accepted_by_payment": [
         "px_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        0,
+        6
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay09",
@@ -8710,7 +9769,11 @@
       "accepted_by_payment": [
         "open_wallet"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay10",
@@ -8758,7 +9821,11 @@
       "accepted_by_payment": [
         "famipay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay11",
@@ -8804,7 +9871,11 @@
       "accepted_by_payment": [
         "hipay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay12",
@@ -8850,7 +9921,11 @@
       "accepted_by_payment": [
         "mcd_card"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay13",
@@ -8900,7 +9975,13 @@
       "accepted_by_payment": [
         "breeze_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay14",
@@ -8949,7 +10030,11 @@
         "skm_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay14_shop",
@@ -8997,12 +10082,16 @@
         "skm_pay"
       ],
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay15",
       "bank": "HAPPY GO Pay（遠東）",
-      "card_name": "HAPPY GO Pay（遠百／SOGO／巨城／愛買）｜綁遠銀快樂卡最高 6.5%（愛買週五 13.3%）",
+      "card_name": "HAPPY GO Pay（遠百／SOGO／巨城／愛買）｜綁遠銀快樂卡最高 6.5%",
       "card_type": "電子支付",
       "category": "量販百貨",
       "only_specific": true,
@@ -9026,7 +10115,7 @@
         "大巨蛋"
       ],
       "rate_num": 6.5,
-      "rate_text": "遠銀快樂卡 5%＋滿 $3,000/$6,000 贈 150/300 點（~1.25%）＋常態累點 ＝ 6.5%+（愛買週五滿 $1,200 送 $100 最高 13.3%+）",
+      "rate_text": "遠銀快樂卡 5%＋滿 $3,000/$6,000 贈 150/300 點（~1.25%）＋常態累點 ＝ 6.5%+",
       "min_spend": "百貨單筆滿 $3,000／愛買週五滿 $1,200",
       "min_spend_per_tx_num": 1200,
       "per_tx_cap_spend": "單筆 $3,000 或 $6,000 最優（每日限 1 次）",
@@ -9048,7 +10137,61 @@
       "accepted_by_payment": [
         "happygo_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "pay15_amart_fri",
+      "bank": "HAPPY GO Pay（遠東）",
+      "card_name": "HAPPY GO Pay｜週五愛買滿 $1,200 送 $100（最高 13.3%）",
+      "card_type": "電子支付",
+      "category": "量販百貨",
+      "only_specific": true,
+      "scope_type": "merchant_only",
+      "is_limited_promo": true,
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "遠百／SOGO 單筆 $3,000/$6,000：HAPPY GO Pay → 綁遠銀快樂卡（登錄 5%+1.25%+0.25%）；愛買週五滿 $1,200 再送 $100（最高 13.3%+）",
+      "path_type": "bypass",
+      "keywords": [
+        "愛買",
+        "a.mart",
+        "HAPPY GO Pay"
+      ],
+      "rate_num": 13.3,
+      "rate_text": "每週五愛買使用 HAPPY GO Pay 綁遠銀快樂卡滿 $1,200 送 $100（合計最高 13.3%）",
+      "min_spend": "單筆滿 $1,200",
+      "min_spend_per_tx_num": 1200,
+      "per_tx_cap_spend": "單筆 $3,000 或 $6,000 最優（每日限 1 次）",
+      "per_tx_cap_num": 6000,
+      "monthly_cap_spend": "遠銀快樂卡 5% 每月最高刷 $6,000（上限 $300）",
+      "monthly_cap_num": 6000,
+      "condition_tags": [
+        "需登錄"
+      ],
+      "eligible_scope": "遠東百貨、SOGO、遠東 Garden City（12/17–12/28 週慶）、巨城、遠企、愛買；遠銀 1,200 萬點額度 12 月全館未額滿。",
+      "excluded_note": "台新於 SOGO 忠孝/復興/中壢/高雄及愛買已額滿、滙豐於台中/新竹大遠百及愛買已額滿；超過 $6,000 改掃會員條碼＋刷 CUBE／Richart 實體卡。",
+      "end_date": "2026-12-31",
+      "source_url": "https://mkt.happygocard.com.tw/event/HAPPYGOPay/web/event.html",
+      "stack_layer": "platform",
+      "stack_wallet": "HAPPY GO Pay",
+      "allowed_funding": [],
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "happygo_pay"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay16",
@@ -9099,7 +10242,11 @@
       "accepted_by_payment": [
         "gm_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "pay17",
@@ -9145,7 +10292,11 @@
       "accepted_by_payment": [
         "q_pay"
       ],
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "fund_huanan_jko",
@@ -9195,7 +10346,11 @@
       "accepted_by_payment": [
         "jkopay"
       ],
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c28_dom",
@@ -9247,7 +10402,11 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
       "updated_at": "2026-12-11T22:40:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c28_high",
@@ -9298,7 +10457,11 @@
       "end_date": "2026/12/31",
       "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/default.page",
       "updated_at": "2026-12-11T22:40:00+08:00",
-      "channel_type": "both"
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo_momentum_twpay",
@@ -9349,7 +10512,11 @@
       "end_date": "2027/02/28",
       "source_url": "https://www.firstbank.com.tw/sites/fcb/touch/zh_TW/1565714415063",
       "updated_at": "2026-12-11T23:30:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "promo_decathlon_lp",
@@ -9398,7 +10565,14 @@
       "end_date": "2026/12/31",
       "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/b252a7db-1183-4833-bc9f-f093b2ea95ab",
       "updated_at": "2026-12-11T23:30:00+08:00",
-      "channel_type": "offline_only"
+      "channel_type": "offline_only",
+      "valid_days": [
+        4,
+        5
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     },
     {
       "id": "c55_game",
@@ -9452,7 +10626,75 @@
       "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-12T01:08:00+08:00",
-      "channel_type": "online_only"
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
+    },
+    {
+      "id": "jcb_easycard_10",
+      "bank": "JCB × 永豐／遠銀／華南",
+      "card_name": "JCB 悠遊自動加值 10%（永豐三井／遠銀快樂卡／華南簽帳卡）",
+      "card_type": "JCB 晶緻悠遊聯名卡／Debit 卡",
+      "category": "交通加油醫療",
+      "only_specific": false,
+      "keywords": [
+        "JCB",
+        "悠遊卡",
+        "自動加值",
+        "悠遊卡自動加值",
+        "永豐三井",
+        "遠銀快樂卡",
+        "華南簽帳卡",
+        "捷運",
+        "公車",
+        "北捷",
+        "機捷",
+        "台鐵",
+        "TPASS",
+        "7-11",
+        "全家",
+        "超商",
+        "停車場",
+        "小額支付"
+      ],
+      "rate_num": 10,
+      "rate_text": "悠遊卡自動加值 $500 享 10% 現金回饋（每卡每月上限 $50，3 張卡全年最多 9 次）",
+      "monthly_cap_spend": "每卡每月 $500 封頂（回饋 $50）；全年每卡限 3 次、3 卡合計最多 9 次（共 $450）",
+      "condition_tags": [
+        "需搶登錄",
+        "每卡年限3次"
+      ],
+      "eligible_scope": "限實際持有之 3 張 JCB 晶緻悠遊卡：永豐三井聯名卡（JCB 晶緻悠遊聯名卡）、遠銀快樂卡（JCB 晶緻悠遊聯名卡）、華南簽帳卡（JCB 晶緻悠遊 Debit 卡）。每月 1／11／21 日 09:00 搶登（每梯限量 12,500 卡），當月觸發自動加值 $500 享 $50 現金回饋。",
+      "excluded_note": "每卡每月限登錄 1 次、2026 全年度每卡限登錄 3 次（3 張卡合計最多 9 次）；活動期間 2026/01/01–2026/12/31；華南 i 網購生活卡為 JCB icash 版，不適用本活動。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.specialoffers.jcb/zh-tw/services/transport/autoload2026/",
+      "scope_type": "general",
+      "channel_type": "offline_only",
+      "fx_fee_exempt": false,
+      "fx_fee_note": "",
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "min_spend": "單筆自動加值 $500（須搶登錄）",
+      "min_spend_per_tx_num": 500,
+      "per_tx_cap_spend": "單筆自動加值 $500 封頂（回饋 $50）",
+      "per_tx_cap_num": 500,
+      "monthly_cap_num": 500,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "JCB 悠遊自動加值 10%（3卡）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easycard_autoload"
+      ],
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false
     }
   ],
   "monthly_calendar": [
@@ -9470,7 +10712,7 @@
     {
       "timing": "2026/12/11（週五逢 1 黃金繳費日）",
       "card_name": "悠遊付（帳戶／玉山・台新卡）",
-      "task": "月級最高 3%＋週五會員日 2%＋逢 1 加碼 2% 三重疊加（白金帳戶 7%、一銀帳戶滿百再 +5%、玉山/台新卡 4%），建議上午盡早繳完防逢 1 總額額滿",
+      "task": "月級最高 3%＋週五會員日 2%＋逢 1 加碼 2% 三重疊加（白金帳戶 7%、玉山/台新卡 4%），建議上午盡早繳完防逢 1 總額額滿",
       "start_datetime": "2026-12-11T08:00",
       "recurrence": "單次",
       "rrule": "",
@@ -9490,14 +10732,14 @@
       "has_exact_time": true
     },
     {
-      "timing": "每月 1 日 09:00（及 11、21 日）",
-      "card_name": "JCB 晶緻悠遊卡（遠銀快樂／永豐三井 JCB）",
-      "task": "JCB 官網搶登悠遊卡自動加值 10%（每期限量 12,500 卡，已續辦至 2027/12/31）",
+      "timing": "每月 1 日、11 日、21 日 09:00",
+      "card_name": "JCB 悠遊自動加值 10%（永豐三井／遠銀快樂卡／華南簽帳卡）",
+      "task": "每月 1／11／21 日 09:00 三梯次搶登 JCB 悠遊自動加值 10%（每梯限量 12,500 卡，自動加值 $500 回饋 $50）。適用卡片：永豐三井聯名卡／遠銀快樂卡／華南簽帳卡（每卡每月限 1 次、2026 全年每卡限 3 次，3 卡合計最多 9 次）。",
       "start_datetime": "2026-12-11T09:00",
       "recurrence": "每月 1、11、21 日",
       "rrule": "FREQ=MONTHLY;BYMONTHDAY=1,11,21",
-      "end_date": "2027-12-31",
-      "register_url": "https://www.jcb.tw/zh/consumers/platinum/easycard/index.html",
+      "end_date": "2026-12-31",
+      "register_url": "https://www.specialoffers.jcb/zh-tw/services/transport/autoload2026/",
       "has_exact_time": true
     },
     {
@@ -10178,11 +11420,14 @@
     const CVS_SUB_TERMS = ["7-11", "7-eleven", "統一超商", "全家", "萊爾富", "ok超商"];
 
     const NCCC_SMALL_PAYMENT_GROUPS = [
-      { label: "手搖飲／飲料店（NCCC 高風險）", terms: ["龜記", "50嵐", "麻古", "麻古茶坊", "清心", "清心福全", "得正", "迷客夏", "五桐號", "可不可", "一沐日", "八曜", "八曜和茶", "茶之魔手", "ug tea", "叮哥", "大苑子", "茶湯會", "喫茶小舖", "mr.wish", "大茗", "老賴", "双十八木", "手搖", "飲料", "飲料店", "小仁泉", "豆漿"] },
-      { label: "連鎖速食店（NCCC 高風險）", terms: ["麥當勞", "肯德基", "摩斯", "摩斯漢堡", "mos", "漢堡王", "頂呱呱", "subway", "必勝客", "達美樂", "拿坡里", "sukiya", "すき家", "速食", "速食店"] },
-      { label: "連鎖早餐／平價小吃（NCCC 高風險）", terms: ["拉亞", "拉亞漢堡", "早安美芝城", "q burger", "麥味登", "八方雲集", "六扇門", "早餐", "早餐店", "小吃", "麵店", "便當", "夜市"] },
-      { label: "連鎖咖啡店（NCCC 高風險）", terms: ["星巴克", "路易莎", "cama", "黑沃", "cafe!n", "%arabica", "compose coffee", "客美多", "咖啡"] }
+      { label: "連鎖早餐／平價小吃（NCCC 高風險）", terms: ["麥味登", "mwd", "q burger", "qburger", "拉亞漢堡", "拉亞", "早安美芝城", "美芝城", "弘爺漢堡", "弘爺", "晨間廚房", "八方雲集", "三商巧福", "六扇門", "早餐", "早餐店", "小吃", "麵店", "便當", "夜市"] },
+      { label: "連鎖速食店（NCCC 高風險）", terms: ["摩斯漢堡", "摩斯", "mos", "麥當勞", "肯德基", "漢堡王", "必勝客", "達美樂", "丹丹漢堡", "頂呱呱", "subway", "拿坡里", "sukiya", "すき家", "速食", "速食店"] },
+      { label: "手搖飲／飲料店（NCCC 高風險）", terms: ["五十嵐", "50嵐", "清心福全", "清心", "龜記", "迷客夏", "可不可", "麻古茶坊", "麻古", "得正", "coco", "五桐號", "一沐日", "八曜", "八曜和茶", "茶之魔手", "ug tea", "叮哥", "大苑子", "茶湯會", "喫茶小舖", "mr.wish", "大茗", "老賴", "双十八木", "小仁泉", "豆漿", "手搖", "手搖飲", "飲料", "飲料店"] },
+      { label: "連鎖咖啡店（NCCC 高風險）", terms: ["路易莎", "85度c", "星巴克", "cama", "黑沃", "cafe!n", "%arabica", "compose coffee", "客美多", "咖啡"] },
+      { label: "停車場（NCCC 高風險）", terms: ["停車場", "停車"] }
     ];
+
+    const SMALL_PAYMENT_MERCHANTS = NCCC_SMALL_PAYMENT_GROUPS.flatMap(g => g.terms);
 
     // Daily incremental rules baked into exported HTML
     const DEFAULT_DAILY_RULES = /*__DAILY_RULES_START__*/[]/*__DAILY_RULES_END__*/;
@@ -10203,6 +11448,7 @@
       activeQuick: "",
       easyOnly: false,
       hideExpired: true,
+      todayOnly: true,
       hideHighBarrier: true,
       aiMode: false,
       apiKey: "",
@@ -10380,6 +11626,8 @@
     const easyOnlyToggle = document.getElementById("easyOnlyToggle");
     const aiModeToggle = document.getElementById("aiModeToggle");
     const hideExpiredToggle = document.getElementById("hideExpiredToggle");
+    const todayOnlyToggle = document.getElementById("todayOnlyToggle");
+    const todayOnlyLabel = document.getElementById("todayOnlyLabel");
     const hideHighBarrierToggle = document.getElementById("hideHighBarrierToggle");
     const dailyJsonInput = document.getElementById("dailyJsonInput");
     const dailyImportMsg = document.getElementById("dailyImportMsg");
@@ -10590,44 +11838,190 @@
     // === Channel Payment-Support Profiles & Domestic/Overseas Boundary ===
     const MERCHANT_PAYMENT_PROFILES = [
       {
-        key: "thsr",
-        label: "台灣高鐵（官網／T-EX／車站）",
-        match: ["高鐵", "台灣高鐵", "thsr", "t-ex"],
-        supported_payments: ["physical_card", "google_pay", "samsung_pay", "easycard_autoload"],
-        expanded_tags: ["高鐵", "雙鐵", "交通"],
+        key: "mwd",
+        is_small_payment_risk: true,
+        label: "麥味登（MWD）",
+        match: ["麥味登", "mwd"],
+        supported_payments: ["line_pay", "jkopay", "easywallet", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡/APP線上信用卡"],
+        expanded_tags: ["早餐", "實體餐廳", "行動支付"],
+        include_mobile_payment_general: true,
         region: "domestic",
-        note: "高鐵僅支援實體卡／Google Pay／Samsung Pay／悠遊卡自動加值（自由座），已自動排除 LINE Pay、街口、悠遊付等不支援電支與海外專屬卡。"
+        note: "麥味登支援 LINE Pay、街口支付、悠遊付、悠遊卡與實體卡／APP 線上刷卡，已明確排除 icash Pay、全支付與全盈+PAY。"
+      },
+      {
+        key: "chain_breakfast",
+        is_small_payment_risk: true,
+        label: "連鎖早餐店（拉亞／美芝城／Q Burger／弘爺）",
+        match: ["拉亞", "美芝城", "q burger", "qburger", "弘爺", "晨間廚房"],
+        supported_payments: ["line_pay", "jkopay", "easywallet", "taiwan_pay", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["LINE Pay", "街口支付", "悠遊付", "台灣 Pay", "實體卡/Google Pay"],
+        expanded_tags: ["早餐", "實體餐廳", "行動支付"],
+        include_mobile_payment_general: true,
+        region: "domestic",
+        note: "常見連鎖早餐店以 LINE Pay、街口、悠遊付、台灣 Pay 為主，已排除 icash Pay、全支付與全盈+PAY。"
+      },
+      {
+        key: "thsr",
+        label: "台灣高鐵（T-EX App／官網／車站）",
+        match: ["高鐵", "台灣高鐵", "t-ex", "thsr"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["實體卡", "Google Pay", "Samsung Pay"],
+        expanded_tags: ["高鐵", "台灣高鐵", "雙鐵", "交通"],
+        region: "domestic",
+        note: "台灣高鐵僅支援實體信用卡、Google Pay／Samsung Pay（含 T-EX App／官網線上購票），已自動排除 LINE Pay／街口／悠遊付／台灣 Pay／icash Pay 與海外專屬卡。"
       },
       {
         key: "tra",
-        label: "台鐵（官網／台鐵e訂通／車站）",
-        match: ["台鐵", "臺鐵", "火車", "區間車", "自強號", "普悠瑪", "太魯閣"],
-        supported_payments: ["physical_card", "google_pay", "samsung_pay", "easycard_autoload", "jkopay", "easywallet", "pxpay_plus", "pluspay", "icash_pay", "taiwan_pay", "twqr", "ipass_money", "line_pay_money", "pi_wallet"],
+        label: "台鐵（火車／台鐵e訂通）",
+        match: ["台鐵", "臺鐵", "火車"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "easycard_autoload", "line_pay", "jkopay", "easywallet", "pxpay_plus", "pluspay", "icash_pay", "taiwan_pay", "ipass_money"],
+        accepted_labels: ["實體卡", "Google Pay", "悠遊卡", "LINE Pay", "街口支付", "悠遊付", "全支付", "全盈+PAY", "icash Pay", "台灣 Pay"],
         expanded_tags: ["台鐵", "雙鐵", "交通"],
         region: "domestic",
-        note: "台鐵支援實體卡、Google Pay／Samsung Pay、悠遊卡及 9 大掃碼電支（街口／悠遊付／全支付／台灣Pay 等），已隔離海外專屬卡。"
+        note: "台鐵支援實體卡、Google Pay／Samsung Pay、悠遊卡及 9 大掃碼電支，已隔離海外專屬卡。"
+      },
+      {
+        key: "seven_eleven",
+        label: "7-ELEVEN（7-11）",
+        match: ["7-11", "7-eleven", "統一超商", "小七"],
+        supported_payments: ["icash_pay", "open_wallet", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["icash Pay", "OPEN 錢包", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
+        expanded_tags: ["超商", "7-11"],
+        region: "domestic",
+        note: "7-11 支援 icash Pay、OPEN 錢包、LINE Pay、街口、悠遊付、悠遊卡等，已排除全支付與全盈+PAY。"
+      },
+      {
+        key: "familymart",
+        label: "全家便利商店（FamilyMart）",
+        match: ["全家", "familymart", "famipay"],
+        supported_payments: ["pluspay", "my_famipay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["全盈+PAY", "My FamiPay", "LINE Pay", "街口支付", "悠遊付", "全支付", "悠遊卡"],
+        expanded_tags: ["超商", "全家"],
+        region: "domestic",
+        note: "全家支援全盈+PAY、My FamiPay、LINE Pay、街口、悠遊付、全支付等，已排除 icash Pay。"
+      },
+      {
+        key: "hilife",
+        label: "萊爾富（Hi-Life）",
+        match: ["萊爾富", "hilife", "hi-life"],
+        supported_payments: ["hipay", "ipass_money", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["HiPay", "iPASS MONEY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
+        expanded_tags: ["超商", "萊爾富"],
+        region: "domestic",
+        note: "萊爾富支援 HiPay、iPASS MONEY、LINE Pay、街口、悠遊付、實體卡等，已排除 icash Pay、全支付與全盈+PAY。"
+      },
+      {
+        key: "okmart",
+        label: "OK 超商（OKmart）",
+        match: ["ok超商", "ok mart", "okmart"],
+        supported_payments: ["pluspay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        accepted_labels: ["全盈+PAY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
+        expanded_tags: ["超商", "OK超商"],
+        region: "domestic",
+        note: "OK 超商支援全盈+PAY、LINE Pay、街口、悠遊付、實體卡等，已排除 icash Pay 與全支付。"
+      },
+      {
+        key: "mcdonalds",
+        is_small_payment_risk: true,
+        label: "麥當勞（McDonald's）",
+        match: ["麥當勞", "mcdonald"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "jkopay", "easycard_autoload", "mcard"],
+        accepted_labels: ["實體卡", "Google Pay", "Samsung Pay", "LINE Pay", "街口支付", "點點卡", "悠遊卡"],
+        expanded_tags: ["速食", "實體餐廳", "麥當勞"],
+        region: "domestic",
+        note: "麥當勞支援實體卡、Google Pay、LINE Pay、街口支付、點點卡與悠遊卡，已排除 icash Pay、全支付與全盈+PAY。"
+      },
+      {
+        key: "starbucks",
+        is_small_payment_risk: true,
+        label: "星巴克（Starbucks）",
+        match: ["星巴克", "starbucks"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "icash_pay", "open_wallet", "easycard_autoload"],
+        accepted_labels: ["實體卡", "Google Pay", "LINE Pay", "icash Pay", "OPEN 錢包", "悠遊卡"],
+        expanded_tags: ["咖啡", "實體餐廳", "星巴克"],
+        region: "domestic",
+        note: "星巴克支援實體卡、Google Pay、LINE Pay、icash Pay、OPEN 錢包等，已排除全支付與全盈+PAY。"
+      },
+      {
+        key: "louisa",
+        is_small_payment_risk: true,
+        label: "路易莎咖啡（Louisa）",
+        match: ["路易莎", "louisa"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload"],
+        accepted_labels: ["實體卡", "Google Pay", "LINE Pay", "街口支付", "悠遊付", "台灣 Pay", "悠遊卡"],
+        expanded_tags: ["咖啡", "實體餐廳", "路易莎"],
+        include_mobile_payment_general: true,
+        region: "domestic",
+        note: "路易莎支援 LINE Pay、街口、悠遊付、台灣 Pay、悠遊卡與實體卡，已排除 icash Pay、全支付與全盈+PAY。"
+      },
+      {
+        key: "cosmed",
+        label: "康是美（Cosmed）",
+        match: ["康是美", "cosmed"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "icash_pay", "open_wallet", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload"],
+        accepted_labels: ["實體卡", "Google Pay", "icash Pay", "OPEN 錢包", "LINE Pay", "街口支付", "悠遊付"],
+        expanded_tags: ["藥妝", "康是美"],
+        region: "domestic",
+        note: "康是美支援 icash Pay、OPEN 錢包、LINE Pay、街口、悠遊付與實體卡，已排除全支付與全盈+PAY。"
+      },
+      {
+        key: "watsons",
+        label: "屈臣氏（Watsons）",
+        match: ["屈臣氏", "watsons"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "pluspay", "taiwan_pay", "easycard_autoload"],
+        accepted_labels: ["實體卡", "Google Pay", "LINE Pay", "街口支付", "悠遊付", "全支付", "全盈+PAY"],
+        expanded_tags: ["藥妝", "屈臣氏"],
+        region: "domestic",
+        note: "屈臣氏支援 LINE Pay、街口、悠遊付、全支付、全盈+PAY 與實體卡，已排除 icash Pay。"
+      },
+      {
+        key: "pxmart",
+        label: "全聯福利中心／大全聯",
+        match: ["全聯", "大全聯", "pxmart", "px mart"],
+        supported_payments: ["pxpay", "pxpay_plus", "physical_card"],
+        accepted_labels: ["全支付", "PX Pay", "指定實體卡"],
+        expanded_tags: ["全聯", "量販百貨"],
+        region: "domestic",
+        note: "全聯僅支援全支付、PX Pay 與指定銀行信用卡，已排除 LINE Pay、街口、悠遊付、icash Pay 與全盈+PAY。"
+      },
+      {
+        key: "carrefour",
+        label: "家樂福（Carrefour）",
+        match: ["家樂福", "carrefour"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "jkopay", "icash_pay", "open_wallet", "easywallet", "taiwan_pay", "pxpay_plus"],
+        accepted_labels: ["實體卡", "Google Pay", "LINE Pay", "街口支付", "icash Pay", "全支付", "悠遊付"],
+        expanded_tags: ["家樂福", "量販百貨"],
+        region: "domestic",
+        note: "家樂福支援實體卡、LINE Pay、街口、icash Pay、全支付、悠遊付等，已排除全盈+PAY。"
       },
       {
         key: "sports_apparel",
         label: "運動用品／服飾零售（實體門市）",
         match: ["摩曼頓", "momentum", "迪卡儂", "decathlon", "abc-mart", "abcmart", "鞋全家福", "nike", "adidas", "new balance", "uniqlo", "gu", "net", "運動用品", "服飾零售", "運動/服飾零售", "運動服飾"],
         supported_payments: ["physical_card", "google_pay", "samsung_pay", "line_pay", "jkopay", "taiwan_pay"],
+        accepted_labels: ["實體卡", "Google Pay", "Samsung Pay", "LINE Pay", "街口支付", "台灣 Pay"],
         expanded_tags: ["運動用品", "服飾零售", "行動支付", "國內一般"],
         include_mobile_payment_general: true,
         region: "domestic",
-        note: "支援實體卡、Google Pay／Samsung Pay、LINE Pay、街口支付、台灣 Pay。💡 若門市位於百貨商場內，可改看對應百貨錢包（skm pay／Breeze Pay／HAPPY GO Pay）。"
+        note: "支援實體卡、Google Pay／Samsung Pay、LINE Pay、街口支付、台灣 Pay（已排除 icash Pay／全支付／全盈+PAY）。💡 若門市位於百貨商場內，可改看對應百貨錢包（skm pay／Breeze Pay／HAPPY GO Pay）。"
       },
       {
         key: "digital_gaming",
         label: "數位遊戲平台（海外線上刷卡）",
         match: ["epic", "epic games", "epic store", "epic games store", "steam", "playstation", "psn", "ps store", "nintendo", "eshop", "switch", "xbox", "battle.net"],
         supported_payments: ["physical_card"],
+        accepted_labels: ["線上信用卡/簽帳卡"],
         expanded_tags: ["數位遊戲", "海外網購", "網購"],
         is_online: true,
         region: "overseas",
-        note: "僅限線上刷卡（信用卡／簽帳金融卡），屬海外請款（可能收 1.5% 海外手續費），已嚴格排除台灣實體掃碼電支與實體餐廳活動。"
+        note: "僅限線上刷卡（信用卡／簽帳金融卡），屬海外請款（可能收 1.5% 海外手續費），已嚴格排除台灣實體掃碼電支與實體限定活動。"
       }
     ];
+
+    const MERCHANT_ACCEPTED_PAYMENTS = Object.fromEntries(
+      MERCHANT_PAYMENT_PROFILES.map(p => [p.key, { label: p.label, payments: p.supported_payments, labels: p.accepted_labels || [] }])
+    );
 
     const OVERSEAS_QUERY_HINTS = [
       "海外", "國外", "外幣", "出國", "旅遊", "日本", "日幣", "日圓", "東京", "大阪", "沖繩", "京都", "北海道",
@@ -10657,6 +12051,78 @@
       return MERCHANT_PAYMENT_PROFILES.find(p => p.match.some(m => qLower.includes(m))) || null;
     }
 
+    function formatValidDaysZh(days) {
+      if (!Array.isArray(days) || days.length === 0) return "";
+      const names = ["日", "一", "二", "三", "四", "五", "六"];
+      const s = new Set(days);
+      if (s.size === 5 && [1,2,3,4,5].every(d => s.has(d))) return "限平日(週一至五)";
+      if (s.size === 2 && s.has(0) && s.has(6)) return "限週六日";
+      if (s.size === 3 && s.has(5) && s.has(6) && s.has(0)) return "限週五至日";
+      return "限週" + days.map(d => names[d] || "").join("、");
+    }
+
+    function checkSingleRuleAvailability(rule, nowDate) {
+      if (!rule) return { available: true, reason: "" };
+      const now = (nowDate && typeof nowDate.getDay === "function") ? nowDate : new Date();
+      const todayDay = now.getDay();
+      const todayDate = now.getDate();
+
+      if (Array.isArray(rule.valid_days) && rule.valid_days.length > 0 && !rule.valid_days.includes(todayDay)) {
+        return { available: false, reason: formatValidDaysZh(rule.valid_days) };
+      }
+      if (Array.isArray(rule.valid_month_days) && rule.valid_month_days.length > 0 && !rule.valid_month_days.includes(todayDate)) {
+        return { available: false, reason: "限每月" + rule.valid_month_days.join("/") + "日" };
+      }
+      if (rule.valid_time_range && typeof rule.valid_time_range === "string" && rule.valid_time_range.includes("-")) {
+        const [startStr, endStr] = rule.valid_time_range.split("-").map(s => s.trim());
+        const [sh, sm] = startStr.split(":").map(Number);
+        const [eh, em] = endStr.split(":").map(Number);
+        if (!Number.isNaN(sh) && !Number.isNaN(eh)) {
+          const curMin = now.getHours() * 60 + now.getMinutes();
+          const startMin = sh * 60 + (sm || 0);
+          const endMin = eh * 60 + (em || 0);
+          if (curMin < startMin || curMin > endMin) {
+            return { available: false, reason: "限 " + rule.valid_time_range };
+          }
+        }
+      }
+      // Code-level regex safeguard on card_name so no weekday-restricted title ever slips through
+      const title = String(rule.card_name || "");
+      const titleDays = extractWeekdaysFromTitle(title);
+      if (titleDays && titleDays.length > 0 && !titleDays.includes(todayDay)) {
+        return { available: false, reason: formatValidDaysZh(titleDays) };
+      }
+      return { available: true, reason: "" };
+    }
+
+    function extractWeekdaysFromTitle(title) {
+      if (!title) return null;
+      if (/週五[–\-~至]日|週五[–\-~至]週日|星期五[–\-~至]日/.test(title)) return [5, 6, 0];
+      if (/週一[–\-~至]四|週一[–\-~至]週四/.test(title)) return [1, 2, 3, 4];
+      if (/週四五|週四、五|週四與週五/.test(title)) return [4, 5];
+      if (/週六日|週六、日|週末|周末|國定例假日|假日刷/.test(title)) return [0, 6];
+      if (/平日/.test(title)) return [1, 2, 3, 4, 5];
+      const map = { "日": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6 };
+      const found = new Set();
+      const re = /(?:週|星期|禮拜)([一二三四五六日])/g;
+      let match;
+      while ((match = re.exec(title)) !== null) {
+        if (match[1] in map) found.add(map[match[1]]);
+      }
+      return found.size > 0 ? [...found] : null;
+    }
+
+    function evaluateRuleAvailabilityToday(rule, nowDate) {
+      if (!rule) return { available: true, reason: "" };
+      if (rule.is_stacked) {
+        const pRes = checkSingleRuleAvailability(rule.platform_rule, nowDate);
+        if (!pRes.available) return pRes;
+        const fRes = checkSingleRuleAvailability(rule.funding_rule, nowDate);
+        if (!fRes.available) return fRes;
+      }
+      return checkSingleRuleAvailability(rule, nowDate);
+    }
+
     function isPaymentCompatibleWithProfile(rule, profile) {
       if (!profile || !rule || rule.is_secret) return true;
       const accepted = Array.isArray(rule.accepted_by_payment) && rule.accepted_by_payment.length > 0
@@ -10673,6 +12139,8 @@
         if (isMerchantOnly(r)) return false;
         if (r.category === "實體餐廳" || r.category === "繳費電信保費" || r.category === "超商") return false;
         if (r.stack_layer === "platform") return false;
+        if (state.todayOnly && !evaluateRuleAvailabilityToday(r).available) return false;
+        if (r.requires_merchant_support) return false;
         if (state.hideHighBarrier && r.is_high_barrier) return false;
         if (state.easyOnly && !isEasyRule(r)) return false;
         const amt = Number(state.amount) || 0;
@@ -10717,6 +12185,26 @@
         }
         // 4. Exclude merchant_only unless rule explicitly matches query brand
         if (strictMerchantBrand && isMerchantOnly(r) && !ruleExplicitlyMatchesQuery(r, qLower, [])) return false;
+        // 4b. Tightened merchant-support gate for icash Pay / 全支付 / 全盈+PAY
+        if (qLower && r.requires_merchant_support) {
+          const userExplicitWallet = /(icash|全支付|全盈|twqr|愛金卡)/.test(qLower);
+          const isBroadOrQuick = Boolean(BROAD_CATEGORY_MAP[rawQuery.trim()] || QUICK_MAP[rawQuery.trim()]);
+          if (!userExplicitWallet && !isBroadOrQuick) {
+            const accepted = Array.isArray(r.accepted_by_payment) ? r.accepted_by_payment : [];
+            const supportedByProfile = Boolean(profile && accepted.some(p => (profile.supported_payments || []).includes(p)));
+            const explicitMerchantHit = ruleExplicitlyMatchesQuery(r, qLower, []);
+            if (!supportedByProfile && !explicitMerchantHit) return false;
+          }
+        }
+        // 4b-2. Root NCCC Small Payment Firewall (hard-exclude small_payment_ok=false physical cards on NCCC risk merchants)
+        const ncccInfo = qLower ? detectSmallPaymentRisk(rawQuery) : { isRisk: false };
+        const isSmallPayRisk = Boolean(ncccInfo.isRisk || (profile && profile.is_small_payment_risk));
+        if (isSmallPayRisk) {
+          const explicitBrandMatch = isMerchantOnly(r) && ruleExplicitlyMatchesQuery(r, qLower, []);
+          if (!r.small_payment_ok && !r.small_payment_bypass && !explicitBrandMatch) return false;
+        }
+        // 4c. Today-only weekday / month-day / time-window + title regex safeguard
+        if (state.todayOnly && !evaluateRuleAvailabilityToday(r).available) return false;
         // 5. High-barrier toggle (>= $10,000 or top-N ranking)
         if (hideHighBarrier && r.is_high_barrier) return false;
         // 6. Amount below min_spend hard exclusion from Top 5
@@ -11061,6 +12549,7 @@
         if (!allowed.includes(ftype)) return false;
         if (allowedBanks && !allowedBanks.some(b => String(f.bank || "").includes(b))) return false;
         if (easyOnly && !isEasyRule(f)) return false;
+        if (state.todayOnly && !evaluateRuleAvailabilityToday(f).available) return false;
         return true;
       });
 
@@ -11195,6 +12684,7 @@
     function applyAutoStacking(rulesList, allRules, easyOnly, amount) {
       return rulesList.map(rule => {
         if (!rule || rule.is_secret || rule.stack_layer !== "platform") return rule;
+        if (state.todayOnly && !evaluateRuleAvailabilityToday(rule).available) return rule;
         const fundings = findBestFundingLayers(rule, allRules, easyOnly, amount);
         if (fundings.length === 0) return rule;
         const best = fundings[0];
@@ -11277,6 +12767,10 @@
             : "bg-slate-200 text-slate-700";
 
       const condBadge = getSemanticConditionBadge(rule);
+      const availToday = evaluateRuleAvailabilityToday(rule);
+      const notTodayBadge = !availToday.available
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 border border-slate-300">⏳ 非今日適用（${escapeHtml(availToday.reason)}）</span>`
+        : "";
       const stackBadge = rule.is_stacked
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white border border-indigo-700">⚡ 雙重疊加</span>`
         : "";
@@ -11313,6 +12807,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
                 <span class="px-2 py-0.5 rounded-md text-xs font-black ${rankColor}">#${idx + 1}</span>
+                ${notTodayBadge}
                 ${stackBadge}
                 ${condBadge}
                 ${promoBadge}
@@ -11584,7 +13079,7 @@
 
       const prompt = [
         "你是台灣信用卡與行動支付理財專家。使用者輸入：「" + q + "」" + (state.amount > 0 ? "（消費金額：NT$" + state.amount + "）" : "") + "。",
-        "1. 判斷業態 inferred_category、is_online（是否為線上消費）、is_overseas（是否為海外／外幣請款，如 Epic Games Store/Steam/PSN/Nintendo/Amazon 等皆為 true）、allowed_payments（僅限實際支援的支付代碼：physical_card, google_pay, samsung_pay, easycard_autoload, line_pay, jkopay, easywallet, pxpay_plus, pluspay, icash_pay, taiwan_pay）。當 is_online=true 時嚴禁回傳 ch=offline_only 的實體限定卡。",
+        "1. 先判斷該商家實際接受的支付方式 allowed_payments（僅限實際支援代碼：physical_card, google_pay, samsung_pay, easycard_autoload, line_pay, jkopay, easywallet, pxpay_plus, pluspay, icash_pay, taiwan_pay），嚴禁推薦該商家不支援的行動支付（特別是 icash_pay、pxpay_plus、pluspay 若非明確特約門市嚴禁納入）；同時判斷 inferred_category、is_online、is_overseas，當 is_online=true 時嚴禁回傳 ch=offline_only 的實體限定卡。",
         "2. 線上海外平台（如 Epic Games Store）allowed_payments 僅為 [\"physical_card\"]，嚴禁選實體餐廳、台灣實體掃碼電支（悠遊付/街口/全支付等）或未點名該品牌的 merchant_only 卡！",
         "3. 台灣高鐵僅支援 physical_card/google_pay/samsung_pay/easycard_autoload；使用者不使用 Apple Pay，嚴禁推薦 Apple Pay。",
         "4. 國內消費嚴禁選 region_scope=overseas 的卡；未達 min_spend 或萬元排名活動嚴禁選入；絕不可因排除提醒文字選卡。",
@@ -12362,6 +13857,19 @@
       renderSearchResults();
     });
 
+    const WEEKDAY_ZH = ["日", "一", "二", "三", "四", "五", "六"];
+    function updateTodayToggleLabel() {
+      if (!todayOnlyLabel) return;
+      const d = new Date();
+      todayOnlyLabel.textContent = `📅 只看今天(週${WEEKDAY_ZH[d.getDay()]})`;
+    }
+    updateTodayToggleLabel();
+    if (todayOnlyToggle) {
+      todayOnlyToggle.addEventListener("change", e => {
+        state.todayOnly = e.target.checked;
+        renderSearchResults();
+      });
+    }
     if (hideHighBarrierToggle) {
       hideHighBarrierToggle.addEventListener("change", e => {
         state.hideHighBarrier = e.target.checked;
