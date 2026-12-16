@@ -133,6 +133,7 @@
           <button type="button" data-quick="旅遊海外" class="quick-btn shrink-0 text-xs font-semibold py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">✈️ 旅遊海外</button>
           <button type="button" data-quick="量販百貨" class="quick-btn shrink-0 text-xs font-semibold py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">🏬 量販百貨</button>
           <button type="button" data-quick="交通加油" class="quick-btn shrink-0 text-xs font-semibold py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">⛽ 交通加油</button>
+          <button type="button" data-quick="電影院" class="quick-btn shrink-0 text-xs font-semibold py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">🎬 電影院</button>
           <button type="button" data-quick="繳費" class="quick-btn shrink-0 text-xs font-semibold py-1.5 px-3 rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">🧾 繳費</button>
         </div>
 
@@ -439,7 +440,7 @@
   <script>
     const CARD_DB = {
   "updated_at": "2026-12",
-  "built_at": "2026-12-12T21:00:00+08:00",
+  "built_at": "2026-12-17T00:05:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -2627,7 +2628,12 @@
         "假日",
         "週末",
         "保費",
-        "LINE Pay"
+        "LINE Pay",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票"
       ],
       "rate_num": 2,
       "rate_text": "國內國定例假日切「假日刷」不限通路 2%（含手動刷保費與 LINE Pay）",
@@ -2671,7 +2677,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "is_movie_general": true
     },
     {
       "id": "c18_ins",
@@ -2982,7 +2989,13 @@
         "海外",
         "悠遊卡",
         "自動加值",
-        "好市多加油"
+        "好市多加油",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "ez訂"
       ],
       "rate_num": 5,
       "rate_text": "大戶 Plus 國內全通路／悠遊卡自動加值 5% 現金（大戶等級 3.5%／悠遊卡 3%）",
@@ -2992,7 +3005,7 @@
         "需帳戶自動扣繳",
         "需數位帳戶任務"
       ],
-      "eligible_scope": "國內全通路一般消費（含高鐵／台鐵直刷與悠遊卡自動加值），免切換權益（須 DAWHO 自扣＋大戶／Plus 等級）。",
+      "eligible_scope": "國內不限通路一般消費（含全台電影院、高鐵／台鐵直刷與悠遊卡自動加值），免切換權益（須 DAWHO 自扣＋大戶 3.5%／大戶 Plus 5% 等級）。",
       "excluded_note": "排除超商、全聯/大全聯、分期與保費加碼；平均財富不含股票庫存（大戶可單筆換匯5千保級）。",
       "end_date": "2026/12/31",
       "source_url": "https://dawho.tw/hot/2026h2offer/",
@@ -3028,7 +3041,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "is_movie_general": true
     },
     {
       "id": "c23_overseas",
@@ -3818,7 +3832,24 @@
         "蝦皮",
         "電影",
         "影城",
-        "樂園"
+        "樂園",
+        "電影院",
+        "看電影",
+        "電影票",
+        "新光影城",
+        "威秀影城",
+        "威秀",
+        "國賓影城",
+        "國賓",
+        "秀泰影城",
+        "秀泰",
+        "美麗華大直影城",
+        "美麗華影城",
+        "in89",
+        "喜樂時代",
+        "微風影城",
+        "樂聲影城",
+        "ez訂"
       ],
       "rate_num": 4.88,
       "rate_text": "4.88% 現金積點（0.88%＋三大通路 3%＋滙豐自扣 1%）",
@@ -3827,14 +3858,14 @@
         "無腦刷",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "國內外一般實體餐廳（MCC 5812/5813/5814）、百貨購物、蝦皮、影城與樂園；權益已延至2027/3/31。",
+      "eligible_scope": "國內外一般實體餐廳（MCC 5812/5813/5814）、百貨購物、蝦皮、全台電影院（MCC 7832，官網明列新光／威秀／國賓／秀泰等）與主題樂園；權益已延至 2027/03/31。",
       "excluded_note": "排除Uber Eats/foodpanda外送平台；務必直刷實體卡（綁LINE Pay/街口/Google Pay／Samsung Pay易因MCC碼不符失3%）。",
       "end_date": "2027/03/31",
       "source_url": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "best_path": "直接刷實體卡或 Google Pay／Samsung Pay 感應（不排除 NCCC 小額支付，切勿改綁 LINE Pay／街口以免掉回 0.88%）",
+      "best_path": "電影院臨櫃直刷實體卡，或於影城官網／APP 直接輸入卡號訂票皆享最高 4.88%（切勿改綁 LINE Pay／街口以免 MCC 碼不符掉回 0.88%）",
       "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
@@ -3852,13 +3883,14 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "is_movie_general": true
     },
     {
       "id": "c33",
@@ -11152,6 +11184,875 @@
         "悠遊卡"
       ],
       "wallet_id": ""
+    },
+    {
+      "id": "mv_ts_shinkong_wk",
+      "bank": "台新銀行",
+      "card_name": "台新全卡（Richart／大全聯／簽帳卡）｜新光影城平日 2D 全票 6 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "新光影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "台新"
+      ],
+      "rate_num": 40,
+      "rate_text": "週一～週四 2D 全票 6 折（換算省 40%・票價現折）",
+      "discount_type": "ticket_discount",
+      "discount_badge": "6折",
+      "discount_sub": "省40%",
+      "monthly_cap_spend": "每卡每日限購 4 張（當日場次）",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "台新全卡（含 Richart 卡／大全聯聯名卡／Richart 簽帳卡／台新簽帳卡）週一～週四於全台新光影城現場刷實體卡購買 2D 全票享 6 折。",
+      "excluded_note": "限實體卡現場臨櫃刷卡購買當日場次，不適用行動支付（Google Pay／LINE Pay 等）與網路訂票；國定假日／連續假日不適用平日 6 折。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-001391/",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "shinkong"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "限攜帶台新實體卡於新光影城臨櫃刷卡購票（不適用行動支付／網路訂票），每卡每日限 4 張",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新全卡（新光平日6折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ts_shinkong_we",
+      "bank": "台新銀行",
+      "card_name": "台新全卡（Richart／大全聯／簽帳卡）｜新光影城假日早場／夜貓價・B.O.X. 9 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "新光影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "台新",
+        "假日"
+      ],
+      "rate_num": 15,
+      "rate_text": "週五～週日／國定假日享 2D 早場／夜貓價、B.O.X. 9 折（Richart 卡假日刷再疊 2%）",
+      "discount_type": "ticket_discount",
+      "discount_badge": "早場價/9折",
+      "discount_sub": "Richart再疊2%",
+      "monthly_cap_spend": "每卡每日限購 4 張（當日場次）",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "台新全卡週五～週日與國定假日於新光影城臨櫃刷實體卡享 2D 早場／夜貓價、B.O.X. 全票 9 折；持 Richart 卡假日切換「假日刷」方案還可再享 2% 台新 Point。",
+      "excluded_note": "限實體卡臨櫃購票，不適用行動支付與網路訂票；Richart 卡 2% 需於當日切換「假日刷」權益。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-001391/",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "shinkong"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "新光影城臨櫃刷台新實體卡享早場／夜貓價或 B.O.X. 9 折；週末刷 Richart 卡切「假日刷」再賺 2%（不適用行動支付）",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新全卡（新光假日）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        5,
+        6,
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ts_shinkong_sp",
+      "bank": "台新銀行",
+      "card_name": "台新全卡（Richart／大全聯／簽帳卡）｜新光影城天天特殊廳 8 折／86 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "新光影城",
+        "MX4D",
+        "Dolby",
+        "ATMOS",
+        "LUXE",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票"
+      ],
+      "rate_num": 20,
+      "rate_text": "天天 MX4D／Dolby Cinema 8 折（省 20%）、3D／ATMOS／LUXE 86 折（省 14%）",
+      "discount_type": "ticket_discount",
+      "discount_badge": "8折起",
+      "discount_sub": "特殊廳省20%",
+      "monthly_cap_spend": "每卡每日限購 4 張",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "台新全卡（含簽帳卡）天天於新光影城購買特殊影廳全票享 MX4D／Dolby Cinema 8 折、3D／ATMOS／LUXE 86 折；週末搭 Richart 卡假日刷再疊 2%。",
+      "excluded_note": "限實體卡臨櫃購買特殊廳全票，不適用行動支付。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-001391/",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "shinkong"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "新光影城臨櫃刷台新實體卡買 MX4D／Dolby Cinema 享 8 折、3D／ATMOS／LUXE 享 86 折（不適用行動支付）",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新全卡（新光特殊廳）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_dbs_vieshow_wk",
+      "bank": "星展銀行",
+      "card_name": "星展全卡（eco 永續卡／傳說對決卡）｜威秀影城平日 2D／TITAN 6 折・3D／IMAX 8 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "威秀影城",
+        "威秀",
+        "TITAN",
+        "IMAX",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "星展"
+      ],
+      "rate_num": 40,
+      "rate_text": "週一～週四 2D／TITAN 全票 6 折（省 40%）、3D／IMAX 8 折＋小爆中可加購 $49",
+      "discount_type": "ticket_discount",
+      "discount_badge": "6折",
+      "discount_sub": "省40%",
+      "monthly_cap_spend": "每日限用 1 次（2D 最多 2 張／3D・IMAX 最多 4 張）",
+      "condition_tags": [
+        "免登錄",
+        "票價現折"
+      ],
+      "eligible_scope": "星展全卡（含星展 eco 永續卡／傳說對決聯名卡，排除喜憨兒認同卡）週一～週四於全台威秀影城／MUVIE CINEMAS 臨櫃或官網／APP 訂票皆享 6 折起，免簽單！",
+      "excluded_note": "限使用星展實體卡臨櫃或於威秀官網／官方 APP 輸入卡號訂票，不適用行動支付與 ez訂代售；每卡每日擇一優惠使用 1 次。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.dbs.com.tw/personal-zh/cards/offers/vsoffer/index.html",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "vieshow"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "免簽單！威秀臨櫃刷星展實體卡，或威秀官網／官方 APP 線上輸入卡號訂票皆享 6 折（每日限 2 張），加購小爆＋中可只要 $49",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "2D 每日 2 張／3D 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "星展全卡（威秀平日6折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "both",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_dbs_vieshow_we",
+      "bank": "星展銀行",
+      "card_name": "星展全卡（eco 永續卡／傳說對決卡）｜威秀影城假日全票 85 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "威秀影城",
+        "威秀",
+        "TITAN",
+        "IMAX",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "星展",
+        "假日"
+      ],
+      "rate_num": 15,
+      "rate_text": "週五～週日／國定假日 2D／3D／IMAX／TITAN 全票 85 折（省 15%）＋小爆中可加購 $49",
+      "discount_type": "ticket_discount",
+      "discount_badge": "85折",
+      "discount_sub": "省15%",
+      "monthly_cap_spend": "每日限用 1 次（最多 4 張）",
+      "condition_tags": [
+        "免登錄",
+        "票價現折"
+      ],
+      "eligible_scope": "星展全卡（含星展 eco 永續卡／傳說對決聯名卡）週五～週日及國定假日於威秀影城臨櫃或官網／官方 APP 訂票享全票 85 折，加購小爆＋中可 $49。",
+      "excluded_note": "限星展實體卡臨櫃或威秀官網／官方 APP 線上輸入卡號訂票，不適用行動支付與第三方代售。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.dbs.com.tw/personal-zh/cards/offers/vsoffer/index.html",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "vieshow"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "免簽單！威秀臨櫃刷星展實體卡，或威秀官網／APP 線上輸入卡號訂票享 85 折（每日限 4 張），加購小爆＋中可 $49",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "星展全卡（威秀假日85折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "both",
+      "valid_days": [
+        5,
+        6,
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ts_vieshow_wk",
+      "bank": "台新銀行",
+      "card_name": "台新全卡（Richart／大全聯／簽帳卡）｜威秀影城平日 2D 全票 7 折",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "威秀影城",
+        "威秀",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "台新"
+      ],
+      "rate_num": 30,
+      "rate_text": "週一～週四 2D 全票 7 折（省 30%），天天小爆＋中可優惠價 $80",
+      "discount_type": "ticket_discount",
+      "discount_badge": "7折",
+      "discount_sub": "省30%",
+      "monthly_cap_spend": "依威秀現場公告（每日限購）",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "台新全卡（含簽帳金融卡）週一～週四於全台威秀影城享 2D 全票 7 折，天天加購小爆＋中可 $80（不含 MUVIE CINEMAS）。",
+      "excluded_note": "限實體卡臨櫃購票，不適用行動支付；若已持有星展 eco／傳說對決卡，平日威秀 6 折更省！",
+      "end_date": "2026/12/31",
+      "source_url": "https://mkpcard.taishinbank.com.tw/tscccms/promotion/detail/WM_20211230090605804",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "vieshow"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "威秀臨櫃刷台新實體卡享平日 2D 7 折（不適用行動支付；若帶星展卡可享更優 6 折）",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "依影城公告",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新全卡（威秀平日7折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ubot_ambassador",
+      "bank": "聯邦銀行",
+      "card_name": "聯邦信用卡（微風聯名卡／LINE Bank 聯名卡）｜國賓影城／微風影城天天 65 折起",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "國賓影城",
+        "國賓",
+        "微風影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "聯邦"
+      ],
+      "rate_num": 35,
+      "rate_text": "平假日天天 2D 全票 65 折起（省 35%，需 $499 實體簽單）；免簽單天天享現場優待票價",
+      "discount_type": "ticket_discount",
+      "discount_badge": "65折",
+      "discount_sub": "省35%・需簽單",
+      "monthly_cap_spend": "每卡每日限購當日場次 2 張（優待票限 4 張）",
+      "condition_tags": [
+        "票價現折",
+        "限實體卡臨櫃",
+        "需實體簽單"
+      ],
+      "eligible_scope": "聯邦信用卡（含微風聯名卡、聯邦 LINE Bank 聯名卡）於全台國賓影城（含微風廣場國賓影城）現場刷實體卡，憑當月或上月單筆滿 $499 同卡號實體簽單正本，天天享 2D 一般廳全票 65 折起；憑卡享小爆＋中可 $120。",
+      "excluded_note": "限實體信用卡臨櫃購買當日場次，不適用網路訂票、行動支付與聯邦 Visa 金融卡；電子簽單／繳費明細不適用，無簽單則享現場優待票價。",
+      "end_date": "2026/12/31",
+      "source_url": "https://activity.ubot.com.tw/aws_act/2026/2026ambassador/index.htm",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "ambassador"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "國賓／微風影城臨櫃刷聯邦實體信用卡＋出示單筆滿 $499 同卡號實體簽單正本享 65 折（不適用行動支付與 Visa 金融卡）",
+      "min_spend": "需當月／上月單筆 $499 實體簽單",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 2 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "聯邦卡（國賓天天65折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ts_ambassador_we",
+      "bank": "台新銀行",
+      "card_name": "台新 Richart 卡／台新簽帳金融卡｜國賓影城週五～週日 2D 全票 7 折起",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "國賓影城",
+        "國賓",
+        "微風影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "台新",
+        "假日"
+      ],
+      "rate_num": 30,
+      "rate_text": "週五～週日 2D 全票 7 折起（省 30%，需 $999 實體簽單）；全卡友免簽單天天優待票價",
+      "discount_type": "ticket_discount",
+      "discount_badge": "7折",
+      "discount_sub": "省30%・需簽單",
+      "monthly_cap_spend": "每卡每日限購當日同場次 2 張",
+      "condition_tags": [
+        "票價現折",
+        "限實體卡臨櫃",
+        "需實體簽單"
+      ],
+      "eligible_scope": "台新 Richart 卡／台新簽帳金融卡週五～週日於全台國賓影城現場臨櫃，憑當月或上月單筆 NT$999(含)以上同卡號實體簽單享 2D 全票 7 折起；Richart 卡週末切「假日刷」再疊 2%。",
+      "excluded_note": "限實體卡臨櫃購票，不適用行動支付與網路訂票；需憑同卡號實體簽單正本（若帶聯邦卡僅需 $499 簽單即可享 65 折）。",
+      "end_date": "2026/12/31",
+      "source_url": "https://mkpcard.taishinbank.com.tw/tscccms/promotion/detail/WM_20211230090605804",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "ambassador"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "國賓影城臨櫃刷台新實體卡＋出示單筆滿 $999 同卡號實體簽單享 7 折（週末切 Richart 假日刷再疊 2%，不適用行動支付）",
+      "min_spend": "需當月／上月單筆 $999 實體簽單",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 2 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新卡（國賓假日7折）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": [
+        5,
+        6,
+        0
+      ],
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_ts_centuryasia",
+      "bank": "台新銀行",
+      "card_name": "台新全卡（Richart／大全聯／簽帳卡）｜喜樂時代影城天天套票 $380",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "喜樂時代",
+        "喜樂時代影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "台新"
+      ],
+      "rate_num": 18,
+      "rate_text": "天天組合優惠價 NT$380（電影票 1 張＋小爆米花＋小杯可樂，約省 18%）",
+      "discount_type": "ticket_discount",
+      "discount_badge": "套票$380",
+      "discount_sub": "含爆米花飲料",
+      "monthly_cap_spend": "每卡每日限購 4 組",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "台新全卡（含簽帳金融卡）天天於喜樂時代影城（南港店、永和店、今日店、桃園 A19、高雄總圖）刷實體卡享電影票＋小爆＋小可組合價 $380。",
+      "excluded_note": "限實體卡臨櫃購買，不適用行動支付；假日搭 Richart 卡切「假日刷」可再疊 2%。",
+      "end_date": "2026/12/31",
+      "source_url": "https://mkpcard.taishinbank.com.tw/tscccms/promotion/detail/WM_20211230090605804",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "centuryasia"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "喜樂時代影城臨櫃刷台新實體卡享電影票＋小爆＋小可套票 $380（每日限 4 組，不適用行動支付）",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每卡每日限 4 組",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "台新全卡（喜樂時代$380）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_sk_miramar",
+      "bank": "新光銀行",
+      "card_name": "新光寰宇卡（新光全卡）｜美麗華大直影城天天早場優惠價",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "美麗華大直影城",
+        "美麗華影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "新光"
+      ],
+      "rate_num": 15,
+      "rate_text": "天天 2D 一般廳早場優惠票價（約省 15%）＋單點飲料／爆米花免費升級",
+      "discount_type": "ticket_discount",
+      "discount_badge": "早場價",
+      "discount_sub": "約省15%・免費升級",
+      "monthly_cap_spend": "每人每日限購同場次 4 張",
+      "condition_tags": [
+        "免登錄",
+        "票價現折",
+        "限實體卡臨櫃"
+      ],
+      "eligible_scope": "新光銀行全卡（含新光寰宇卡）於美麗華大直影城現場刷實體卡購買一般廳 2D 電影票，天天享早場優惠票價，單點飲料或爆米花憑卡免費升級。",
+      "excluded_note": "限實體卡片現場臨櫃結帳，不適用手機行動支付、網路訂票，亦不適用 IMAX 廳與數位 3D 版電影。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.skbank.com.tw/promotions/Credit/148/",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "miramar"
+      ],
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "best_path": "美麗華大直影城臨櫃刷實體新光寰宇卡，天天享 2D 早場優惠價＋飲料／爆米花免費升級（不適用行動支付）",
+      "min_spend": "無低消（免簽單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每日限 4 張",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 0,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "新光寰宇卡（美麗華早場價）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_esun_unicard",
+      "bank": "玉山銀行",
+      "card_name": "玉山 Unicard 卡（百大特店・威秀／國賓／新光影城 3%～4.5%）",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": true,
+      "keywords": [
+        "威秀影城",
+        "威秀",
+        "國賓影城",
+        "國賓",
+        "微風影城",
+        "新光影城",
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票"
+      ],
+      "rate_num": 3.5,
+      "rate_text": "簡單選 3%／任意選 3.5%／UP 選 4.5% 玉山 e point（須電子帳單＋玉山自扣）",
+      "discount_type": "cashback",
+      "monthly_cap_spend": "任意選加碼上限 1,000 點／UP 選 5,000 點",
+      "condition_tags": [
+        "需切換權益",
+        "需帳戶自動扣繳"
+      ],
+      "eligible_scope": "玉山 Unicard 百大特店「精選商家」明確涵蓋威秀影城、國賓影城、新光影城（不含秀泰影城）；現場刷卡購票與影城官網／APP 網路訂票皆適用。",
+      "excluded_note": "排除 ez訂等委託代售平台；若影城位於百貨商場內致帳單名稱顯示為百貨（如新光三越館內之新光影城），將不認列影城特店加碼。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "scope_type": "merchant_only",
+      "theater_ids": [
+        "vieshow",
+        "ambassador",
+        "shinkong"
+      ],
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "best_path": "於威秀／國賓／新光影城現場刷卡或影城官網／APP 訂票（簡單選 3%／任意選 3.5%／UP 選 4.5%，避開百貨請款與代售平台）",
+      "min_spend": "無低消（須 e 化＋自扣）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 40000,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "玉山 Unicard（三大影城）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card",
+        "google_pay",
+        "samsung_pay"
+      ],
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_esun_ubear_online",
+      "bank": "玉山銀行",
+      "card_name": "玉山 UBear 卡（影城官網／APP／ez訂線上購票 3%）",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": false,
+      "keywords": [
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "ez訂",
+        "新光影城",
+        "威秀影城",
+        "威秀",
+        "國賓影城",
+        "國賓",
+        "秀泰影城",
+        "秀泰",
+        "美麗華影城",
+        "喜樂時代",
+        "in89",
+        "樂聲影城",
+        "微風影城"
+      ],
+      "rate_num": 3,
+      "rate_text": "影城官網／官方 APP／ez訂線上購票認列網購 3% 現金回饋",
+      "discount_type": "cashback",
+      "monthly_cap_spend": "每期網購最高刷 $7,500（加碼上限 $150）",
+      "condition_tags": [
+        "無腦刷",
+        "需帳戶自動扣繳"
+      ],
+      "eligible_scope": "全台電影院官網、官方 APP 及 ez訂線上刷卡購票均認列網路消費 3%（基本 1% 無上限＋網購加碼 2%），須申辦帳單 e 化＋玉山自扣。",
+      "excluded_note": "僅限官網／APP／ez訂線上訂票；現場臨櫃直刷實體卡僅享一般消費 1%。",
+      "end_date": "2027/02/28",
+      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "scope_type": "general",
+      "is_movie_general": true,
+      "small_payment_ok": false,
+      "small_payment_bypass": true,
+      "best_path": "限影城官網／官方 APP／ez訂線上訂票輸入卡號刷卡（認列網購 3%，臨櫃實體刷卡不適用）",
+      "min_spend": "無低消",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 7500,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "玉山 UBear（線上訂票3%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card",
+        "line_pay",
+        "jkopay"
+      ],
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
+    },
+    {
+      "id": "mv_mega_happy_online",
+      "bank": "兆豐銀行",
+      "card_name": "兆豐 e 秒 Happy Combo 卡（影城官網／APP／ez訂線上購票 2.5%）",
+      "card_type": "信用卡",
+      "category": "電影院",
+      "only_specific": false,
+      "keywords": [
+        "電影院",
+        "影城",
+        "電影",
+        "看電影",
+        "電影票",
+        "ez訂",
+        "新光影城",
+        "威秀影城",
+        "威秀",
+        "國賓影城",
+        "國賓",
+        "秀泰影城",
+        "秀泰",
+        "美麗華影城",
+        "喜樂時代",
+        "in89",
+        "樂聲影城",
+        "微風影城"
+      ],
+      "rate_num": 2.5,
+      "rate_text": "影城官網／官方 APP／ez訂線上購票認列國內網購 2.5% 現金回饋",
+      "discount_type": "cashback",
+      "monthly_cap_spend": "每月網購最高刷 $8,000（加碼上限 $200）",
+      "condition_tags": [
+        "無腦刷",
+        "需帳戶自動扣繳"
+      ],
+      "eligible_scope": "全台電影院官網、官方 APP 與 ez訂線上刷卡購票認列國內一般網購 2.5%（須電子帳單＋帳戶自扣）。",
+      "excluded_note": "限影城官網／APP／ez訂線上輸入卡號刷卡，排除 LINE Pay／街口等第三方支付與現場臨櫃；單筆滿 $3,000 務必關閉自動分 3 期以免變 0%。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+      "scope_type": "general",
+      "is_movie_general": true,
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "best_path": "限影城官網／官方 APP／ez訂線上訂票輸入卡號刷卡（認列網購 2.5%，排除第三方支付與臨櫃）",
+      "min_spend": "無低消（須自扣＋電子帳單）",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_num": 8000,
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "",
+      "stack_wallets": [],
+      "short_label": "兆豐 e 秒 Happy（線上2.5%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "physical_card"
+      ],
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "updated_at": "2026-12-17T00:05:00+08:00"
     }
   ],
   "monthly_calendar": [
@@ -11485,6 +12386,11 @@
 
     // Layer 1: Taiwan brand / group / colloquial expansion dictionary
     const BRAND_DICT = [
+      {
+        match: ["新光影城", "威秀影城", "威秀", "國賓影城", "國賓", "秀泰影城", "秀泰", "美麗華大直影城", "美麗華影城", "in89", "喜樂時代", "微風影城", "樂聲影城", "電影院", "影城", "電影", "看電影", "電影票", "ez訂"],
+        tags: ["電影院", "影城", "娛樂"],
+        categories: ["電影院", "實體餐廳", "網購", "國內一般"]
+      },
       {
         match: ["三商巧福", "拿坡里", "福勝亭", "鮮五丼", "品川蘭", "三商炸雞", "班鳩的窩", "三商餐飲", "三商集團"],
         tags: ["三商餐飲", "實體餐廳", "悠遊付", "LINE Pay", "街口支付", "台灣Pay"],
@@ -11835,6 +12741,7 @@
       "旅遊海外": { categories: ["旅遊海外"], terms: ["旅遊海外", "海外", "日本", "韓國", "訂房", "機票"] },
       "量販百貨": { categories: ["量販百貨"], terms: ["量販百貨", "百貨", "全聯", "大全聯", "量販"] },
       "交通加油": { categories: ["交通加油醫療"], terms: ["加油", "高鐵", "台鐵", "悠遊卡", "充電", "藥局", "醫療"] },
+      "電影院": { categories: ["電影院"], terms: ["電影院", "影城", "電影", "看電影", "電影票", "新光影城", "威秀影城", "國賓影城", "秀泰影城", "美麗華大直影城", "喜樂時代", "ez訂"] },
       "繳費": { categories: ["繳費電信保費"], terms: ["台水", "台電", "水費", "電費", "瓦斯", "停車費", "健保費", "學費", "稅款", "保費", "電信費", "5G", "繳費"] },
       "外送平台": { categories: ["外送平台"], terms: ["外送", "Uber Eats", "foodpanda"] },
       "醫療藥局": { categories: ["交通加油醫療"], terms: ["醫療", "醫院", "馬偕", "藥局", "藥妝"] }
@@ -12493,7 +13400,7 @@
       "netflix", "spotify", "disney+", "youtube", "chatgpt", "openai", "claude", "gemini",
       "momo", "蝦皮", "pchome", "酷澎", "coupang", "博客來", "yahoo購物",
       "agoda", "booking", "klook", "kkday", "trip.com", "expedia", "airbnb", "hotels.com", "易遊網",
-      "uber eats", "foodpanda", "網購", "線上", "官網", "t-ex", "線上訂票", "網路訂票", "訂閱", "app購票"
+      "uber eats", "foodpanda", "網購", "線上", "官網", "t-ex", "線上訂票", "網路訂票", "訂閱", "app購票", "ez訂", "ezding", "線上訂電影", "app訂票"
     ];
 
     function isOverseasQuery(qLower) {
@@ -12590,6 +13497,7 @@
       if (!Array.isArray(days) || days.length === 0) return "";
       const names = ["日", "一", "二", "三", "四", "五", "六"];
       const s = new Set(days);
+      if (s.size === 4 && [1,2,3,4].every(d => s.has(d))) return "限平日(週一至四)";
       if (s.size === 5 && [1,2,3,4,5].every(d => s.has(d))) return "限平日(週一至五)";
       if (s.size === 2 && s.has(0) && s.has(6)) return "限週六日";
       if (s.size === 3 && s.has(5) && s.has(6) && s.has(0)) return "限週五至日";
@@ -12632,8 +13540,8 @@
 
     function extractWeekdaysFromTitle(title) {
       if (!title) return null;
-      if (/週五[–\-~至]日|週五[–\-~至]週日|星期五[–\-~至]日/.test(title)) return [5, 6, 0];
-      if (/週一[–\-~至]四|週一[–\-~至]週四/.test(title)) return [1, 2, 3, 4];
+      if (/週五[–\-~～至]日|週五[–\-~～至]週日|星期五[–\-~～至]日/.test(title)) return [5, 6, 0];
+      if (/週一[–\-~～至]四|週一[–\-~～至]週四/.test(title)) return [1, 2, 3, 4];
       if (/週四五|週四、五|週四與週五/.test(title)) return [4, 5];
       if (/週六日|週六、日|週末|周末|國定例假日|假日刷/.test(title)) return [0, 6];
       if (/平日/.test(title)) return [1, 2, 3, 4, 5];
@@ -12754,6 +13662,30 @@
       });
     }
 
+    const MOVIE_THEATER_CATALOG = [
+      { id: "shinkong", label: "新光影城", terms: ["新光影城"] },
+      { id: "vieshow", label: "威秀影城", terms: ["威秀影城", "威秀", "muvie cinemas"] },
+      { id: "ambassador", label: "國賓影城／微風影城", terms: ["國賓影城", "國賓", "微風影城"] },
+      { id: "showtime", label: "秀泰影城", terms: ["秀泰影城", "秀泰"] },
+      { id: "miramar", label: "美麗華大直影城", terms: ["美麗華大直影城", "美麗華影城"] },
+      { id: "centuryasia", label: "喜樂時代影城", terms: ["喜樂時代影城", "喜樂時代"] },
+      { id: "other_theater", label: "電影院／影城", terms: ["in89", "樂聲影城", "樂聲"] },
+      { id: "ezding", label: "ez訂（線上電影訂票）", terms: ["ez訂", "ezding"], isOnlineOnly: true }
+    ];
+    const GENERIC_MOVIE_TERMS = ["電影院", "影城", "電影", "看電影", "電影票"];
+
+    function detectMovieQuery(qLower) {
+      if (!qLower) return null;
+      const specific = MOVIE_THEATER_CATALOG.find(t => t.terms.some(term => qLower.includes(term.toLowerCase())));
+      if (specific) {
+        return { isMovie: true, theater: specific, isGeneric: false, isOnline: Boolean(specific.isOnlineOnly || isOnlineQuery(qLower)) };
+      }
+      if (GENERIC_MOVIE_TERMS.some(term => qLower.includes(term.toLowerCase()))) {
+        return { isMovie: true, theater: null, isGeneric: true, isOnline: isOnlineQuery(qLower) };
+      }
+      return null;
+    }
+
     function analyzeLocalQuery(rawQuery) {
       const q = rawQuery.trim();
       const qLower = q.toLowerCase();
@@ -12763,6 +13695,44 @@
 
       if (!q) {
         return { mode: "all", detectedTags: [], matchedRules: activeRules, excludedInfo, rollupNote: "" };
+      }
+
+      const movieInfo = detectMovieQuery(qLower);
+      if (movieInfo) {
+        const matched = activeRules.filter(r => {
+          if (!r || r.region_scope === "overseas") return false;
+          if (movieInfo.isOnline && r.channel_type === "offline_only") return false;
+          const isMovieCat = r.category === "電影院";
+          const isMovieGen = Boolean(r.is_movie_general);
+          if (!isMovieCat && !isMovieGen) return false;
+          // Exclude duplicate generic網購 rules if dedicated movie online rules exist
+          if (r.id === "c11" || r.id === "c60_ec") return false;
+          if (movieInfo.isGeneric) {
+            return true;
+          }
+          if (movieInfo.theater && movieInfo.theater.id === "ezding") {
+            // ez訂 is third-party online booking: exclude single-theater counter/official-site-only rules
+            return !isMerchantOnly(r) && r.channel_type !== "offline_only";
+          }
+          if (isMerchantOnly(r)) {
+            const tids = Array.isArray(r.theater_ids) ? r.theater_ids : [];
+            return Boolean(movieInfo.theater && tids.includes(movieInfo.theater.id));
+          }
+          return true;
+        });
+        const label = movieInfo.theater ? ("🎬 " + movieInfo.theater.label) : "🎬 電影院／影城";
+        const note = movieInfo.theater
+          ? (movieInfo.theater.id === "ezding"
+              ? "ez訂屬線上代售訂票平台，已自動排除限實體臨櫃之影城折扣，保留網購高回饋卡與全台通用卡。"
+              : "已精準鎖定【" + movieInfo.theater.label + "】專屬票價現折＋全台影城通用回饋卡（並嚴格隔離其他影城專屬折扣）。")
+          : "已整合全台主要影城票價現折（6折～85折）＋娛樂／網購高回饋信用卡，並依「只看今天」自動篩選平假日適用優惠。";
+        return {
+          mode: "smart",
+          detectedTags: [label, movieInfo.isOnline ? "線上訂票模式" : "票價現折＋刷卡回饋"],
+          matchedRules: matched,
+          excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
+          rollupNote: note
+        };
       }
 
       if (BROAD_CATEGORY_MAP[q]) {
@@ -13324,6 +14294,13 @@
       const notTodayBadge = !availToday.available
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 border border-slate-300">⏳ 非今日適用（${escapeHtml(availToday.reason)}）</span>`
         : "";
+      const isTicketDiscount = rule.discount_type === "ticket_discount";
+      const ticketBadge = isTicketDiscount
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white border border-rose-700">🎟️ 票價現折</span>`
+        : "";
+      const offlineBadge = isTicketDiscount && rule.channel_type === "offline_only"
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300">💳 限實體卡臨櫃</span>`
+        : "";
       const stackBadge = rule.is_stacked
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white border border-indigo-700">⚡ 雙重疊加</span>`
         : "";
@@ -13361,6 +14338,8 @@
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
                 <span class="px-2 py-0.5 rounded-md text-xs font-black ${rankColor}">#${idx + 1}</span>
                 ${notTodayBadge}
+                ${ticketBadge}
+                ${offlineBadge}
                 ${stackBadge}
                 ${condBadge}
                 ${promoBadge}
@@ -13378,11 +14357,13 @@
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div class="text-3xl sm:text-4xl font-black ${isBypass ? "text-indigo-700" : "text-emerald-700"} leading-none tracking-tight">
-                ${escapeHtml(rule.rate_num)}<span class="text-base font-bold">%</span>
-              </div>
+              ${isTicketDiscount && rule.discount_badge
+                ? `<div class="text-2xl sm:text-3xl font-black text-rose-600 leading-none tracking-tight">${escapeHtml(rule.discount_badge)}</div>
+                   <div class="mt-1 text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded inline-block">${escapeHtml(rule.discount_sub || ("省" + rule.rate_num + "%"))}</div>`
+                : `<div class="text-3xl sm:text-4xl font-black ${isBypass ? "text-indigo-700" : "text-emerald-700"} leading-none tracking-tight">${escapeHtml(rule.rate_num)}<span class="text-base font-bold">%</span></div>`
+              }
               ${rule.is_stacked && rule.stack_formula ? `<div class="mt-1 text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">${escapeHtml(rule.stack_formula)}</div>` : ""}
-              ${amtInfo.html || `<div class="text-[10px] text-slate-400 font-semibold mt-1">${rule.is_stacked ? "雙層合計" : "最高回饋"}</div>`}
+              ${amtInfo.html || `<div class="text-[10px] text-slate-400 font-semibold mt-1">${isTicketDiscount ? "票價現折" : (rule.is_stacked ? "雙層合計" : "最高回饋")}</div>`}
             </div>
           </div>
 
