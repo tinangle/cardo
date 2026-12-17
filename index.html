@@ -440,7 +440,7 @@
   <script>
     const CARD_DB = {
   "updated_at": "2026-12",
-  "built_at": "2026-12-17T00:05:00+08:00",
+  "built_at": "2026-12-17T19:50:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -1088,7 +1088,9 @@
         "六扇門",
         "手搖",
         "速食",
-        "早餐"
+        "早餐",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 3.3,
       "rate_text": "Level 2 享 3%／Level 3 享 3.3% 小樹點（樂饗購）",
@@ -1098,7 +1100,7 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "國內一般實體餐飲、外送、百貨藥妝，並明確納入 NCCC 小額支付餐廳（點名麥當勞、SUBWAY、50嵐、麻古、%Arabica、黑沃、拉亞、六扇門、八方雲集）；麥當勞 App 手機點餐再加碼 1.2%＝4.5%。",
-      "excluded_note": "須於消費當日切「樂饗購」；排除餐券、LINE Pay／街口等第三方支付與特店分期。",
+      "excluded_note": "須於消費當日切「樂饗購」；僅含 Uber Eats／foodpanda 外送（Uber 叫車請改切「趣旅行」）；排除餐券、LINE Pay／街口等第三方支付與特店分期。",
       "end_date": "2026/12/31",
       "source_url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
       "scope_type": "general",
@@ -1122,13 +1124,14 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_eats"
     },
     {
       "id": "c02",
@@ -1382,13 +1385,13 @@
     {
       "id": "c04b_domestic",
       "bank": "國泰世華",
-      "card_name": "國泰 CUBE 卡（趣旅行・國內高鐵／航空／訂房 3%–3.3%）",
+      "card_name": "國泰 CUBE 卡（趣旅行・國內高鐵／Uber 叫車／航空訂房 3%–3.3%）",
       "card_type": "信用卡",
       "category": "交通加油醫療",
       "only_specific": false,
       "scope_type": "general",
       "fx_fee_exempt": false,
-      "fx_fee_note": "",
+      "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 1.5%–1.8%）",
       "keywords": [
         "高鐵",
         "雙鐵",
@@ -1396,7 +1399,13 @@
         "國內航空",
         "訂房",
         "CUBE",
-        "趣旅行"
+        "趣旅行",
+        "Uber",
+        "Uber叫車",
+        "優步",
+        "Uber Taxi",
+        "叫車",
+        "計程車"
       ],
       "rate_num": 3.3,
       "rate_text": "切「趣旅行」台灣高鐵、國內航空與指定訂房享 3%–3.3% 小樹點無上限",
@@ -1404,7 +1413,7 @@
       "condition_tags": [
         "需切換權益"
       ],
-      "eligible_scope": "台灣高鐵官網／T-EX／車站購票、國內指定航空與訂房（當日須切至「趣旅行」權益）。",
+      "eligible_scope": "國內高鐵、Uber 叫車、yoxi、台灣大車隊、國內航空與指定訂房（須當日切「趣旅行」）；不含 Uber Eats 美食外送。",
       "excluded_note": "歐盟地區實體消費受條款限制請留意最新公告；未切換至趣旅行僅基本 0.3%。",
       "end_date": "2026/12/31",
       "source_url": "https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html",
@@ -1435,7 +1444,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_ride"
     },
     {
       "id": "c05",
@@ -1663,7 +1673,9 @@
         "外送",
         "Uber Eats",
         "foodpanda",
-        "王品瘋Pay"
+        "王品瘋Pay",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 3.5,
       "rate_text": "任意選 3.5%／簡單選 3% 玉山 e point（達 UP 選門檻可升至 4.5%）",
@@ -1705,12 +1717,13 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_eats"
     },
     {
       "id": "c08_hsr",
       "bank": "玉山銀行",
-      "card_name": "玉山 Unicard 卡（百大特店・台灣高鐵／台鐵 3%–3.5%）",
+      "card_name": "玉山 Unicard 卡（百大特店・Uber 叫車／台灣高鐵／台鐵 3%–4.5%）",
       "card_type": "信用卡",
       "category": "交通加油醫療",
       "only_specific": false,
@@ -1721,7 +1734,13 @@
         "雙鐵",
         "T-EX",
         "交通",
-        "Unicard"
+        "Unicard",
+        "Uber",
+        "Uber叫車",
+        "優步",
+        "Uber Taxi",
+        "叫車",
+        "計程車"
       ],
       "rate_num": 3.5,
       "rate_text": "百大特店含台灣高鐵與台鐵：任意選 3.5%／簡單選 3%（月上限 1,000 點，達 UP 選可升至 4.5%）",
@@ -1730,7 +1749,7 @@
         "需切換權益",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "台灣高鐵與台鐵屬 Unicard 百大特店（至 2026/12/31），免高資產門檻即可享簡單選 3% 或任意選 3.5%（月上限 1,000 點，須帳單 e 化＋玉山自扣）；若達 UP 選門檻可升級至 4.5%。",
+      "eligible_scope": "百大特店「加油交通」涵蓋 Uber 叫車、55688、台灣高鐵與台鐵（簡單選 3%／任意選 3.5%／UP 選 4.5%，須帳單 e 化＋玉山自扣）；不含 Uber Eats（另歸百大特店餐飲美食）。",
       "excluded_note": "須設定帳單 e 化與玉山台幣帳戶自動扣繳；未選入任意選時以簡單選 3% 計。",
       "end_date": "2026/12/31",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
@@ -1756,7 +1775,7 @@
       ],
       "best_path": "玉山 Wallet 選「簡單選(3%)」或將高鐵／台鐵設入「任意選(3.5%)」→ 官網／T-EX／車站刷實體卡或 Google Pay／Samsung Pay（達 UP 選可升 4.5%）",
       "path_type": "direct",
-      "fx_fee_note": "",
+      "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 1.5%–3%）",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T23:08:00+08:00",
       "channel_type": "both",
@@ -1765,7 +1784,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_ride"
     },
     {
       "id": "c08_overseas",
@@ -1964,7 +1984,13 @@
         "Epic Games Store",
         "海外網購",
         "線上刷卡",
-        "數位遊戲"
+        "數位遊戲",
+        "Uber",
+        "Uber叫車",
+        "Uber Eats",
+        "UberEats",
+        "優食",
+        "外送"
       ],
       "rate_num": 3,
       "rate_text": "3% 現金回饋（一般消費含歐洲實體 1% 無上限）",
@@ -2004,7 +2030,7 @@
         "jkopay",
         "pxpay_plus"
       ],
-      "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
+      "fx_fee_note": "境外請款收 1.5% 海外手續費（淨賺 1.5%；台灣 Uber Eats 餐點境內請款免 1.5%）",
       "fx_fee_exempt": false,
       "channel_type": "online_only",
       "valid_days": null,
@@ -2016,7 +2042,8 @@
         "街口支付",
         "全支付"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "uber_scope": "both"
     },
     {
       "id": "c11_sub",
@@ -2276,7 +2303,9 @@
         "三商巧福",
         "拿坡里",
         "福勝亭",
-        "築間"
+        "築間",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 3.3,
       "rate_text": "3.3% 台新 Point（好饗刷，已延長至 2027/12/31）",
@@ -2286,7 +2315,7 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "全台實體餐飲、王品瘋Pay、Uber Eats、foodpanda、指定飯店與KTV（須台新/Richart帳戶自扣升LEVEL 2）。",
-      "excluded_note": "未設自扣僅1.3%；排除餐券、街口/全支付等非指定支付與特店分期。",
+      "excluded_note": "未設自扣僅 1.3%；僅含 Uber Eats／foodpanda 外送（Uber 叫車請改切「天天刷」）；排除餐券、街口／全支付與特店分期。",
       "end_date": "2027/12/31",
       "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
       "scope_type": "general",
@@ -2309,13 +2338,14 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_eats"
     },
     {
       "id": "c15",
@@ -2480,7 +2510,7 @@
     {
       "id": "c17_dom",
       "bank": "台新銀行",
-      "card_name": "台新 Richart 卡（數趣／大筆／天天刷・國內網購百貨高鐵台鐵 3.3%）",
+      "card_name": "台新 Richart 卡（數趣／大筆／天天刷・含 Uber 叫車／高鐵台鐵 3.3%）",
       "card_type": "信用卡",
       "category": "網購",
       "only_specific": false,
@@ -2509,7 +2539,13 @@
         "台鐵",
         "雙鐵",
         "加油",
-        "中油"
+        "中油",
+        "Uber",
+        "Uber叫車",
+        "優步",
+        "Uber Taxi",
+        "叫車",
+        "計程車"
       ],
       "rate_num": 3.3,
       "rate_text": "依通路切換數趣／大筆／天天刷享國內網購、百貨、高鐵、台鐵、加油藥妝 3.3% 台新 Point",
@@ -2518,13 +2554,13 @@
         "需切換權益",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "國內網購 AI 切數趣刷、百貨服飾切大筆刷、高鐵／台鐵／加油藥妝切天天刷（延至 2027/12/31）。",
+      "eligible_scope": "天天刷含台鐵／高鐵／Uber 叫車／台灣大車隊／LINE GO／Yoxi／Bolt（限台灣台幣交易）及藥妝；數趣刷含網購；大筆刷含百貨（不含 Uber Eats，外送請切好饗刷）。",
       "excluded_note": "全面排除全聯與大全聯、特店0利率分期、Apple/Google/YouTube/Spotify媒體服務。",
       "end_date": "2027/12/31",
       "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
       "scope_type": "general",
       "fx_fee_exempt": false,
-      "fx_fee_note": "",
+      "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 1.8%）",
       "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消（須台新自扣）",
@@ -2546,13 +2582,14 @@
       ],
       "best_path": "Richart Life 切對應權益（高鐵台鐵切「天天刷」）→ 直刷實體卡或 Google Pay／Samsung Pay",
       "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "online_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_ride"
     },
     {
       "id": "c17_overseas",
@@ -2678,7 +2715,10 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "is_movie_general": true
+      "is_movie_general": true,
+      "uber_scope": "both",
+      "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 0.5%）",
+      "fx_fee_exempt": false
     },
     {
       "id": "c18_ins",
@@ -2995,7 +3035,10 @@
         "電影",
         "看電影",
         "電影票",
-        "ez訂"
+        "ez訂",
+        "Uber",
+        "Uber叫車",
+        "Uber Eats"
       ],
       "rate_num": 5,
       "rate_text": "大戶 Plus 國內全通路／悠遊卡自動加值 5% 現金（大戶等級 3.5%／悠遊卡 3%）",
@@ -3030,7 +3073,7 @@
         "samsung_pay",
         "easycard_autoload"
       ],
-      "fx_fee_note": "",
+      "fx_fee_note": "Uber 叫車／Uber One 若境外請款收 1.5% 手續費（大戶 Plus 5% 淨賺約 3.5%）",
       "fx_fee_exempt": false,
       "updated_at": "2026-12-11T22:55:00+08:00",
       "channel_type": "both",
@@ -3042,7 +3085,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "is_movie_general": true
+      "is_movie_general": true,
+      "uber_scope": "both"
     },
     {
       "id": "c23_overseas",
@@ -3595,7 +3639,9 @@
         "Switch",
         "PlayStation",
         "PSN",
-        "PS Store"
+        "PS Store",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 10,
       "rate_text": "10% 現金積點（僅限 40+ 指定精選：遊戲／影音／外送／速食／蝦皮淘寶）",
@@ -3634,7 +3680,10 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_eats",
+      "fx_fee_note": "台灣 Uber Eats 餐點境內請款免 1.5%（Uber One 若境外請款收 1.5%）",
+      "fx_fee_exempt": false
     },
     {
       "id": "c30",
@@ -4484,7 +4533,11 @@
         "台哥大",
         "誠品",
         "博客來",
-        "健身"
+        "健身",
+        "Uber叫車",
+        "優步",
+        "Uber Taxi",
+        "叫車"
       ],
       "rate_num": 4,
       "rate_text": "4% 刷卡金（兩大類別各上限 200 元/期；海外 2.5% 無上限）",
@@ -4516,13 +4569,16 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "offline_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_ride",
+      "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 2.5%）",
+      "fx_fee_exempt": false
     },
     {
       "id": "c42",
@@ -5769,7 +5825,7 @@
     {
       "id": "c56",
       "bank": "合作金庫",
-      "card_name": "合庫 i 享樂 Combo 卡（外送／行動支付／中油）",
+      "card_name": "合庫 i 享樂 Combo 卡（Uber 叫車／Uber Eats 外送／行動支付 5%）",
       "card_type": "信用卡",
       "category": "外送平台",
       "only_specific": true,
@@ -5787,7 +5843,14 @@
         "中油",
         "健身",
         "World Gym",
-        "售票"
+        "售票",
+        "Uber叫車",
+        "優步",
+        "Uber Taxi",
+        "叫車",
+        "計程車",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 5,
       "rate_text": "外送叫車／6 大行動支付／中油直營／指定健身售票 5% 現金（國外 2%）",
@@ -5841,7 +5904,10 @@
         "icash Pay",
         "全盈+PAY"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "uber_scope": "both",
+      "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 3.5%）",
+      "fx_fee_exempt": false
     },
     {
       "id": "c57",
@@ -6198,14 +6264,19 @@
     {
       "id": "c60_ec",
       "bank": "兆豐銀行",
-      "card_name": "兆豐 e 秒 Happy Combo 卡（國內一般網購 2.5%）",
+      "card_name": "兆豐 e 秒 Happy Combo 卡（國內一般網購／乘車 APP／外送 2.5%）",
       "card_type": "信用卡",
       "category": "網購",
       "only_specific": true,
       "keywords": [
         "網購",
         "電商",
-        "線上購物"
+        "線上購物",
+        "Uber",
+        "Uber叫車",
+        "Uber Eats",
+        "外送",
+        "乘車APP"
       ],
       "rate_num": 2.5,
       "rate_text": "國內一般網路購物 2.5% 現金回饋（須電子帳單＋帳戶自扣）",
@@ -6213,13 +6284,13 @@
       "condition_tags": [
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "國內一般網購享 2.5% 現金回饋。",
+      "eligible_scope": "國內外一般網購、串流影音與乘車 APP（含 Uber 叫車、Uber Eats）享 2.5% 現金回饋（須電子帳單＋帳戶自扣）。",
       "excluded_note": "網購排除LINE Pay／街口等第三方支付；務必關閉單筆滿3千自動分3期否則變0%回饋。",
       "end_date": "2026/12/31",
       "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happycombo",
       "scope_type": "general",
       "fx_fee_exempt": false,
-      "fx_fee_note": "",
+      "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 1%）",
       "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消（須自扣＋電子帳單）",
@@ -6246,7 +6317,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "both"
     },
     {
       "id": "c61",
@@ -6557,7 +6629,9 @@
         "foodpanda",
         "高鐵",
         "台鐵",
-        "雙鐵"
+        "雙鐵",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 5,
       "rate_text": "將將卡每月登錄享國內高鐵、餐廳外送、LINE Pay／街口／icash Pay 單筆滿千 5% N 點",
@@ -6617,7 +6691,8 @@
         "台灣 Pay",
         "Google Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "uber_scope": "uber_eats"
     },
     {
       "id": "c64_overseas",
@@ -9104,7 +9179,9 @@
       "keywords": [
         "Uber Eats",
         "ubereats",
-        "外送"
+        "外送",
+        "UberEats",
+        "優食"
       ],
       "rate_num": 7.3,
       "rate_text": "樂饗購最高 3.3%＋領券加碼 4% ＝ 最高 7.3% 小樹點",
@@ -9134,13 +9211,14 @@
         "google_pay",
         "samsung_pay"
       ],
-      "channel_type": "online_only",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "uber_scope": "uber_eats"
     },
     {
       "id": "promo10",
@@ -12417,9 +12495,14 @@
         categories: ["指定精選特店", "行動支付", "實體餐廳"]
       },
       {
-        match: ["uber eats", "ubereats", "foodpanda", "熊貓", "外送"],
+        match: ["uber eats", "ubereats", "優食", "foodpanda", "熊貓", "外送"],
         tags: ["外送", "Uber Eats", "foodpanda"],
         categories: ["外送平台", "實體餐廳"]
+      },
+      {
+        match: ["uber叫車", "uber taxi", "優步", "uber", "計程車", "叫車", "55688", "yoxi"],
+        tags: ["Uber叫車", "計程車", "交通"],
+        categories: ["交通加油醫療", "國內一般"]
       },
       {
         match: ["屈臣氏", "康是美", "寶雅", "大樹藥局", "杏一", "丁丁", "啄木鳥", "躍獅", "佑全", "藥局", "藥妝"],
@@ -13441,10 +13524,16 @@
       const h = String(haystack || "");
       const n = String(needle || "").trim().toLowerCase();
       if (!h || !n) return false;
+      if (/^uber$/.test(n)) return /uber(?!\s*eats)/i.test(h);
+      if (/^uber\s*eats$/.test(n)) return /uber\s*eats/i.test(h);
       if (/^line\s*pay$/.test(n)) return /line\s*pay(?!\s*money)/i.test(h);
       if (/^icash$/.test(n)) return /icash(?!\s*pay)/i.test(h);
       if (/^px\s*pay$/.test(n)) return /px\s*pay(?!\s*plus)/i.test(h);
       if (/^line\s*bank$/.test(n)) return /line\s*bank/i.test(h);
+      if (n === "全聯") return /(?<!大)全聯/.test(h);
+      if (n === "大全聯") return /大全聯/.test(h);
+      if (n === "新光三越") return /新光三越/.test(h);
+      if (n === "新光影城") return /新光影城/.test(h);
       return h.toLowerCase().includes(n);
     }
 
@@ -13490,7 +13579,18 @@
     }
 
     function detectMerchantPaymentProfile(qLower) {
-      return MERCHANT_PAYMENT_PROFILES.find(p => p.match.some(m => qLower.includes(m))) || null;
+      if (!qLower) return null;
+      let best = null;
+      let bestLen = -1;
+      for (const p of MERCHANT_PAYMENT_PROFILES) {
+        for (const m of (p.match || [])) {
+          if (strictTermMatch(qLower, m) && m.length > bestLen) {
+            best = p;
+            bestLen = m.length;
+          }
+        }
+      }
+      return best;
     }
 
     function formatValidDaysZh(days) {
@@ -13618,7 +13718,8 @@
         if (qLower && isOverseas && isOnline && r.region_scope === "domestic") return false;
         // 2. Strict Online vs Offline boundary via channel_type
         if (isOnline && r.channel_type === "offline_only") return false;
-        if (isOnline && (r.category === "實體餐廳" || r.category === "超商")) return false;
+        const isUberEatsEligible = Boolean(qLower && /(?:uber\s*eats|ubereats|優食|foodpanda|外送)/i.test(qLower) && (r.uber_scope === "uber_eats" || r.uber_scope === "both"));
+        if (isOnline && !isUberEatsEligible && (r.category === "實體餐廳" || r.category === "超商")) return false;
         // 3. Channel payment-support filter
         if (allowedPayments) {
           const accepted = Array.isArray(r.accepted_by_payment) && r.accepted_by_payment.length > 0
@@ -13686,6 +13787,18 @@
       return null;
     }
 
+    function detectUberQuery(qLower) {
+      if (!qLower) return null;
+      // Longest-match-first: Uber Eats MUST be matched before Uber (ride-hailing)
+      if (/(?:uber\s*eats|ubereats|優食)/i.test(qLower)) {
+        return { target: "uber_eats", label: "🍔 Uber Eats（美食外送）" };
+      }
+      if (/(?:uber(?!\s*eats)|uber叫車|優步|uber\s*taxi)/i.test(qLower)) {
+        return { target: "uber_ride", label: "🚕 Uber（叫車／交通）" };
+      }
+      return null;
+    }
+
     function analyzeLocalQuery(rawQuery) {
       const q = rawQuery.trim();
       const qLower = q.toLowerCase();
@@ -13729,6 +13842,28 @@
         return {
           mode: "smart",
           detectedTags: [label, movieInfo.isOnline ? "線上訂票模式" : "票價現折＋刷卡回饋"],
+          matchedRules: matched,
+          excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
+          rollupNote: note
+        };
+      }
+
+      const uberInfo = detectUberQuery(qLower);
+      if (uberInfo) {
+        const matched = activeRules.filter(r => {
+          if (!r || r.region_scope === "overseas") return false;
+          const sc = r.uber_scope || "";
+          if (uberInfo.target === "uber_ride") {
+            return sc === "uber_ride" || sc === "both";
+          }
+          return sc === "uber_eats" || sc === "both";
+        });
+        const note = uberInfo.target === "uber_ride"
+          ? "已鎖定【Uber 叫車／交通】專屬與通用卡，強制排除僅限 Uber Eats 美食外送與餐飲卡。💡 Uber 叫車若由境外請款會收 1.5% 海外手續費，請留意各卡淨回饋。"
+          : "已鎖定【Uber Eats 美食外送】專屬與通用卡，已排除僅限 Uber 叫車／交通卡與官方不認列外送之卡片（如滙豐 Live+）。💡 台灣 Uber Eats 餐點為境內請款免 1.5%，但 Uber One 訂閱若境外請款仍可能收 1.5%。";
+        return {
+          mode: "smart",
+          detectedTags: [uberInfo.label, uberInfo.target === "uber_ride" ? "已排除美食外送卡" : "已排除叫車交通卡"],
           matchedRules: matched,
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
           rollupNote: note
@@ -14312,7 +14447,7 @@
             ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHtml(rule.trust_level)}</span>`
             : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200">${escapeHtml(rule.trust_level)}</span>`)
         : "";
-      const showFxBadge = Boolean(rule.fx_fee_note) && (rule.region_scope === "overseas" || isOverseasQuery(state.query.trim().toLowerCase()));
+      const showFxBadge = Boolean(rule.fx_fee_note) && (rule.region_scope === "overseas" || isOverseasQuery(state.query.trim().toLowerCase()) || Boolean(detectUberQuery(state.query.trim().toLowerCase())));
       const fxBadge = showFxBadge
         ? (rule.fx_fee_exempt
             ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">✨ 免 1.5%</span>`
