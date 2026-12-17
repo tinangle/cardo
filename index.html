@@ -12666,6 +12666,7 @@
       },
       {
         key: "pxmart",
+        allow_mobile_bypass: false,
         label: "全聯／大全聯（排除一般消費）",
         match: ["全聯", "px pay", "大全聯"],
         intermediaries: ["週三玉山 Unicard＋全支付/PX Pay 滿千贈 100 點", "台新大全聯卡 7%", "國泰 CUBE 集精選 2%"],
@@ -13285,6 +13286,62 @@
     // === Channel Payment-Support Profiles & Domestic/Overseas Boundary ===
     const MERCHANT_PAYMENT_PROFILES = [
       {
+        key: "uber_eats",
+        label: "Uber Eats（美食外送）",
+        merchant_display: "Uber Eats",
+        match: ["uber eats", "ubereats", "優食"],
+        supported_payments: ["physical_card", "line_pay", "google_pay"],
+        supported_wallets: ["LINE Pay", "Google Pay"],
+        accepted_labels: ["信用卡(APP線上)", "LINE Pay", "Google Pay"],
+        expanded_tags: ["Uber Eats", "外送", "網購"],
+        allow_mobile_bypass: true,
+        is_online: true,
+        region: "domestic",
+        note: "Uber Eats 支援信用卡(APP線上)、LINE Pay 與 Google Pay（已排除街口、悠遊付、全支付、icash Pay）。"
+      },
+      {
+        key: "uber_ride",
+        label: "Uber（叫車／交通）",
+        merchant_display: "Uber",
+        match: ["uber叫車", "uber taxi", "優步", "uber"],
+        supported_payments: ["physical_card", "line_pay", "google_pay"],
+        supported_wallets: ["LINE Pay", "Google Pay"],
+        accepted_labels: ["信用卡(APP線上)", "LINE Pay", "Google Pay"],
+        expanded_tags: ["Uber", "計程車", "交通"],
+        allow_mobile_bypass: true,
+        is_online: true,
+        region: "domestic",
+        note: "Uber 叫車支援信用卡(APP線上)、LINE Pay 與 Google Pay（已排除街口、悠遊付、全支付、icash Pay，並隔離 Uber Eats 外送卡）。"
+      },
+      {
+        key: "momo",
+        label: "momo 購物網",
+        merchant_display: "momo 購物網",
+        match: ["momo購物網", "momo", "富邦媒"],
+        supported_payments: ["physical_card", "line_pay", "jkopay", "easywallet", "google_pay"],
+        supported_wallets: ["LINE Pay", "街口支付", "悠遊付", "Google Pay"],
+        accepted_labels: ["信用卡(線上)", "LINE Pay", "街口支付", "悠遊付", "Google Pay"],
+        expanded_tags: ["momo", "網購", "電商"],
+        allow_mobile_bypass: true,
+        is_online: true,
+        region: "domestic",
+        note: "momo 購物網支援線上信用卡、LINE Pay、街口支付、悠遊付與 Google Pay，已納入軌道 B 行動支付卡同步 PK。"
+      },
+      {
+        key: "shopee",
+        label: "蝦皮購物",
+        merchant_display: "蝦皮購物",
+        match: ["蝦皮購物", "蝦皮", "shopee"],
+        supported_payments: ["physical_card", "jkopay", "google_pay"],
+        supported_wallets: ["街口支付", "Google Pay"],
+        accepted_labels: ["信用卡(線上)", "街口支付", "Google Pay"],
+        expanded_tags: ["蝦皮", "網購", "電商"],
+        allow_mobile_bypass: true,
+        is_online: true,
+        region: "domestic",
+        note: "蝦皮購物支援線上信用卡、街口支付與 Google Pay（明確排除 LINE Pay，避免誤用 LINE Pay 卡）。"
+      },
+      {
         key: "mwd",
         is_small_payment_risk: true,
         label: "麥味登（MWD）",
@@ -13311,9 +13368,12 @@
       {
         key: "thsr",
         label: "台灣高鐵（T-EX App／官網／車站）",
-        match: ["高鐵", "台灣高鐵", "t-ex", "thsr"],
-        supported_payments: ["physical_card", "google_pay", "samsung_pay"],
-        accepted_labels: ["實體卡", "Google Pay", "Samsung Pay"],
+        merchant_display: "台灣高鐵",
+        match: ["台灣高鐵", "高鐵", "t-ex", "thsr"],
+        supported_payments: ["physical_card", "google_pay", "samsung_pay", "easycard_autoload"],
+        supported_wallets: ["Google Pay", "Samsung Pay", "悠遊卡"],
+        accepted_labels: ["信用卡(實體/線上)", "Google Pay", "Samsung Pay(車站)", "悠遊卡(自由座)"],
+        allow_mobile_bypass: true,
         expanded_tags: ["高鐵", "台灣高鐵", "雙鐵", "交通"],
         region: "domestic",
         note: "台灣高鐵僅支援實體信用卡、Google Pay／Samsung Pay（含 T-EX App／官網線上購票），已自動排除 LINE Pay／街口／悠遊付／台灣 Pay／icash Pay 與海外專屬卡。"
@@ -13330,6 +13390,7 @@
       },
       {
         key: "seven_eleven",
+        allow_mobile_bypass: false,
         label: "7-ELEVEN（7-11）",
         match: ["7-11", "7-eleven", "統一超商", "小七"],
         supported_payments: ["icash_pay", "open_wallet", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
@@ -13340,6 +13401,7 @@
       },
       {
         key: "familymart",
+        allow_mobile_bypass: false,
         label: "全家便利商店（FamilyMart）",
         match: ["全家", "familymart", "famipay"],
         supported_payments: ["pluspay", "my_famipay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
@@ -13350,6 +13412,7 @@
       },
       {
         key: "hilife",
+        allow_mobile_bypass: false,
         label: "萊爾富（Hi-Life）",
         match: ["萊爾富", "hilife", "hi-life"],
         supported_payments: ["hipay", "ipass_money", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
@@ -13360,6 +13423,7 @@
       },
       {
         key: "okmart",
+        allow_mobile_bypass: false,
         label: "OK 超商（OKmart）",
         match: ["ok超商", "ok mart", "okmart"],
         supported_payments: ["pluspay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
@@ -13799,6 +13863,99 @@
       return null;
     }
 
+    const PAYMENT_TOKEN_TO_WALLET = {
+      line_pay: "LINE Pay",
+      google_pay: "Google Pay",
+      samsung_pay: "Samsung Pay",
+      jkopay: "街口支付",
+      easywallet: "悠遊付",
+      taiwan_pay: "台灣 Pay",
+      icash_pay: "icash Pay",
+      pxpay_plus: "全支付",
+      pluspay: "全盈+PAY",
+      ipass_money: "iPASS MONEY",
+      easycard_autoload: "悠遊卡"
+    };
+
+    const TRACK_B_GENERAL_WALLET_IDS = new Set(["promo13", "c55", "c62", "fund_huanan_jko"]);
+
+    function getProfileSupportedWallets(profile) {
+      if (!profile) return [];
+      if (Array.isArray(profile.supported_wallets) && profile.supported_wallets.length > 0) {
+        return profile.supported_wallets;
+      }
+      const list = [];
+      for (const tok of (profile.supported_payments || [])) {
+        const w = PAYMENT_TOKEN_TO_WALLET[tok];
+        if (w && !list.includes(w)) list.push(w);
+      }
+      return list;
+    }
+
+    function isExcludedByRuleForMerchant(rule, profile) {
+      if (!rule || !profile) return false;
+      const excl = String(rule.excluded_note || "");
+      const key = profile.key || "";
+      if (key === "uber_ride") {
+        if (rule.uber_scope === "uber_eats") return true;
+        if (/排除[^；。]*uber(?!\s*eats)/i.test(excl)) return true;
+      }
+      if (key === "uber_eats") {
+        if (rule.uber_scope === "uber_ride") return true;
+        if (/排除[^；。]*(外送|uber\s*eats)/i.test(excl)) return true;
+      }
+      if (key === "momo" && /排除[^；。]*momo/i.test(excl)) return true;
+      if (key === "shopee" && /排除[^；。]*(蝦皮|shopee)/i.test(excl)) return true;
+      if (key === "thsr" && /排除[^；。]*高鐵/i.test(excl)) return true;
+      return false;
+    }
+
+    function collectTrackBMobileBypassRules(profile, activeRules, existingIds) {
+      if (!profile) return [];
+      if (profile.allow_mobile_bypass === false) return [];
+      if (profile.region === "overseas") return [];
+      const profileWallets = getProfileSupportedWallets(profile);
+      if (profileWallets.length === 0) return [];
+      const merchantName = profile.merchant_display || String(profile.label || "").split("（")[0] || "此商家";
+      const out = [];
+
+      for (const r of activeRules) {
+        if (!r || existingIds.has(r.id)) continue;
+        if (r.region_scope === "overseas") continue;
+        if (r.category === "繳費電信保費" || r.category === "超商" || r.category === "實體餐廳" || r.category === "電影院") continue;
+        if (profile.is_online && r.channel_type === "offline_only") continue;
+        if (isExcludedByRuleForMerchant(r, profile)) continue;
+
+        const isGeneralMobile = (r.category === "行動支付" && (!isMerchantOnly(r) || TRACK_B_GENERAL_WALLET_IDS.has(r.id)));
+        const isEasycardFreeSeat = (r.id === "jcb_easycard_10" && profileWallets.includes("悠遊卡"));
+        const isGeneralWalletCard = ((r.id === "c11" || r.id === "c53") && !existingIds.has(r.id));
+        if (!isGeneralMobile && !isEasycardFreeSeat && !isGeneralWalletCard) continue;
+
+        const rWallets = Array.isArray(r.supported_wallets) ? r.supported_wallets : [];
+        const matchedWallets = rWallets.filter(w => profileWallets.includes(w));
+        if (matchedWallets.length === 0) continue;
+
+        const walletDisplay = matchedWallets.slice(0, 2).join("／");
+        const shortCard = r.short_label || String(r.card_name || "").split("（")[0].split("｜")[0];
+        const cloned = {
+          ...r,
+          track_type: "wallet_bypass",
+          via_wallet: walletDisplay,
+          path_type: "bypass",
+          is_stacked: false,
+          best_path: (r.id === "jcb_easycard_10")
+            ? ("於 " + merchantName + " 自由座閘門感應【悠遊卡】自動加值 → " + shortCard + "（限自動加值 $500 享 10%，需搶登）")
+            : ("於 " + merchantName + " 結帳選擇【" + walletDisplay + "】→ 綁定 " + shortCard + " 付款（僅計行動支付回饋，不與特店直刷疊加）")
+        };
+        if (profile.key === "uber_ride" && matchedWallets.includes("Google Pay") && !matchedWallets.includes("LINE Pay") && !cloned.fx_fee_note) {
+          cloned.fx_fee_note = "Google Pay 屬信用卡交易，Uber 若境外請款仍收 1.5% 海外手續費";
+          cloned.fx_fee_exempt = false;
+        }
+        out.push(cloned);
+      }
+      return out;
+    }
+
     function analyzeLocalQuery(rawQuery) {
       const q = rawQuery.trim();
       const qLower = q.toLowerCase();
@@ -13850,7 +14007,8 @@
 
       const uberInfo = detectUberQuery(qLower);
       if (uberInfo) {
-        const matched = activeRules.filter(r => {
+        const uberProfile = MERCHANT_PAYMENT_PROFILES.find(p => p.key === uberInfo.target) || null;
+        const trackA = activeRules.filter(r => {
           if (!r || r.region_scope === "overseas") return false;
           const sc = r.uber_scope || "";
           if (uberInfo.target === "uber_ride") {
@@ -13858,14 +14016,17 @@
           }
           return sc === "uber_eats" || sc === "both";
         });
+        const existingIds = new Set(trackA.map(r => r.id));
+        const trackB = collectTrackBMobileBypassRules(uberProfile, activeRules, existingIds);
         const note = uberInfo.target === "uber_ride"
-          ? "已鎖定【Uber 叫車／交通】專屬與通用卡，強制排除僅限 Uber Eats 美食外送與餐飲卡。💡 Uber 叫車若由境外請款會收 1.5% 海外手續費，請留意各卡淨回饋。"
-          : "已鎖定【Uber Eats 美食外送】專屬與通用卡，已排除僅限 Uber 叫車／交通卡與官方不認列外送之卡片（如滙豐 Live+）。💡 台灣 Uber Eats 餐點為境內請款免 1.5%，但 Uber One 訂閱若境外請款仍可能收 1.5%。";
+          ? "雙軌 PK：已同時納入【Uber 叫車直刷】＋支援的【LINE Pay／Google Pay 行動支付卡】（強制排除 Uber Eats 外送卡與不支援電支）。💡 Uber 叫車若境外請款會收 1.5% 手續費。"
+          : "雙軌 PK：已同時納入【Uber Eats 直刷】＋支援的【LINE Pay／Google Pay 行動支付卡】（排除純叫車卡與官方不認列外送之滙豐 Live+）。💡 台灣餐點境內請款免 1.5%，Uber One 若境外請款可能收 1.5%。";
         return {
           mode: "smart",
-          detectedTags: [uberInfo.label, uberInfo.target === "uber_ride" ? "已排除美食外送卡" : "已排除叫車交通卡"],
-          matchedRules: matched,
+          detectedTags: [uberInfo.label, "雙軌PK：直刷＋LINE Pay／Google Pay"],
+          matchedRules: [...trackA, ...trackB],
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
+          paymentProfile: uberProfile,
           rollupNote: note
         };
       }
@@ -13948,16 +14109,23 @@
       }
 
       if (ECOMMERCE_SUB_TERMS.some(m => qLower.includes(m))) {
+        const ecomProfile = detectMerchantPaymentProfile(qLower);
         const matched = activeRules.filter(r => isMerchantOnly(r) ? ruleExplicitlyMatchesQuery(r, qLower, []) : (r.category === "網購" || r.category === "國內一般"));
         const combinedMap = new Map();
         matchedTricks.forEach(t => combinedMap.set(t.id, t));
         matched.forEach(r => combinedMap.set(r.id, r));
+        if (ecomProfile && ecomProfile.allow_mobile_bypass !== false) {
+          const trackB = collectTrackBMobileBypassRules(ecomProfile, activeRules, new Set(combinedMap.keys()));
+          trackB.forEach(r => combinedMap.set(r.id, r));
+        }
+        const ecomWallets = ecomProfile ? getProfileSupportedWallets(ecomProfile) : [];
         return {
           mode: "smart",
-          detectedTags: ["指定電商", "向上展開：＋網購＆一般無腦刷"],
+          detectedTags: [ecomProfile ? ecomProfile.label : "指定電商", ecomWallets.length ? ("雙軌PK：直刷＋" + ecomWallets.join("／")) : "向上展開：＋網購＆一般無腦刷"],
           matchedRules: [...combinedMap.values()],
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
-          rollupNote: ""
+          paymentProfile: ecomProfile || null,
+          rollupNote: ecomProfile ? ecomProfile.note : ""
         };
       }
 
@@ -14009,9 +14177,13 @@
         const combinedMap = new Map();
         matchedTricks.forEach(t => combinedMap.set(t.id, t));
         matched.forEach(r => combinedMap.set(r.id, r));
+        if (payProfile.allow_mobile_bypass !== false) {
+          const trackB = collectTrackBMobileBypassRules(payProfile, activeRules, new Set(combinedMap.keys()));
+          trackB.forEach(r => combinedMap.set(r.id, r));
+        }
         return {
           mode: "smart",
-          detectedTags: [payProfile.label, ...payProfile.expanded_tags.map(t => "#" + t)],
+          detectedTags: [payProfile.label, ...(payProfile.allow_mobile_bypass !== false ? ["雙軌PK：直刷＋支援行動支付"] : payProfile.expanded_tags.map(t => "#" + t))],
           matchedRules: [...combinedMap.values()],
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
           paymentProfile: payProfile,
@@ -14436,6 +14608,9 @@
       const offlineBadge = isTicketDiscount && rule.channel_type === "offline_only"
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300">💳 限實體卡臨櫃</span>`
         : "";
+      const bypassWalletBadge = rule.track_type === "wallet_bypass" && rule.via_wallet
+        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200">📱 繞道 ${escapeHtml(rule.via_wallet)}</span>`
+        : "";
       const stackBadge = rule.is_stacked
         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white border border-indigo-700">⚡ 雙重疊加</span>`
         : "";
@@ -14475,6 +14650,7 @@
                 ${notTodayBadge}
                 ${ticketBadge}
                 ${offlineBadge}
+                ${bypassWalletBadge}
                 ${stackBadge}
                 ${condBadge}
                 ${promoBadge}
