@@ -440,7 +440,7 @@
   <script>
     const CARD_DB = {
   "updated_at": "2026-12",
-  "built_at": "2026-12-17T19:50:00+08:00",
+  "built_at": "2026-12-18T19:20:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -498,7 +498,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 100
     },
     {
       "id": "ep01_fri",
@@ -558,7 +559,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 100
     },
     {
       "id": "ep02_base",
@@ -615,7 +617,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "ep02_fri",
@@ -674,7 +677,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "ep03",
@@ -729,7 +733,8 @@
       "supported_wallets": [
         "全支付"
       ],
-      "wallet_id": "全支付"
+      "wallet_id": "全支付",
+      "min_spend_amount": 0
     },
     {
       "id": "ep04",
@@ -782,7 +787,8 @@
       "supported_wallets": [
         "全支付"
       ],
-      "wallet_id": "全支付"
+      "wallet_id": "全支付",
+      "min_spend_amount": 0
     },
     {
       "id": "ep05_fri_drugstore",
@@ -812,8 +818,8 @@
       "scope_type": "merchant_only",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "min_spend": "依各主題日（例：康是美滿 $666）",
-      "min_spend_per_tx_num": 0,
+      "min_spend": "康是美單筆滿 $666（他店依券面）",
+      "min_spend_per_tx_num": 666,
       "per_tx_cap_spend": "依各品牌券上限",
       "per_tx_cap_num": 0,
       "monthly_cap_num": 0,
@@ -835,7 +841,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 666
     },
     {
       "id": "ep05_sun_carrefour",
@@ -886,7 +893,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 600
     },
     {
       "id": "ep06_mon_agoda",
@@ -914,7 +922,7 @@
       "scope_type": "merchant_only",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "min_spend": "依券面門檻（多為滿 $120–$300）",
+      "min_spend": "無單筆低消（須週一領券）",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "每張券限折 1 次",
       "per_tx_cap_num": 0,
@@ -940,7 +948,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "ep06_daily",
@@ -968,8 +977,8 @@
       "scope_type": "merchant_only",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "min_spend": "依券面門檻（多為滿 $120–$300）",
-      "min_spend_per_tx_num": 0,
+      "min_spend": "單筆滿 $120（依餐廳券面）",
+      "min_spend_per_tx_num": 120,
       "per_tx_cap_spend": "每張券限折 1 次",
       "per_tx_cap_num": 0,
       "monthly_cap_num": 0,
@@ -992,7 +1001,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 120
     },
     {
       "id": "ep07",
@@ -1050,7 +1060,8 @@
         "台灣Pay",
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c01",
@@ -1131,7 +1142,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_eats"
+      "uber_scope": "uber_eats",
+      "min_spend_amount": 0
     },
     {
       "id": "c02",
@@ -1189,7 +1201,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c03",
@@ -1254,7 +1267,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c04",
@@ -1316,7 +1330,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c04b_overseas",
@@ -1380,7 +1395,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c04b_domestic",
@@ -1445,12 +1461,13 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_ride"
+      "uber_scope": "uber_ride",
+      "min_spend_amount": 0
     },
     {
       "id": "c05",
       "bank": "國泰世華",
-      "card_name": "國泰 CUBE 卡（集精選／全支付）",
+      "card_name": "國泰 CUBE 卡｜OPEN錢包／實體感應（集精選・7-11／全家 2% 無上限）",
       "card_type": "信用卡",
       "category": "超商",
       "only_specific": false,
@@ -1470,20 +1487,20 @@
         "充電"
       ],
       "rate_num": 2,
-      "rate_text": "2% 小樹點（集精選/全支付/台塑家；全家馬上折領券最高 6%）",
-      "monthly_cap_spend": "信用額度＋$50萬（幾乎無上限）",
+      "rate_text": "7-11（含 OPEN錢包、行動隨時取）與全家（含 My FamiPay）2% 小樹點無上限",
+      "monthly_cap_spend": "2% 無上限",
       "condition_tags": [
         "需切換權益",
         "限指定支付"
       ],
-      "eligible_scope": "切「集精選」涵蓋7-11(含OPEN錢包)、全家(含My FamiPay)、全聯實體/PX Pay、中油直營、充電站與IKEA；切「全支付」涵蓋全聯/大全聯與全支付通路。",
+      "eligible_scope": "切換「集精選」，7-ELEVEN（含 OPEN錢包、行動隨時取）與全家（含 My FamiPay）享 2% 小樹點無上限，免登錄、免低消（不含代收繳費與儲值）。",
       "excluded_note": "排除菸品、代收代售、繳費稅與禮券。",
       "end_date": "2026/12/31",
       "source_url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
-      "min_spend": "無低消",
+      "min_spend": "無低消（免登錄）",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
@@ -1498,7 +1515,9 @@
       "accepted_by_payment": [
         "physical_card",
         "google_pay",
-        "samsung_pay"
+        "samsung_pay",
+        "open_wallet",
+        "my_famipay"
       ],
       "channel_type": "offline_only",
       "valid_days": null,
@@ -1506,7 +1525,9 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0,
+      "best_path": "切換「集精選」→ 7-11（OPEN錢包／實體感應）或全家（My FamiPay／實體感應）結帳享 2% 無上限"
     },
     {
       "id": "c06",
@@ -1558,7 +1579,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c07",
@@ -1641,7 +1663,8 @@
         "icash Pay",
         "玉山 Wallet"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c08",
@@ -1718,7 +1741,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_eats"
+      "uber_scope": "uber_eats",
+      "min_spend_amount": 0
     },
     {
       "id": "c08_hsr",
@@ -1785,7 +1809,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_ride"
+      "uber_scope": "uber_ride",
+      "min_spend_amount": 0
     },
     {
       "id": "c08_overseas",
@@ -1848,7 +1873,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c09",
@@ -1901,7 +1927,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c10",
@@ -1958,7 +1985,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c11",
@@ -2043,7 +2071,8 @@
         "全支付"
       ],
       "wallet_id": "LINE Pay",
-      "uber_scope": "both"
+      "uber_scope": "both",
+      "min_spend_amount": 0
     },
     {
       "id": "c11_sub",
@@ -2106,7 +2135,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c11_hsr",
@@ -2166,7 +2196,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c12",
@@ -2222,7 +2253,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c13",
@@ -2275,7 +2307,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c14",
@@ -2345,7 +2378,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_eats"
+      "uber_scope": "uber_eats",
+      "min_spend_amount": 0
     },
     {
       "id": "c15",
@@ -2437,12 +2471,13 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c16",
       "bank": "台新銀行",
-      "card_name": "台新 Richart 卡（Pay著刷・行動支付／超商）",
+      "card_name": "台新 Richart 卡｜台新 Pay（Pay 著刷・四大超商 3.8%）",
       "card_type": "信用卡",
       "category": "行動支付",
       "only_specific": false,
@@ -2455,30 +2490,35 @@
         "全盈+PAY",
         "超商",
         "7-11",
-        "全家"
+        "全家",
+        "7-eleven",
+        "統一超商",
+        "小七",
+        "萊爾富",
+        "OK超商"
       ],
       "rate_num": 3.8,
-      "rate_text": "台新 Pay 3.8%／LINE Pay 領券最高 3.8%（常態 2.3%）台新 Point",
+      "rate_text": "四大超商（7-11／全家／萊爾富／OK）與指定通路台新 Pay 3.8% 台新 Point",
       "monthly_cap_spend": "信用額度＋$30萬（超商除外）",
       "condition_tags": [
         "需切換權益",
         "需帳戶自動扣繳",
         "限指定支付"
       ],
-      "eligible_scope": "切「Pay著刷」享台新Pay/台新Pay+(含7-11/全家與日韓免手續費)3.8%、LINE Pay與全盈+Pay 2.3%（已延至2027/12/31）。",
-      "excluded_note": "街口、全支付、My FamiPay、OPEN錢包皆無加碼；超商單筆限3,000元且排除代收與菸品。",
-      "end_date": "2027/12/31",
+      "eligible_scope": "四大超商（7-11／全家／萊爾富／OK）及指定通路透過台新 Pay 結帳享 3.8% 台新 Point（須台新帳戶自扣達 LEVEL 2＋切換「Pay 著刷」），至 2027/03/31。",
+      "excluded_note": "限透過台新 Pay 結帳（不含代收繳費、儲值與菸品）；街口、全支付、My FamiPay、OPEN錢包皆無加碼；超商單筆限 $3,000。",
+      "end_date": "2027/03/31",
       "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
       "small_payment_ok": true,
       "small_payment_bypass": true,
-      "best_path": "台新 Pay（TWQR）或領券 LINE Pay → 綁定台新 Richart 卡切「Pay 著刷」（3.8%）",
+      "best_path": "切換「Pay 著刷」→ 四大超商（7-11／全家／萊爾富／OK）透過台新 Pay 結帳享 3.8%（免低消，單筆限 $3,000，不含代收繳費與儲值）",
       "path_type": "bypass",
-      "min_spend": "無低消（須台新自扣）",
+      "min_spend": "無低消",
       "min_spend_per_tx_num": 0,
-      "per_tx_cap_spend": "超商單筆最高刷 $3,000",
+      "per_tx_cap_spend": "超商單筆限 $3,000",
       "per_tx_cap_num": 3000,
       "monthly_cap_num": 0,
       "stack_layer": "funding",
@@ -2505,7 +2545,8 @@
         "LINE Pay",
         "全盈+PAY"
       ],
-      "wallet_id": "台新 Pay"
+      "wallet_id": "台新 Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c17_dom",
@@ -2589,7 +2630,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_ride"
+      "uber_scope": "uber_ride",
+      "min_spend_amount": 0
     },
     {
       "id": "c17_overseas",
@@ -2651,7 +2693,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c18",
@@ -2718,7 +2761,8 @@
       "is_movie_general": true,
       "uber_scope": "both",
       "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 0.5%）",
-      "fx_fee_exempt": false
+      "fx_fee_exempt": false,
+      "min_spend_amount": 0
     },
     {
       "id": "c18_ins",
@@ -2777,7 +2821,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c19",
@@ -2831,7 +2876,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 1000
     },
     {
       "id": "c20",
@@ -2884,7 +2930,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c21",
@@ -2935,7 +2982,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c22",
@@ -3008,7 +3056,8 @@
         "Pi 拍錢包",
         "台灣 Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c23",
@@ -3086,7 +3135,8 @@
       ],
       "wallet_id": "",
       "is_movie_general": true,
-      "uber_scope": "both"
+      "uber_scope": "both",
+      "min_spend_amount": 0
     },
     {
       "id": "c23_overseas",
@@ -3150,7 +3200,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c24",
@@ -3217,7 +3268,8 @@
         "Samsung Pay",
         "Garmin Pay"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c25_offline",
@@ -3287,7 +3339,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c25_online_select",
@@ -3365,7 +3418,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c25_general",
@@ -3425,7 +3479,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c26",
@@ -3482,7 +3537,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c27",
@@ -3538,7 +3594,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c28",
@@ -3598,7 +3655,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c29",
@@ -3683,7 +3741,8 @@
       "wallet_id": "",
       "uber_scope": "uber_eats",
       "fx_fee_note": "台灣 Uber Eats 餐點境內請款免 1.5%（Uber One 若境外請款收 1.5%）",
-      "fx_fee_exempt": false
+      "fx_fee_exempt": false,
+      "min_spend_amount": 0
     },
     {
       "id": "c30",
@@ -3744,7 +3803,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c30_dom",
@@ -3799,7 +3859,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c31",
@@ -3854,7 +3915,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c32",
@@ -3939,7 +4001,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "is_movie_general": true
+      "is_movie_general": true,
+      "min_spend_amount": 0
     },
     {
       "id": "c33",
@@ -3998,7 +4061,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c34",
@@ -4057,7 +4121,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c35",
@@ -4111,7 +4176,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c36",
@@ -4168,7 +4234,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 2000
     },
     {
       "id": "c37",
@@ -4228,7 +4295,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c37_overseas",
@@ -4286,7 +4354,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c38",
@@ -4341,7 +4410,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c38_dom",
@@ -4396,7 +4466,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c39",
@@ -4447,7 +4518,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c40",
@@ -4502,7 +4574,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c41",
@@ -4578,7 +4651,8 @@
       "wallet_id": "",
       "uber_scope": "uber_ride",
       "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 2.5%）",
-      "fx_fee_exempt": false
+      "fx_fee_exempt": false,
+      "min_spend_amount": 0
     },
     {
       "id": "c42",
@@ -4652,7 +4726,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c43",
@@ -4708,7 +4783,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c43_charge",
@@ -4764,7 +4840,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c44",
@@ -4822,7 +4899,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c44_overseas",
@@ -4876,7 +4954,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c45",
@@ -4926,7 +5005,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c46",
@@ -5012,7 +5092,8 @@
         "My FamiPay",
         "橘子支付"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c47",
@@ -5081,7 +5162,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c48",
@@ -5139,7 +5221,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c48_weekday",
@@ -5198,7 +5281,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c49",
@@ -5275,7 +5359,8 @@
         "全盈+PAY",
         "Google Pay"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 0
     },
     {
       "id": "c49_dom",
@@ -5337,7 +5422,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c49_overseas",
@@ -5397,7 +5483,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c50",
@@ -5456,7 +5543,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c50_overseas",
@@ -5510,7 +5598,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c51",
@@ -5564,7 +5653,8 @@
       "supported_wallets": [
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c52",
@@ -5616,7 +5706,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c53",
@@ -5686,7 +5777,8 @@
         "Pi 拍錢包",
         "icash"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 300
     },
     {
       "id": "c54",
@@ -5739,7 +5831,8 @@
       "supported_wallets": [
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c55",
@@ -5820,7 +5913,8 @@
         "台灣 Pay",
         "icash Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c56",
@@ -5907,7 +6001,8 @@
       "wallet_id": "LINE Pay",
       "uber_scope": "both",
       "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 3.5%）",
-      "fx_fee_exempt": false
+      "fx_fee_exempt": false,
+      "min_spend_amount": 0
     },
     {
       "id": "c57",
@@ -5960,7 +6055,8 @@
       "supported_wallets": [
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "c58",
@@ -6027,7 +6123,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c59_overseas",
@@ -6086,7 +6183,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c59_transit",
@@ -6144,7 +6242,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c59_taoyuan",
@@ -6199,7 +6298,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c60",
@@ -6259,7 +6359,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c60_ec",
@@ -6318,7 +6419,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "both"
+      "uber_scope": "both",
+      "min_spend_amount": 0
     },
     {
       "id": "c61",
@@ -6370,7 +6472,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c62",
@@ -6431,7 +6534,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 600
     },
     {
       "id": "c63_yolo",
@@ -6449,7 +6553,7 @@
       ],
       "rate_num": 3.67,
       "rate_text": "週一至週四 YOLO 指定網購滿 3 千享約 3.67%（至 12/27）",
-      "monthly_cap_spend": "日泰 2.5% 無上限",
+      "monthly_cap_spend": "每週加碼上限 30 點（週刷約 $900 封頂）",
       "condition_tags": [
         "需切換權益",
         "限週末"
@@ -6463,11 +6567,11 @@
       "fx_fee_note": "",
       "small_payment_ok": false,
       "small_payment_bypass": false,
-      "min_spend": "依週一–四／週五–日門檻",
-      "min_spend_per_tx_num": 0,
+      "min_spend": "單筆滿 $100（基本 0.5% 無低消）",
+      "min_spend_per_tx_num": 100,
       "per_tx_cap_spend": "每週限量 1 次",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 0,
+      "monthly_cap_num": 900,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "",
@@ -6492,7 +6596,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 100
     },
     {
       "id": "c63_tgif",
@@ -6510,7 +6615,7 @@
       ],
       "rate_num": 3.67,
       "rate_text": "週五至週日 TGIF 實體餐飲／百貨滿 3 千享約 3.67%（至 12/27）",
-      "monthly_cap_spend": "日泰 2.5% 無上限",
+      "monthly_cap_spend": "每週加碼上限 30 點（週刷約 $900 封頂）",
       "condition_tags": [
         "需切換權益",
         "限週末"
@@ -6524,11 +6629,11 @@
       "fx_fee_note": "",
       "small_payment_ok": false,
       "small_payment_bypass": false,
-      "min_spend": "依週一–四／週五–日門檻",
-      "min_spend_per_tx_num": 0,
+      "min_spend": "單筆滿 $100（基本 0.5% 無低消）",
+      "min_spend_per_tx_num": 100,
       "per_tx_cap_spend": "每週限量 1 次",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 0,
+      "monthly_cap_num": 900,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "",
@@ -6552,7 +6657,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 100
     },
     {
       "id": "c63_overseas",
@@ -6609,7 +6715,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c64",
@@ -6692,7 +6799,8 @@
         "Google Pay"
       ],
       "wallet_id": "LINE Pay",
-      "uber_scope": "uber_eats"
+      "uber_scope": "uber_eats",
+      "min_spend_amount": 1000
     },
     {
       "id": "c64_overseas",
@@ -6760,7 +6868,8 @@
         "街口支付",
         "icash Pay"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 1000
     },
     {
       "id": "c64_dom",
@@ -6824,7 +6933,8 @@
         "街口支付",
         "icash Pay"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c65",
@@ -6906,7 +7016,8 @@
         "台灣 Pay",
         "Pi 拍錢包"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 300
     },
     {
       "id": "c66",
@@ -6968,7 +7079,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c67",
@@ -7025,7 +7137,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c67_ins",
@@ -7079,7 +7192,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c68",
@@ -7132,7 +7246,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 1000
     },
     {
       "id": "c68_ec",
@@ -7188,7 +7303,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 1000
     },
     {
       "id": "c69",
@@ -7242,7 +7358,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c70",
@@ -7303,7 +7420,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c71",
@@ -7362,7 +7480,8 @@
       "supported_wallets": [
         "全盈+PAY"
       ],
-      "wallet_id": "全盈+PAY"
+      "wallet_id": "全盈+PAY",
+      "min_spend_amount": 0
     },
     {
       "id": "c72",
@@ -7417,7 +7536,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c73",
@@ -7473,7 +7593,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c74",
@@ -7530,7 +7651,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c74_dom",
@@ -7585,7 +7707,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c75",
@@ -7651,7 +7774,8 @@
         "全盈+PAY",
         "全支付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 168
     },
     {
       "id": "c76",
@@ -7707,7 +7831,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c76_overseas",
@@ -7761,7 +7886,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill01",
@@ -7835,7 +7961,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 0
     },
     {
       "id": "bill02",
@@ -7904,7 +8031,8 @@
       "supported_wallets": [
         "全盈+PAY"
       ],
-      "wallet_id": "全盈+PAY"
+      "wallet_id": "全盈+PAY",
+      "min_spend_amount": 0
     },
     {
       "id": "bill03_base",
@@ -7956,7 +8084,7 @@
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "min_spend": "無低消（一銀週五須滿 $100）",
+      "min_spend": "無單筆低消",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
@@ -7977,7 +8105,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "bill03_fri",
@@ -8029,7 +8158,7 @@
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": false,
-      "min_spend": "無低消（一銀週五須滿 $100）",
+      "min_spend": "無單筆低消",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
@@ -8052,7 +8181,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "bill04",
@@ -8117,7 +8247,8 @@
       "supported_wallets": [
         "全盈+PAY"
       ],
-      "wallet_id": "全盈+PAY"
+      "wallet_id": "全盈+PAY",
+      "min_spend_amount": 0
     },
     {
       "id": "bill06",
@@ -8184,7 +8315,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "bill07",
@@ -8240,7 +8372,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill08",
@@ -8307,7 +8440,8 @@
       "supported_wallets": [
         "全支付"
       ],
-      "wallet_id": "全支付"
+      "wallet_id": "全支付",
+      "min_spend_amount": 500
     },
     {
       "id": "bill10",
@@ -8365,7 +8499,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill11",
@@ -8420,7 +8555,8 @@
         "台灣Pay",
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "bill12",
@@ -8476,7 +8612,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill13",
@@ -8541,7 +8678,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill14",
@@ -8597,7 +8735,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "bill15",
@@ -8659,7 +8798,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 500
     },
     {
       "id": "promo01",
@@ -8732,7 +8872,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 50
     },
     {
       "id": "promo02",
@@ -8793,7 +8934,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 200
     },
     {
       "id": "promo03",
@@ -8854,7 +8996,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 0
     },
     {
       "id": "promo04",
@@ -8922,7 +9065,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 100
     },
     {
       "id": "promo05",
@@ -8982,7 +9126,8 @@
       "supported_wallets": [
         "悠遊付"
       ],
-      "wallet_id": "悠遊付"
+      "wallet_id": "悠遊付",
+      "min_spend_amount": 0
     },
     {
       "id": "promo06",
@@ -9040,7 +9185,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 120
     },
     {
       "id": "promo07",
@@ -9065,7 +9211,7 @@
       ],
       "rate_num": 10,
       "rate_text": "百大品牌主題 5%＋連結銀行帳戶／國泰卡最高 5% ＝ 天天最高 10% 全點",
-      "monthly_cap_spend": "依 APP 各主題登錄頁上限（待確認）",
+      "monthly_cap_spend": "每月各主題上限 100–300 全點（依 APP 活動頁）",
       "condition_tags": [
         "需登錄",
         "電子支付"
@@ -9074,9 +9220,9 @@
       "excluded_note": "須於消費前打開全支付 App 點選主題完成登錄；星展/凱基/彰銀/新光卡排除全支付請勿綁定。",
       "end_date": "2026/12/31",
       "source_url": "https://marketing.pxpayplus.com/pxplus_marketing_page/100big_2026",
-      "min_spend": "日常無低消／美食滿 $200",
-      "min_spend_per_tx_num": 0,
-      "per_tx_cap_spend": "依 APP 各主題上限",
+      "min_spend": "風味美食單筆滿 $200（飲品無低消）",
+      "min_spend_per_tx_num": 200,
+      "per_tx_cap_spend": "每筆上限 50–100 全點",
       "per_tx_cap_num": 0,
       "monthly_cap_num": 0,
       "stack_layer": "platform",
@@ -9095,7 +9241,8 @@
       "supported_wallets": [
         "全支付"
       ],
-      "wallet_id": "全支付"
+      "wallet_id": "全支付",
+      "min_spend_amount": 200
     },
     {
       "id": "promo08",
@@ -9160,7 +9307,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "promo09",
@@ -9218,7 +9366,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "uber_scope": "uber_eats"
+      "uber_scope": "uber_eats",
+      "min_spend_amount": 0
     },
     {
       "id": "promo10",
@@ -9284,7 +9433,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "promo11",
@@ -9341,7 +9491,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 1000
     },
     {
       "id": "promo12",
@@ -9401,7 +9552,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "promo13",
@@ -9465,7 +9617,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "promo13_mos_fri",
@@ -9525,7 +9678,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "promo14",
@@ -9584,7 +9738,8 @@
         "台灣Pay",
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 0
     },
     {
       "id": "promo15",
@@ -9644,7 +9799,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 2000
     },
     {
       "id": "klook01",
@@ -9704,7 +9860,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 3000
     },
     {
       "id": "klook02",
@@ -9762,7 +9919,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 2500
     },
     {
       "id": "pay01",
@@ -9817,7 +9975,8 @@
       "supported_wallets": [
         "iPASS MONEY"
       ],
-      "wallet_id": "iPASS MONEY"
+      "wallet_id": "iPASS MONEY",
+      "min_spend_amount": 0
     },
     {
       "id": "pay02",
@@ -9872,7 +10031,8 @@
       "supported_wallets": [
         "iPASS MONEY"
       ],
-      "wallet_id": "iPASS MONEY"
+      "wallet_id": "iPASS MONEY",
+      "min_spend_amount": 0
     },
     {
       "id": "pay03",
@@ -9929,7 +10089,8 @@
       "supported_wallets": [
         "LINE Pay Money"
       ],
-      "wallet_id": "LINE Pay Money"
+      "wallet_id": "LINE Pay Money",
+      "min_spend_amount": 0
     },
     {
       "id": "pay04",
@@ -9984,7 +10145,8 @@
       "supported_wallets": [
         "全盈+PAY"
       ],
-      "wallet_id": "全盈+PAY"
+      "wallet_id": "全盈+PAY",
+      "min_spend_amount": 200
     },
     {
       "id": "pay05",
@@ -10047,12 +10209,13 @@
       "supported_wallets": [
         "icash Pay"
       ],
-      "wallet_id": "icash Pay"
+      "wallet_id": "icash Pay",
+      "min_spend_amount": 200
     },
     {
       "id": "pay06",
       "bank": "icash Pay",
-      "card_name": "icash Pay｜7-11 實體門市綁指定銀行 10%（元大／滙豐／兆豐／合庫）",
+      "card_name": "icash Pay｜7-ELEVEN 實體門市綁指定銀行 10%（滙豐／元大／兆豐／合庫）",
       "card_type": "電子支付",
       "category": "超商",
       "only_specific": true,
@@ -10061,7 +10224,7 @@
       "small_payment_ok": true,
       "small_payment_bypass": false,
       "trust_level": "✅ 官方明列",
-      "best_path": "7-11 實體門市單筆滿 $150 → icash Pay 綁定元大／滙豐／兆豐／合庫信用卡掃碼付款",
+      "best_path": "7-ELEVEN 實體門市單筆滿 $150 → icash Pay 綁定滙豐／元大／兆豐／合庫信用卡掃碼付款（每月上限 100 點）",
       "path_type": "bypass",
       "keywords": [
         "7-11",
@@ -10075,20 +10238,20 @@
         "合庫"
       ],
       "rate_num": 10,
-      "rate_text": "7-11 門市單筆滿 $150 享 10% OPENPOINT（免登錄，12 月額度尚有名額）",
+      "rate_text": "7-ELEVEN 實體門市單筆滿 $150 享 10% OPENPOINT（每戶每月上限 100 點）",
       "min_spend": "單筆滿 $150",
       "min_spend_per_tx_num": 150,
-      "per_tx_cap_spend": "單筆最高刷 $1,000（上限 100 點）",
+      "per_tx_cap_spend": "單筆最高刷 $1,000",
       "per_tx_cap_num": 1000,
-      "monthly_cap_spend": "每月最高刷 $1,000（上限 100 點）",
+      "monthly_cap_spend": "每月最高刷 $1,000（上限 100 點，有全行月總額限量）",
       "monthly_cap_num": 1000,
       "condition_tags": [
         "無腦刷",
         "電子支付"
       ],
-      "eligible_scope": "7-ELEVEN 實體門市一般商品消費，綁定元大／滙豐／兆豐／合庫全卡皆適用。",
-      "excluded_note": "排除菸品與代收代售；各銀行有月總贈點池上限。",
-      "end_date": "2026-12-31",
+      "eligible_scope": "2026/07/01–2026/12/31 於 7-ELEVEN 實體門市單筆滿 $150，綁定滙豐信用卡（Live+／輕旅卡，全行月總額 10 萬點）、元大信用卡（台啤卡／鑽金卡，全行月總額 12 萬點）、兆豐信用卡（e 秒 Happy Combo，全行月總額 6 萬點）、合庫信用卡（i 享樂／卡納赫拉，全行月總額 2.5 萬點）享 10% OPENPOINT。",
+      "excluded_note": "排除菸品、代收代售與儲值；國泰／一銀限 icash 聯名卡（未持有）、玉山已不在 2026 下半年名單內，請勿誤綁。各銀行皆有全行月總贈點池上限，額滿即止。",
+      "end_date": "2026/12/31",
       "source_url": "https://www.icashpay.com.tw/advertMessage/view/id/2373",
       "stack_layer": "platform",
       "stack_wallet": "icash Pay",
@@ -10106,7 +10269,9 @@
       "supported_wallets": [
         "icash Pay"
       ],
-      "wallet_id": "icash Pay"
+      "wallet_id": "icash Pay",
+      "min_spend_amount": 150,
+      "updated_at": "2026-12-18T19:15:00+08:00"
     },
     {
       "id": "pay07",
@@ -10163,7 +10328,8 @@
       "supported_wallets": [
         "TWQR"
       ],
-      "wallet_id": "TWQR"
+      "wallet_id": "TWQR",
+      "min_spend_amount": 0
     },
     {
       "id": "pay08",
@@ -10220,12 +10386,13 @@
       "supported_wallets": [
         "PX Pay"
       ],
-      "wallet_id": "PX Pay"
+      "wallet_id": "PX Pay",
+      "min_spend_amount": 1200
     },
     {
       "id": "pay09",
       "bank": "OPEN 錢包 × 聯邦",
-      "card_name": "OPEN 錢包（7-11）｜綁聯邦卡 10% OPENPOINT（12 月唯一未額滿）",
+      "card_name": "OPEN 錢包（7-11）｜綁指定銀行滿額 10% OPENPOINT（聯邦滿 $100）",
       "card_type": "電子支付",
       "category": "超商",
       "only_specific": true,
@@ -10247,18 +10414,18 @@
       ],
       "rate_num": 10,
       "rate_text": "7-11 實體門市單筆滿 $100 享 10% OPENPOINT（免登錄，月上限 100 點）",
-      "min_spend": "單筆滿 $100",
+      "min_spend": "單筆滿 $100（各銀行 $100–$300）",
       "min_spend_per_tx_num": 100,
       "per_tx_cap_spend": "單筆最高刷 $1,000（上限 100 點）",
       "per_tx_cap_num": 1000,
-      "monthly_cap_spend": "每月最高刷 $1,000（上限 100 點）",
+      "monthly_cap_spend": "每月最高刷 $1,000（上限 100 點，月名額易提前額滿）",
       "monthly_cap_num": 1000,
       "condition_tags": [
         "無腦刷",
         "電子支付"
       ],
       "eligible_scope": "7-ELEVEN 實體門市一般商品；中信／國泰／富邦／玉山／兆豐／LINE Bank 12 月 OPEN 錢包名額均已額滿。",
-      "excluded_note": "排除菸品與代收代售；超商非一般消費無聯邦卡原回饋。",
+      "excluded_note": "每月名額易提前額滿（2026/12 官網中信／國泰／富邦／玉山／兆豐／LINE Bank 等多數銀行已額滿，僅聯邦未額滿）；各銀行低消 $100–$300；排除菸品與代收代售。",
       "end_date": "2026-12-31",
       "source_url": "https://www.7-11.com.tw/service/Pay.aspx",
       "stack_layer": "platform",
@@ -10277,7 +10444,8 @@
       "supported_wallets": [
         "OPEN 錢包"
       ],
-      "wallet_id": "OPEN 錢包"
+      "wallet_id": "OPEN 錢包",
+      "min_spend_amount": 100
     },
     {
       "id": "pay10",
@@ -10333,7 +10501,8 @@
       "supported_wallets": [
         "My FamiPay"
       ],
-      "wallet_id": "My FamiPay"
+      "wallet_id": "My FamiPay",
+      "min_spend_amount": 0
     },
     {
       "id": "pay11",
@@ -10387,7 +10556,8 @@
       "supported_wallets": [
         "HiPay"
       ],
-      "wallet_id": "HiPay"
+      "wallet_id": "HiPay",
+      "min_spend_amount": 0
     },
     {
       "id": "pay12",
@@ -10441,7 +10611,8 @@
       "supported_wallets": [
         "麥當勞點點卡"
       ],
-      "wallet_id": "麥當勞點點卡"
+      "wallet_id": "麥當勞點點卡",
+      "min_spend_amount": 10
     },
     {
       "id": "pay13",
@@ -10501,7 +10672,8 @@
       "supported_wallets": [
         "Breeze Pay"
       ],
-      "wallet_id": "Breeze Pay"
+      "wallet_id": "Breeze Pay",
+      "min_spend_amount": 2000
     },
     {
       "id": "pay14",
@@ -10558,7 +10730,8 @@
       "supported_wallets": [
         "skm pay"
       ],
-      "wallet_id": "skm pay"
+      "wallet_id": "skm pay",
+      "min_spend_amount": 8000
     },
     {
       "id": "pay14_shop",
@@ -10614,7 +10787,8 @@
       "supported_wallets": [
         "skm pay"
       ],
-      "wallet_id": "skm pay"
+      "wallet_id": "skm pay",
+      "min_spend_amount": 0
     },
     {
       "id": "pay15",
@@ -10673,7 +10847,8 @@
       "supported_wallets": [
         "HAPPY GO Pay"
       ],
-      "wallet_id": "HAPPY GO Pay"
+      "wallet_id": "HAPPY GO Pay",
+      "min_spend_amount": 1200
     },
     {
       "id": "pay15_amart_fri",
@@ -10727,7 +10902,8 @@
       "supported_wallets": [
         "HAPPY GO Pay"
       ],
-      "wallet_id": "HAPPY GO Pay"
+      "wallet_id": "HAPPY GO Pay",
+      "min_spend_amount": 1200
     },
     {
       "id": "pay16",
@@ -10786,7 +10962,8 @@
       "supported_wallets": [
         "GM Pay"
       ],
-      "wallet_id": "GM Pay"
+      "wallet_id": "GM Pay",
+      "min_spend_amount": 100
     },
     {
       "id": "pay17",
@@ -10840,7 +11017,8 @@
       "supported_wallets": [
         "Q Pay"
       ],
-      "wallet_id": "Q Pay"
+      "wallet_id": "Q Pay",
+      "min_spend_amount": 100
     },
     {
       "id": "fund_huanan_jko",
@@ -10898,7 +11076,8 @@
       "supported_wallets": [
         "街口支付"
       ],
-      "wallet_id": "街口支付"
+      "wallet_id": "街口支付",
+      "min_spend_amount": 0
     },
     {
       "id": "c28_dom",
@@ -10956,7 +11135,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "c28_high",
@@ -11013,7 +11193,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 20000
     },
     {
       "id": "promo_momentum_twpay",
@@ -11073,7 +11254,8 @@
         "台灣Pay",
         "台灣 Pay"
       ],
-      "wallet_id": "台灣Pay"
+      "wallet_id": "台灣Pay",
+      "min_spend_amount": 2000
     },
     {
       "id": "promo_decathlon_lp",
@@ -11133,7 +11315,8 @@
       "supported_wallets": [
         "LINE Pay"
       ],
-      "wallet_id": "LINE Pay"
+      "wallet_id": "LINE Pay",
+      "min_spend_amount": 2000
     },
     {
       "id": "c55_game",
@@ -11193,7 +11376,8 @@
       "valid_month_days": null,
       "requires_merchant_support": false,
       "supported_wallets": [],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 0
     },
     {
       "id": "jcb_easycard_10",
@@ -11261,7 +11445,8 @@
       "supported_wallets": [
         "悠遊卡"
       ],
-      "wallet_id": ""
+      "wallet_id": "",
+      "min_spend_amount": 500
     },
     {
       "id": "mv_ts_shinkong_wk",
@@ -11328,7 +11513,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ts_shinkong_we",
@@ -11395,7 +11581,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ts_shinkong_sp",
@@ -11460,7 +11647,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_dbs_vieshow_wk",
@@ -11529,7 +11717,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_dbs_vieshow_we",
@@ -11598,7 +11787,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ts_vieshow_wk",
@@ -11622,7 +11812,7 @@
       "discount_type": "ticket_discount",
       "discount_badge": "7折",
       "discount_sub": "省30%",
-      "monthly_cap_spend": "依威秀現場公告（每日限購）",
+      "monthly_cap_spend": "每卡每日限 1 次（當日場次）",
       "condition_tags": [
         "免登錄",
         "票價現折",
@@ -11641,7 +11831,7 @@
       "best_path": "威秀臨櫃刷台新實體卡享平日 2D 7 折（不適用行動支付；若帶星展卡可享更優 6 折）",
       "min_spend": "無低消（免簽單）",
       "min_spend_per_tx_num": 0,
-      "per_tx_cap_spend": "依影城公告",
+      "per_tx_cap_spend": "每卡每日限購 2–4 張",
       "per_tx_cap_num": 0,
       "monthly_cap_num": 0,
       "stack_layer": "funding",
@@ -11666,7 +11856,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ubot_ambassador",
@@ -11730,7 +11921,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ts_ambassador_we",
@@ -11799,7 +11991,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_ts_centuryasia",
@@ -11862,7 +12055,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_sk_miramar",
@@ -11925,7 +12119,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_esun_unicard",
@@ -11992,7 +12187,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_esun_ubear_online",
@@ -12062,7 +12258,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
     },
     {
       "id": "mv_mega_happy_online",
@@ -12130,7 +12327,198 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00"
+      "updated_at": "2026-12-17T00:05:00+08:00",
+      "min_spend_amount": 0
+    },
+    {
+      "id": "cvs_ubear_icashpay",
+      "bank": "玉山銀行",
+      "card_name": "玉山 UBear 卡｜icash Pay 7-ELEVEN 實體門市 6%",
+      "card_type": "信用卡",
+      "category": "超商",
+      "only_specific": true,
+      "keywords": [
+        "7-11",
+        "7-eleven",
+        "統一超商",
+        "小七",
+        "超商",
+        "icash Pay",
+        "玉山",
+        "UBear"
+      ],
+      "rate_num": 6,
+      "rate_text": "7-ELEVEN 實體門市綁 icash Pay 享 6% OPENPOINT（免低消，月上限 200 點）",
+      "min_spend": "無低消（須登錄）",
+      "min_spend_amount": 0,
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "每月最高刷 $3,333（上限 200 點）",
+      "monthly_cap_num": 3333,
+      "condition_tags": [
+        "須登錄"
+      ],
+      "eligible_scope": "7-ELEVEN 實體門市一般商品透過 icash Pay 綁定玉山 UBear 卡結帳享 6% OPENPOINT（每歸戶每月上限 200 點，最高刷 $3,333，至 2026/12/31）。",
+      "excluded_note": "須完成活動登錄；排除代收繳費、儲值與菸品；僅適用 7-ELEVEN 實體門市。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "scope_type": "merchant_only",
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "best_path": "7-ELEVEN 實體門市免低消 → 開啟 icash Pay 綁定玉山 UBear 卡掃碼付款享 6%（須登錄，不含代收繳費與儲值）",
+      "path_type": "bypass",
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "icash Pay",
+      "stack_wallets": [
+        "icash Pay"
+      ],
+      "short_label": "玉山 UBear（7-11 icash Pay 6%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "icash_pay"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [
+        "icash Pay"
+      ],
+      "wallet_id": "icash Pay",
+      "updated_at": "2026-12-18T19:20:00+08:00"
+    },
+    {
+      "id": "cvs_feib_happy_easycard",
+      "bank": "遠東商銀",
+      "card_name": "遠銀快樂卡（JCB 悠遊卡）｜超商悠遊卡自動加值 5%（併 JCB 10% 最高 15%）",
+      "card_type": "信用卡",
+      "category": "超商",
+      "only_specific": false,
+      "keywords": [
+        "超商",
+        "7-11",
+        "7-eleven",
+        "統一超商",
+        "小七",
+        "全家",
+        "萊爾富",
+        "OK超商",
+        "悠遊卡",
+        "自動加值",
+        "遠銀快樂卡"
+      ],
+      "rate_num": 5,
+      "rate_text": "當月登錄悠遊卡自動加值 5% 刷卡金（上限 $50／月）；同月併享 JCB 悠遊 10% 最高 15%",
+      "min_spend": "無低消（觸發自動加值 $500）",
+      "min_spend_amount": 0,
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每次自動加值 $500",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "每月最高自動加值 $1,000（5% 上限 $50；併 JCB 再加 $50）",
+      "monthly_cap_num": 1000,
+      "condition_tags": [
+        "須登錄"
+      ],
+      "eligible_scope": "遠銀快樂卡（JCB 晶緻悠遊聯名卡）當月登錄享悠遊卡自動加值 5% 刷卡金（上限 $50／月，可刷 $1,000）；若同月搶到 JCB 悠遊自動加值 10%（上限 $50），兩者可併享最高 15%！",
+      "excluded_note": "須當月完成遠銀登錄；JCB 10% 須另於每月 1／11／21 日 09:00 搶登（2026 全年每卡限 3 次）；不含代收繳費與儲值。",
+      "end_date": "2026/12/31",
+      "source_url": "https://www.feib.com.tw/upload/creditcard/HappyCard/index.html",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "best_path": "7-11／四大超商直接嗶遠銀快樂卡悠遊卡觸發自動加值（當月登錄 5%＋搶到 JCB 10% 最高併享 15%，小額免低消）",
+      "path_type": "bypass",
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "悠遊卡",
+      "stack_wallets": [
+        "悠遊卡"
+      ],
+      "short_label": "遠銀快樂卡（悠遊自動加值5%–15%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easycard_autoload"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [
+        "悠遊卡"
+      ],
+      "wallet_id": "悠遊卡",
+      "updated_at": "2026-12-18T19:20:00+08:00"
+    },
+    {
+      "id": "cvs_dawho_easycard",
+      "bank": "永豐銀行",
+      "card_name": "永豐大戶卡｜四大超商悠遊卡自動加值 3%／大戶 Plus 5%",
+      "card_type": "信用卡",
+      "category": "超商",
+      "only_specific": false,
+      "keywords": [
+        "超商",
+        "7-11",
+        "7-eleven",
+        "統一超商",
+        "小七",
+        "全家",
+        "萊爾富",
+        "OK超商",
+        "悠遊卡",
+        "自動加值",
+        "永豐大戶"
+      ],
+      "rate_num": 5,
+      "rate_text": "大戶 Plus 5%（月上限 $500）／大戶等級 3%（月上限 $100）現金回饋",
+      "min_spend": "無低消（觸發自動加值 $500）",
+      "min_spend_amount": 0,
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "每次自動加值 $500",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "大戶 Plus 月上限 $500（$10,000）／大戶月上限 $100（$3,333）",
+      "monthly_cap_num": 10000,
+      "condition_tags": [
+        "免登錄",
+        "需帳戶自動扣繳"
+      ],
+      "eligible_scope": "四大超商（7-11／全家／萊爾富／OK）直接嗶永豐大戶卡悠遊卡觸發自動加值，享大戶等級 3%（月上限 $100）或大戶 Plus 5%（月上限 $500），免登錄、免低消。",
+      "excluded_note": "須維持 DAWHO 大戶／大戶 Plus 等級並設定永豐帳戶自扣；僅限悠遊卡自動加值觸發（直接刷實體卡超商無回饋，亦不含代收繳費與儲值）。",
+      "end_date": "2026/12/31",
+      "source_url": "https://dawho.tw/hot/2026h2offer/",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "best_path": "四大超商（7-11／全家／萊爾富／OK）直接嗶永豐大戶卡悠遊卡觸發自動加值（大戶 Plus 5%／大戶 3%，免登錄免低消）",
+      "path_type": "bypass",
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "悠遊卡",
+      "stack_wallets": [
+        "悠遊卡"
+      ],
+      "short_label": "永豐大戶卡（悠遊自動加值3%–5%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "easycard_autoload"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [
+        "悠遊卡"
+      ],
+      "wallet_id": "悠遊卡",
+      "updated_at": "2026-12-18T19:20:00+08:00"
     }
   ],
   "monthly_calendar": [
@@ -13270,6 +13658,12 @@
       return !rule.condition_tags.includes("需登錄") && !rule.condition_tags.includes("需切換權益");
     }
 
+    function hasNoSpendBarrier(rule) {
+      if (getRuleMinSpendAmount(rule) > 0) return false;
+      const ms = String(rule.min_spend || "");
+      return !/(?:滿\s*\$?[\d,]+|當期|月刷|累積|消費達)/.test(ms);
+    }
+
     function sortRules(list) {
       return [...list].sort((a, b) => {
         if (b.rate_num !== a.rate_num) return b.rate_num - a.rate_num;
@@ -13279,6 +13673,9 @@
         const aSpec = isMerchantOnly(a) ? 0 : 1;
         const bSpec = isMerchantOnly(b) ? 0 : 1;
         if (bSpec !== aSpec) return bSpec - aSpec;
+        const aNoBar = hasNoSpendBarrier(a) ? 1 : 0;
+        const bNoBar = hasNoSpendBarrier(b) ? 1 : 0;
+        if (bNoBar !== aNoBar) return bNoBar - aNoBar;
         return (isEasyRule(b) ? 1 : 0) - (isEasyRule(a) ? 1 : 0);
       });
     }
@@ -13393,7 +13790,7 @@
         allow_mobile_bypass: false,
         label: "7-ELEVEN（7-11）",
         match: ["7-11", "7-eleven", "統一超商", "小七"],
-        supported_payments: ["icash_pay", "open_wallet", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["icash_pay", "open_wallet", "taishin_pay", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
         accepted_labels: ["icash Pay", "OPEN 錢包", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "7-11"],
         region: "domestic",
@@ -13404,7 +13801,7 @@
         allow_mobile_bypass: false,
         label: "全家便利商店（FamilyMart）",
         match: ["全家", "familymart", "famipay"],
-        supported_payments: ["pluspay", "my_famipay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["pluspay", "my_famipay", "taishin_pay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
         accepted_labels: ["全盈+PAY", "My FamiPay", "LINE Pay", "街口支付", "悠遊付", "全支付", "悠遊卡"],
         expanded_tags: ["超商", "全家"],
         region: "domestic",
@@ -13415,7 +13812,7 @@
         allow_mobile_bypass: false,
         label: "萊爾富（Hi-Life）",
         match: ["萊爾富", "hilife", "hi-life"],
-        supported_payments: ["hipay", "ipass_money", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["hipay", "ipass_money", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
         accepted_labels: ["HiPay", "iPASS MONEY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "萊爾富"],
         region: "domestic",
@@ -13426,7 +13823,7 @@
         allow_mobile_bypass: false,
         label: "OK 超商（OKmart）",
         match: ["ok超商", "ok mart", "okmart"],
-        supported_payments: ["pluspay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["pluspay", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
         accepted_labels: ["全盈+PAY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "OK超商"],
         region: "domestic",
@@ -13751,7 +14148,7 @@
         if (state.hideHighBarrier && r.is_high_barrier) return false;
         if (state.easyOnly && !isEasyRule(r)) return false;
         const amt = Number(state.amount) || 0;
-        if (amt > 0 && (Number(r.min_spend_per_tx_num) || 0) > amt) return false;
+        if (amt > 0 && getRuleMinSpendAmount(r) > amt) return false;
         if (isOnline && r.channel_type === "offline_only") return false;
         if (isOnline && !(r.accepted_by_payment || []).includes("physical_card")) return false;
         if (isOverseas) {
@@ -13818,10 +14215,12 @@
         if (state.todayOnly && !evaluateRuleAvailabilityToday(r).available) return false;
         // 5. High-barrier toggle (>= $10,000 or top-N ranking)
         if (hideHighBarrier && r.is_high_barrier) return false;
-        // 6. Amount below min_spend hard exclusion from Top 5
+        // 6. Amount below min_spend_amount hard exclusion from Top 5 (never let unqualified promos occupy Top 5!)
         if (amt > 0) {
-          const minTx = Number(r.min_spend_per_tx_num) || 0;
+          const minTx = getRuleMinSpendAmount(r);
           if (minTx > 0 && amt < minTx) return false;
+          if (r.is_stacked && r.platform_rule && getRuleMinSpendAmount(r.platform_rule) > amt) return false;
+          if (r.is_stacked && r.funding_rule && getRuleMinSpendAmount(r.funding_rule) > amt) return false;
         }
         return true;
       });
@@ -14136,12 +14535,14 @@
           if (isMerchantOnly(r)) return ruleExplicitlyMatchesQuery(r, qLower, []);
           return r.category === "超商" || (r.category === "行動支付" && (r.eligible_scope || "").toLowerCase().includes("超商"));
         });
+        const cvsProfile = detectMerchantPaymentProfile(qLower);
         return {
           mode: "smart",
-          detectedTags: ["指定超商", "向上展開：＋四大超商通用"],
+          detectedTags: [cvsProfile ? cvsProfile.label : "指定超商", "四大超商通用＋小額免低消神卡"],
           matchedRules: matched,
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
-          rollupNote: ""
+          paymentProfile: cvsProfile || null,
+          rollupNote: cvsProfile ? cvsProfile.note : ""
         };
       }
 
@@ -14328,9 +14729,14 @@
       return rule.platform_short || String(rule.card_name || "").split("（")[0].split("｜").pop().trim();
     }
 
+    function getRuleMinSpendAmount(rule) {
+      if (!rule) return 0;
+      return Math.max(Number(rule.min_spend_amount) || 0, Number(rule.min_spend_per_tx_num) || 0);
+    }
+
     function computeSingleLayerEstimate(rule, amount) {
       const rate = Number(rule.rate_num) || 0;
-      const minTx = Number(rule.min_spend_per_tx_num) || 0;
+      const minTx = getRuleMinSpendAmount(rule);
       const capTx = Number(rule.per_tx_cap_num) || 0;
       const capMo = Number(rule.monthly_cap_num) || 0;
       if (!amount || amount <= 0) {
@@ -14688,7 +15094,7 @@
           <div class="mt-2.5 grid grid-cols-3 gap-1.5 bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-center">
             <div class="min-w-0 px-1">
               <div class="text-[10px] font-semibold text-slate-400">低消門檻</div>
-              <div class="text-[11px] font-bold text-slate-800 mt-0.5 leading-tight break-words">${escapeHtml(rule.min_spend || "待確認")}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-0.5 leading-tight break-words">${escapeHtml(rule.min_spend || "無低消")}</div>
             </div>
             <div class="min-w-0 px-1 border-x border-slate-200">
               <div class="text-[10px] font-semibold text-slate-400">單筆上限</div>
@@ -14696,7 +15102,7 @@
             </div>
             <div class="min-w-0 px-1">
               <div class="text-[10px] font-semibold text-slate-400">每月／期上限</div>
-              <div class="text-[11px] font-bold text-slate-800 mt-0.5 leading-tight break-words">${escapeHtml(rule.monthly_cap_spend || "待確認")}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-0.5 leading-tight break-words">${escapeHtml(rule.monthly_cap_spend || "無上限")}</div>
             </div>
           </div>
 
