@@ -51,6 +51,7 @@
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 truncate">
             <span>💳</span>
             <span>51張卡 + 全支付生態</span>
+            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-20-v2</span>
           </h1>
         </div>
         <button
@@ -437,10 +438,80 @@
     </div>
   </div>
 
+  <!-- MAXED-OUT QUICK RESET MODAL -->
+  <div id="maxedModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3.5">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span>🚫</span>
+            <span>標記已額滿：何時自動復活？</span>
+          </h2>
+          <p id="maxedModalCardLabel" class="text-xs text-slate-500 mt-0.5 truncate"></p>
+        </div>
+        <button id="closeMaxedModalBtn" type="button" aria-label="關閉視窗" class="w-7 h-7 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <!-- Option 1: Next Month 1st -->
+        <button id="maxedOptNextMonthBtn" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/70 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900">📅 下個月 1 號復活</div>
+            <div class="text-[11px] text-slate-500">適合日曆月活動（電支、Unicard 等）</div>
+          </div>
+          <span id="maxedOptNextMonthSub" class="shrink-0 text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md"></span>
+        </button>
+
+        <!-- Option 2: Bank Billing Cycle Day -->
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-indigo-950">🏦 依銀行結帳日復活</div>
+            <span id="maxedBillingSavedBadge" class="hidden text-[10px] font-bold text-indigo-700 bg-white border border-indigo-200 px-1.5 py-0.5 rounded">已記住結帳日</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="maxedBillingDayInput" id="maxedBillingBankLabel" class="text-xs font-semibold text-slate-700 shrink-0">每月結帳日</label>
+            <input id="maxedBillingDayInput" type="number" min="1" max="31" inputmode="numeric" value="15" class="w-16 px-2 py-1 text-center text-sm font-bold bg-white border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <span class="text-xs text-slate-600 shrink-0">號</span>
+            <button id="maxedOptBillingBtn" type="button" class="ml-auto px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition shrink-0">套用並記住</button>
+          </div>
+          <div id="maxedBillingPreview" class="text-[11px] font-semibold text-indigo-800"></div>
+        </div>
+
+        <!-- Option 3: Next Monday -->
+        <button id="maxedOptNextMondayBtn" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/70 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900">🗓️ 下週一復活</div>
+            <div class="text-[11px] text-slate-500">適合每週限 1 次的主題日／品牌券</div>
+          </div>
+          <span id="maxedOptNextMondaySub" class="shrink-0 text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md"></span>
+        </button>
+
+        <!-- Option 4: Custom Date / Manual -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-slate-800">✋ 自訂日期 / 手動解除</div>
+            <button id="maxedOptManualBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-900 text-white transition">僅手動解除</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="maxedCustomDateInput" type="date" class="flex-1 min-w-0 px-2.5 py-1 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <button id="maxedOptCustomDateBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition shrink-0">自訂日期復活</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-0.5">
+        <button id="cancelMaxedModalBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">取消</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const DATA_VERSION = "2026-12-20-v2";
+
     const CARD_DB = {
+  "data_version": "2026-12-20-v2",
   "updated_at": "2026-12",
-  "built_at": "2026-12-18T19:20:00+08:00",
+  "built_at": "2026-12-20T14:52:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -13274,6 +13345,12 @@
     const DELETED_TRICKS_STORAGE_KEY = "tw_card_finder_deleted_tricks_v1";
     const DAILY_RULES_STORAGE_KEY = "tw_card_finder_daily_rules_v1";
     const HIDE_EXPIRED_STORAGE_KEY = "tw_card_finder_hide_expired_v1";
+    const DATA_VERSION_STORAGE_KEY = "tw_card_finder_data_version_v1";
+    const CACHED_CARDS_RULES_STORAGE_KEY = "tw_card_finder_cards_rules_cache_v1";
+    const CACHED_CALENDAR_STORAGE_KEY = "tw_card_finder_monthly_calendar_cache_v1";
+    const MAXED_OUT_STORAGE_PREFIX = "maxed_out_";
+    const MAXED_OUT_RECORDS_STORAGE_KEY = "tw_card_finder_maxed_out_v2";
+    const BANK_BILLING_DAYS_STORAGE_KEY = "tw_card_finder_bank_billing_days_v1";
 
     const HTML_BUILT_AT = CARD_DB.built_at || "2026-12-08T00:00:00+08:00";
 
@@ -13297,7 +13374,15 @@
       secretTricks: [],
       deletedTrickIds: [],
       dailyRules: [],
-      pendingDeleteTrickId: ""
+      pendingDeleteTrickId: "",
+      dataVersionRefreshed: false,
+      previousDataVersion: "",
+      visibleCount: 5,
+      maxedOutCheckedDate: "",
+      maxedOutRecords: [],
+      bankBillingDays: {},
+      pendingMaxedRule: null,
+      showMaxedDrawer: false
     };
 
     function parseTimeMs(isoStr, fallbackIso) {
@@ -13452,8 +13537,243 @@
       const savedHideExp = localStorage.getItem(HIDE_EXPIRED_STORAGE_KEY);
       if (savedHideExp === "false") state.hideExpired = false;
     } catch (e) {}
+    function syncBuiltInDataVersion() {
+      try {
+        const storedVersion = localStorage.getItem(DATA_VERSION_STORAGE_KEY);
+        if (storedVersion !== DATA_VERSION) {
+          // 版本號不同：強制以最新內建 cards_rules 與 monthly_calendar 覆蓋舊快取，
+          // 並清除舊版增量快取避免舊規則蓋掉新版；嚴格保留各銀行結帳日記憶、目前額滿清單、API Key 與自訂「私藏神技」。
+          localStorage.setItem(CACHED_CARDS_RULES_STORAGE_KEY, JSON.stringify(CARD_DB.cards_rules));
+          localStorage.setItem(CACHED_CALENDAR_STORAGE_KEY, JSON.stringify(CARD_DB.monthly_calendar));
+          localStorage.removeItem(DAILY_RULES_STORAGE_KEY);
+          localStorage.setItem(DATA_VERSION_STORAGE_KEY, DATA_VERSION);
+          state.dataVersionRefreshed = true;
+          state.previousDataVersion = storedVersion || "";
+        } else {
+          if (!localStorage.getItem(CACHED_CARDS_RULES_STORAGE_KEY)) {
+            localStorage.setItem(CACHED_CARDS_RULES_STORAGE_KEY, JSON.stringify(CARD_DB.cards_rules));
+          }
+          if (!localStorage.getItem(CACHED_CALENDAR_STORAGE_KEY)) {
+            localStorage.setItem(CACHED_CALENDAR_STORAGE_KEY, JSON.stringify(CARD_DB.monthly_calendar));
+          }
+        }
+      } catch (e) {}
+    }
+
+    function getTodayTaipeiIso() {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Taipei",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(now);
+        const y = (parts.find(p => p.type === "year") || {}).value;
+        const m = (parts.find(p => p.type === "month") || {}).value;
+        const d = (parts.find(p => p.type === "day") || {}).value;
+        if (y && m && d) return y + "-" + m + "-" + d;
+      } catch (e) {}
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+
+    function parseIsoYmd(isoStr) {
+      const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+    }
+
+    function formatYmdIso(y, m, d) {
+      return String(y).padStart(4, "0") + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    }
+
+    function addDaysToIso(isoStr, days) {
+      const p = parseIsoYmd(isoStr);
+      if (!p) return isoStr;
+      const dt = new Date(Date.UTC(p.y, p.m - 1, p.d + days));
+      return formatYmdIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    }
+
+    function daysInMonthUtc(y, m) {
+      return new Date(Date.UTC(y, m, 0)).getUTCDate();
+    }
+
+    function computeNextMonthFirstIso(todayIso) {
+      const p = parseIsoYmd(todayIso || getTodayTaipeiIso());
+      const nextY = p.m === 12 ? p.y + 1 : p.y;
+      const nextM = p.m === 12 ? 1 : p.m + 1;
+      return formatYmdIso(nextY, nextM, 1);
+    }
+
+    function computeNextMondayIso(todayIso) {
+      const base = todayIso || getTodayTaipeiIso();
+      const p = parseIsoYmd(base);
+      const dow = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); // 0=Sun..6=Sat
+      const delta = ((8 - dow) % 7) || 7;
+      return addDaysToIso(base, delta);
+    }
+
+    function computeBillingCycleResetIso(todayIso, billingDay) {
+      const base = todayIso || getTodayTaipeiIso();
+      const p = parseIsoYmd(base);
+      const bDay = Math.max(1, Math.min(31, Math.round(Number(billingDay) || 15)));
+      const clampedThis = Math.min(bDay, daysInMonthUtc(p.y, p.m));
+      const thisBillingIso = formatYmdIso(p.y, p.m, clampedThis);
+      if (base <= thisBillingIso) {
+        return addDaysToIso(thisBillingIso, 1);
+      }
+      const nextY = p.m === 12 ? p.y + 1 : p.y;
+      const nextM = p.m === 12 ? 1 : p.m + 1;
+      const clampedNext = Math.min(bDay, daysInMonthUtc(nextY, nextM));
+      const nextBillingIso = formatYmdIso(nextY, nextM, clampedNext);
+      return addDaysToIso(nextBillingIso, 1);
+    }
+
+    function formatResetDateShort(isoStr) {
+      const p = parseIsoYmd(isoStr);
+      if (!p) return "";
+      const todayP = parseIsoYmd(getTodayTaipeiIso());
+      if (todayP && p.y !== todayP.y && !(p.y === todayP.y + 1 && todayP.m >= 11 && p.m <= 2)) {
+        return p.y + "/" + p.m + "/" + p.d;
+      }
+      return p.m + "/" + p.d;
+    }
+
+    function loadBankBillingDays() {
+      let map = {};
+      try {
+        const raw = localStorage.getItem(BANK_BILLING_DAYS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            map = parsed;
+          }
+        }
+      } catch (e) {}
+      state.bankBillingDays = map;
+    }
+
+    function saveBankBillingDay(bankName, dayNum) {
+      const key = String(bankName || "").trim();
+      const d = Math.max(1, Math.min(31, Math.round(Number(dayNum) || 15)));
+      if (!key) return d;
+      state.bankBillingDays[key] = d;
+      try {
+        localStorage.setItem(BANK_BILLING_DAYS_STORAGE_KEY, JSON.stringify(state.bankBillingDays));
+      } catch (e) {}
+      return d;
+    }
+
+    function saveMaxedOutRecords() {
+      try {
+        localStorage.setItem(MAXED_OUT_RECORDS_STORAGE_KEY, JSON.stringify(state.maxedOutRecords));
+      } catch (e) {}
+    }
+
+    function loadMaxedOutRecords() {
+      const todayIso = getTodayTaipeiIso();
+      state.maxedOutCheckedDate = todayIso;
+      let records = [];
+      let dirty = false;
+      try {
+        const raw = localStorage.getItem(MAXED_OUT_RECORDS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            records = parsed
+              .filter(r => r && r.ruleId)
+              .map(r => ({
+                ruleId: String(r.ruleId),
+                resetDate: r.resetDate ? String(r.resetDate).slice(0, 10) : null,
+                label: String(r.label || (r.resetDate ? "自動復活" : "手動解除"))
+              }));
+          }
+        }
+        // 平滑遷移舊版 maxed_out_YYYY-MM 紀錄至 v2 格式
+        const legacyKeys = [];
+        if (typeof localStorage.length === "number" && typeof localStorage.key === "function") {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(MAXED_OUT_STORAGE_PREFIX)) legacyKeys.push(k);
+          }
+        }
+        const existingIds = new Set(records.map(r => r.ruleId));
+        legacyKeys.forEach(k => {
+          const ym = k.slice(MAXED_OUT_STORAGE_PREFIX.length);
+          const ymMatch = ym.match(/^(\d{4})-(\d{2})$/);
+          if (ymMatch) {
+            const legacyReset = computeNextMonthFirstIso(ym + "-01");
+            if (todayIso < legacyReset) {
+              try {
+                const legacyIds = JSON.parse(localStorage.getItem(k) || "[]");
+                if (Array.isArray(legacyIds)) {
+                  legacyIds.forEach(id => {
+                    const sid = String(id || "").trim();
+                    if (sid && !existingIds.has(sid)) {
+                      existingIds.add(sid);
+                      records.push({ ruleId: sid, resetDate: legacyReset, label: "下月 1 號" });
+                      dirty = true;
+                    }
+                  });
+                }
+              } catch (e) {}
+            }
+          }
+          localStorage.removeItem(k);
+          dirty = true;
+        });
+
+        // 自動復活判斷：只要 today >= resetDate 即自動移除額滿標記
+        const beforeLen = records.length;
+        records = records.filter(r => !r.resetDate || todayIso < r.resetDate);
+        if (records.length !== beforeLen) dirty = true;
+      } catch (e) {}
+
+      state.maxedOutRecords = records;
+      if (dirty) saveMaxedOutRecords();
+    }
+
+    function getMaxedOutRecord(ruleId) {
+      const sid = String(ruleId || "");
+      if (!sid) return null;
+      return state.maxedOutRecords.find(r => r.ruleId === sid) || null;
+    }
+
+    function isRuleMaxedOut(rule) {
+      if (!rule || !rule.id) return false;
+      return Boolean(getMaxedOutRecord(rule.id));
+    }
+
+    function markRuleMaxedOutWithReset(ruleId, resetDate, label) {
+      const sid = String(ruleId || "").trim();
+      if (!sid) return;
+      const cleanReset = resetDate ? String(resetDate).slice(0, 10) : null;
+      const cleanLabel = String(label || (cleanReset ? "自動復活" : "手動解除"));
+      state.maxedOutRecords = state.maxedOutRecords.filter(r => r.ruleId !== sid);
+      state.maxedOutRecords.push({ ruleId: sid, resetDate: cleanReset, label: cleanLabel });
+      saveMaxedOutRecords();
+      renderSearchResults();
+    }
+
+    function unmarkRuleMaxedOut(ruleId) {
+      const sid = String(ruleId || "").trim();
+      if (!sid) return;
+      state.maxedOutRecords = state.maxedOutRecords.filter(r => r.ruleId !== sid);
+      saveMaxedOutRecords();
+      renderSearchResults();
+    }
+
+    syncBuiltInDataVersion();
+    loadBankBillingDays();
+    loadMaxedOutRecords();
     loadSecretTricks();
     loadDailyRules();
+
+    const dataVersionBadge = document.getElementById("dataVersionBadge");
+    if (dataVersionBadge) dataVersionBadge.textContent = DATA_VERSION;
 
     const searchInput = document.getElementById("searchInput");
     const amountInput = document.getElementById("amountInput");
@@ -15106,12 +15426,18 @@
             </div>
           </div>
 
-          <!-- Collapsible Details Trigger -->
-          <div class="mt-2 flex items-center justify-between">
-            <button type="button" data-toggle-detail="${detailId}" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900 py-1 inline-flex items-center gap-1 transition">
-              <span>展開詳細規則</span>
-              <span data-arrow="${detailId}">▾</span>
-            </button>
+          <!-- Collapsible Details Trigger & Maxed-Out Button -->
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" data-toggle-detail="${detailId}" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900 py-1 inline-flex items-center gap-1 transition">
+                <span>展開詳細規則</span>
+                <span data-arrow="${detailId}">▾</span>
+              </button>
+              <button type="button" data-mark-maxed="${escapeHtml(rule.id)}" class="text-[11px] font-semibold text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 px-2 py-0.5 rounded-lg inline-flex items-center gap-1 transition">
+                <span>🚫</span>
+                <span>標記已額滿</span>
+              </button>
+            </div>
             <span class="text-[11px] text-slate-400">至 ${escapeHtml(rule.end_date)}</span>
           </div>
 
@@ -15161,7 +15487,73 @@
       `;
     }
 
+    function renderPaginationControls(totalCount, shownCount) {
+      if (totalCount <= 5) return "";
+      const remaining = Math.max(0, totalCount - shownCount);
+      const nextStart = shownCount + 1;
+      const nextEnd = Math.min(shownCount + 5, totalCount);
+      return `
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          ${remaining > 0 ? `
+            <button type="button" data-show-more="1" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-teal-50 text-teal-800 border-2 border-teal-200 shadow-sm transition">
+              👇 顯示更多優惠（第 ${nextStart}–${nextEnd} 名，共剩 ${remaining} 筆）
+            </button>
+          ` : ""}
+          ${shownCount > 5 ? `
+            <button type="button" data-collapse-top5="1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+              👆 收合回前 5 名
+            </button>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderMaxedOutDrawer(maxedRules) {
+      if (!Array.isArray(maxedRules) || maxedRules.length === 0) return "";
+      const open = Boolean(state.showMaxedDrawer);
+      return `
+        <div class="bg-slate-100/90 rounded-2xl border border-slate-200 p-3 mt-2">
+          <button type="button" data-toggle-maxed-drawer="1" class="w-full flex items-center justify-between gap-2 text-left">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-xs font-bold text-slate-700">🚫 目前已額滿（${maxedRules.length} 筆）</span>
+              <span class="text-[10px] text-slate-500 hidden sm:inline">已自動由後方名次遞補・到期自動復活</span>
+            </div>
+            <span class="text-xs font-bold text-slate-500 shrink-0">${open ? "收合 ▴" : "展開還原 ▾"}</span>
+          </button>
+          <div class="${open ? "" : "hidden"} mt-2.5 pt-2.5 border-t border-slate-200 space-y-2">
+            ${maxedRules.map(r => {
+              const rec = getMaxedOutRecord(r.id);
+              const resetText = rec && rec.resetDate
+                ? ("將於 " + formatResetDateShort(rec.resetDate) + " 自動復活")
+                : "手動解除";
+              const resetSub = rec && rec.label && rec.resetDate ? ("（" + rec.label + "）") : "";
+              return `
+              <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3 py-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-black shrink-0">${escapeHtml(r.rate_num)}%</span>
+                    <span class="text-xs font-bold text-slate-700 line-through truncate">${escapeHtml(r.card_name)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span class="text-[10px] text-slate-400">${escapeHtml(r.bank)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${rec && rec.resetDate ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-slate-100 text-slate-600 border border-slate-200"}">${escapeHtml(resetText + resetSub)}</span>
+                  </div>
+                </div>
+                <button type="button" data-unmark-maxed="${escapeHtml(r.id)}" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
+                  ↩️ 立即還原
+                </button>
+              </div>
+            `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderSearchResults() {
+      if (state.maxedOutCheckedDate && state.maxedOutCheckedDate !== getTodayTaipeiIso()) {
+        loadMaxedOutRecords();
+      }
       clearSearchBtn.classList.toggle("hidden", !state.query.trim());
 
       if (state.aiMode && state.aiResult && state.aiResult.query === state.query.trim()) {
@@ -15206,20 +15598,22 @@
           return { ...x, rule: stacked, bestPath: stacked.is_stacked ? stacked.best_path : x.bestPath };
         });
         picks.sort((a, b) => b.rule.rate_num - a.rule.rate_num || (b.rule.is_secret ? 1 : 0) - (a.rule.is_secret ? 1 : 0));
-        const top5 = picks.slice(0, 5);
+        const activePicks = picks.filter(x => !isRuleMaxedOut(x.rule));
+        const maxedAiRules = picks.filter(x => isRuleMaxedOut(x.rule)).map(x => x.rule);
+        const shownPicks = activePicks.slice(0, state.visibleCount);
 
-        if (state.aiResult.isExcluded) renderExcludedBanner(state.aiResult.excludedLabel, state.aiResult.intermediaryChannels, top5.length);
+        if (state.aiResult.isExcluded) renderExcludedBanner(state.aiResult.excludedLabel, state.aiResult.intermediaryChannels, activePicks.length);
         else excludedFirewallBanner.classList.add("hidden");
 
-        if (state.aiResult.isSmallPaymentRisk) renderNcccBanner(state.aiResult.ncccLabel || "小額支付高風險店家", top5.length);
+        if (state.aiResult.isSmallPaymentRisk) renderNcccBanner(state.aiResult.ncccLabel || "小額支付高風險店家", activePicks.length);
         else ncccFirewallBanner.classList.add("hidden");
 
-        resultSummary.textContent = "AI 嚴選 " + top5.length + " 筆";
-        if (top5.length === 0) {
-          resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-rose-200 p-6 text-center text-xs sm:text-sm text-rose-800 font-semibold">${state.aiResult.isExcluded ? "此項目直刷多為 0%，請參考上方可行繞道方式或補登私藏神技。" : "目前篩選條件下無符合卡片，請關閉「免登錄／免切換」重試。"}</div>`;
+        resultSummary.textContent = "AI 嚴選 " + shownPicks.length + " / 共 " + activePicks.length + " 筆";
+        if (shownPicks.length === 0) {
+          resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-rose-200 p-6 text-center text-xs sm:text-sm text-rose-800 font-semibold">${maxedAiRules.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方立即還原。" : (state.aiResult.isExcluded ? "此項目直刷多為 0%，請參考上方可行繞道方式或補登私藏神技。" : "目前篩選條件下無符合卡片，請關閉「免登錄／免切換」重試。")}</div>` + renderMaxedOutDrawer(maxedAiRules);
           return;
         }
-        resultsContainer.innerHTML = top5.map((x, i) => renderCardItem(x.rule, i, {
+        resultsContainer.innerHTML = shownPicks.map((x, i) => renderCardItem(x.rule, i, {
           aiReason: x.reason,
           bestPath: x.bestPath,
           pathType: x.pathType,
@@ -15228,7 +15622,7 @@
           ncccWarning: (state.aiResult.isSmallPaymentRisk && !x.rule.small_payment_ok && !x.rule.is_secret)
             ? "⚠️ 小額支付高風險店家：請勿刷實體卡或 Google Pay／Samsung Pay，務必改用行動支付繞道"
             : ""
-        })).join("");
+        })).join("") + renderPaginationControls(activePicks.length, shownPicks.length) + renderMaxedOutDrawer(maxedAiRules);
         return;
       }
 
@@ -15252,13 +15646,15 @@
       });
       const stackedMatched = applyAutoStacking(safeMatched, getMergedDatabaseRules(), state.easyOnly, state.amount);
       const sorted = sortRules(stackedMatched);
-      const top5 = sorted.slice(0, 5);
+      const activeSorted = sorted.filter(r => !isRuleMaxedOut(r));
+      const maxedSorted = sorted.filter(r => isRuleMaxedOut(r));
+      const shown = activeSorted.slice(0, state.visibleCount);
 
       unknownStoreBanner.classList.toggle("hidden", !isUnknown || isExcludedMode);
-      if (isExcludedMode) renderExcludedBanner(analysis.excludedInfo.label, analysis.excludedInfo.intermediaries, top5.length);
+      if (isExcludedMode) renderExcludedBanner(analysis.excludedInfo.label, analysis.excludedInfo.intermediaries, activeSorted.length);
       else excludedFirewallBanner.classList.add("hidden");
 
-      if (isNcccMode) renderNcccBanner(analysis.ncccRisk && analysis.ncccRisk.label, top5.length);
+      if (isNcccMode) renderNcccBanner(analysis.ncccRisk && analysis.ncccRisk.label, activeSorted.length);
       else ncccFirewallBanner.classList.add("hidden");
 
       if (!isUnknown && !isExcludedMode && !isNcccMode && analysis.detectedTags.length > 0 && state.query.trim()) {
@@ -15271,21 +15667,21 @@
       }
 
       resultSummary.textContent = state.query.trim()
-        ? "前 " + top5.length + " 名 / 共 " + sorted.length + " 筆"
-        : "全庫 Top " + top5.length + " / " + sorted.length + " 筆";
+        ? (state.visibleCount <= 5 ? "前 " + shown.length + " 名 / 共 " + activeSorted.length + " 筆" : "顯示 " + shown.length + " / 共 " + activeSorted.length + " 筆")
+        : (state.visibleCount <= 5 ? "全庫 Top " + shown.length + " / " + activeSorted.length + " 筆" : "全庫顯示 " + shown.length + " / " + activeSorted.length + " 筆");
 
-      if (top5.length === 0) {
-        resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs sm:text-sm text-slate-600">${isExcludedMode ? "此項目直刷多為 0%，請參考上方可行繞道方式或點「➕ 新增神技」。" : "無符合卡片，請試著關閉「免登錄／免切換」或更換關鍵字。"}</div>`;
+      if (shown.length === 0) {
+        resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs sm:text-sm text-slate-600">${maxedSorted.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方區塊立即還原。" : (isExcludedMode ? "此項目直刷多為 0%，請參考上方可行繞道方式或點「➕ 新增神技」。" : "無符合卡片，請試著關閉「免登錄／免切換」或更換關鍵字。")}</div>` + renderMaxedOutDrawer(maxedSorted);
         return;
       }
 
-      resultsContainer.innerHTML = top5.map((r, i) => renderCardItem(r, i, {
+      resultsContainer.innerHTML = shown.map((r, i) => renderCardItem(r, i, {
         bestPath: r.best_path || "",
         pathType: r.path_type || "",
         isSecret: Boolean(r.is_secret),
         isNcccMode,
         ncccWarning: r.nccc_warning || ""
-      })).join("");
+      })).join("") + renderPaginationControls(activeSorted.length, shown.length) + renderMaxedOutDrawer(maxedSorted);
     }
 
     async function runAiSearch() {
@@ -15600,13 +15996,17 @@
       const allMerged = getMergedDatabaseRules(true);
       const activeMerged = allMerged.filter(r => !isRuleExpired(r));
       const expiredCount = allMerged.length - activeMerged.length;
-      bar.innerHTML = `<span>🔄 <strong>智慧合併啟用中</strong>：內建 ${CARD_DB.cards_rules.length} 筆 ＋ 本機增量 ${state.dailyRules.length} 筆（合併去重後有效 ${activeMerged.length} 筆${expiredCount > 0 ? "，已隱藏 " + expiredCount + " 筆過期" : ""}）＋ 私藏神技 ${state.secretTricks.length} 筆</span><span class="text-[10px] text-emerald-700">重部新版 HTML 不會洗掉手機資料</span>`;
+      const verNote = state.dataVersionRefreshed
+        ? `✨ 已升級至 ${escapeHtml(DATA_VERSION)}（已覆蓋舊快取並保留結帳日記憶、額滿清單、API Key 與私藏神技）`
+        : `版本 ${escapeHtml(DATA_VERSION)}（更新版本時自動覆蓋舊快取、保留結帳日記憶／額滿清單／API Key／私藏神技）`;
+      bar.innerHTML = `<span>🔄 <strong>版本控管同步</strong>：內建 ${CARD_DB.cards_rules.length} 筆 ＋ 本機增量 ${state.dailyRules.length} 筆（有效 ${activeMerged.length} 筆${expiredCount > 0 ? "，隱藏 " + expiredCount + " 筆過期" : ""}）＋ 私藏神技 ${state.secretTricks.length} 筆</span><span class="text-[10px] text-emerald-700">${verNote}</span>`;
     }
 
     function buildFullDatabaseSnapshot() {
       const mergedRules = getMergedDatabaseRules(true);
       const activeRules = mergedRules.filter(r => !isRuleExpired(r));
       return {
+        data_version: DATA_VERSION,
         exported_at: new Date().toISOString(),
         built_at: HTML_BUILT_AT,
         summary: {
@@ -16037,12 +16437,134 @@
 
     function closeAiModal() { aiModal.classList.add("hidden"); }
 
+    const maxedModal = document.getElementById("maxedModal");
+    const maxedModalCardLabel = document.getElementById("maxedModalCardLabel");
+    const maxedOptNextMonthSub = document.getElementById("maxedOptNextMonthSub");
+    const maxedOptNextMondaySub = document.getElementById("maxedOptNextMondaySub");
+    const maxedBillingBankLabel = document.getElementById("maxedBillingBankLabel");
+    const maxedBillingSavedBadge = document.getElementById("maxedBillingSavedBadge");
+    const maxedBillingDayInput = document.getElementById("maxedBillingDayInput");
+    const maxedBillingPreview = document.getElementById("maxedBillingPreview");
+    const maxedCustomDateInput = document.getElementById("maxedCustomDateInput");
+
+    function updateMaxedBillingPreview() {
+      if (!maxedBillingPreview || !maxedBillingDayInput) return;
+      const bank = (state.pendingMaxedRule && state.pendingMaxedRule.bank) || "該銀行";
+      const day = Math.max(1, Math.min(31, Math.round(Number(maxedBillingDayInput.value) || 15)));
+      const resetIso = computeBillingCycleResetIso(getTodayTaipeiIso(), day);
+      maxedBillingPreview.textContent = "👉 " + bank + " 每月 " + day + " 號結帳 → 將於 " + formatResetDateShort(resetIso) + " 自動復活";
+    }
+
+    function openMaxedModal(ruleId) {
+      const sid = String(ruleId || "").trim();
+      const allRules = [...getMergedDatabaseRules(true), ...state.secretTricks.map(trickToRule)];
+      const rule = allRules.find(r => String(r.id) === sid) || { id: sid, bank: "一般銀行", card_name: sid };
+      state.pendingMaxedRule = rule;
+      const todayIso = getTodayTaipeiIso();
+      const nextMonthIso = computeNextMonthFirstIso(todayIso);
+      const nextMonIso = computeNextMondayIso(todayIso);
+
+      if (maxedModalCardLabel) maxedModalCardLabel.textContent = (rule.bank ? rule.bank + "｜" : "") + (rule.card_name || sid);
+      if (maxedOptNextMonthSub) maxedOptNextMonthSub.textContent = formatResetDateShort(nextMonthIso) + " 復活";
+      if (maxedOptNextMondaySub) maxedOptNextMondaySub.textContent = formatResetDateShort(nextMonIso) + " 復活";
+
+      const bankKey = String(rule.bank || "").trim();
+      const savedDay = bankKey && state.bankBillingDays[bankKey] ? Number(state.bankBillingDays[bankKey]) : 0;
+      if (maxedBillingBankLabel) maxedBillingBankLabel.textContent = (bankKey ? bankKey.slice(0, 8) : "銀行") + "結帳日";
+      if (maxedBillingSavedBadge) maxedBillingSavedBadge.classList.toggle("hidden", !savedDay);
+      if (maxedBillingDayInput) maxedBillingDayInput.value = String(savedDay || 15);
+      updateMaxedBillingPreview();
+
+      if (maxedCustomDateInput) {
+        maxedCustomDateInput.min = addDaysToIso(todayIso, 1);
+        maxedCustomDateInput.value = nextMonthIso;
+      }
+      if (maxedModal) maxedModal.classList.remove("hidden");
+    }
+
+    function closeMaxedModal() {
+      state.pendingMaxedRule = null;
+      if (maxedModal) maxedModal.classList.add("hidden");
+    }
+
+    if (maxedBillingDayInput) maxedBillingDayInput.addEventListener("input", updateMaxedBillingPreview);
+    const closeMaxedModalBtn = document.getElementById("closeMaxedModalBtn");
+    const cancelMaxedModalBtn = document.getElementById("cancelMaxedModalBtn");
+    if (closeMaxedModalBtn) closeMaxedModalBtn.addEventListener("click", closeMaxedModal);
+    if (cancelMaxedModalBtn) cancelMaxedModalBtn.addEventListener("click", closeMaxedModal);
+    if (maxedModal) {
+      maxedModal.addEventListener("click", e => {
+        if (e.target === maxedModal) closeMaxedModal();
+      });
+    }
+
+    const maxedOptNextMonthBtn = document.getElementById("maxedOptNextMonthBtn");
+    if (maxedOptNextMonthBtn) {
+      maxedOptNextMonthBtn.addEventListener("click", () => {
+        if (!state.pendingMaxedRule) return;
+        const resetIso = computeNextMonthFirstIso(getTodayTaipeiIso());
+        const rid = state.pendingMaxedRule.id;
+        closeMaxedModal();
+        markRuleMaxedOutWithReset(rid, resetIso, "下月 1 號");
+      });
+    }
+
+    const maxedOptBillingBtn = document.getElementById("maxedOptBillingBtn");
+    if (maxedOptBillingBtn) {
+      maxedOptBillingBtn.addEventListener("click", () => {
+        if (!state.pendingMaxedRule) return;
+        const rule = state.pendingMaxedRule;
+        const day = saveBankBillingDay(rule.bank, maxedBillingDayInput ? maxedBillingDayInput.value : 15);
+        const resetIso = computeBillingCycleResetIso(getTodayTaipeiIso(), day);
+        const rid = rule.id;
+        closeMaxedModal();
+        markRuleMaxedOutWithReset(rid, resetIso, "每月 " + day + " 號結帳");
+      });
+    }
+
+    const maxedOptNextMondayBtn = document.getElementById("maxedOptNextMondayBtn");
+    if (maxedOptNextMondayBtn) {
+      maxedOptNextMondayBtn.addEventListener("click", () => {
+        if (!state.pendingMaxedRule) return;
+        const resetIso = computeNextMondayIso(getTodayTaipeiIso());
+        const rid = state.pendingMaxedRule.id;
+        closeMaxedModal();
+        markRuleMaxedOutWithReset(rid, resetIso, "下週一");
+      });
+    }
+
+    const maxedOptManualBtn = document.getElementById("maxedOptManualBtn");
+    if (maxedOptManualBtn) {
+      maxedOptManualBtn.addEventListener("click", () => {
+        if (!state.pendingMaxedRule) return;
+        const rid = state.pendingMaxedRule.id;
+        closeMaxedModal();
+        markRuleMaxedOutWithReset(rid, null, "手動解除");
+      });
+    }
+
+    const maxedOptCustomDateBtn = document.getElementById("maxedOptCustomDateBtn");
+    if (maxedOptCustomDateBtn) {
+      maxedOptCustomDateBtn.addEventListener("click", () => {
+        if (!state.pendingMaxedRule) return;
+        const rawDate = maxedCustomDateInput ? String(maxedCustomDateInput.value || "").trim() : "";
+        const rid = state.pendingMaxedRule.id;
+        closeMaxedModal();
+        if (rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+          markRuleMaxedOutWithReset(rid, rawDate, "自訂日期");
+        } else {
+          markRuleMaxedOutWithReset(rid, null, "手動解除");
+        }
+      });
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
     searchInput.addEventListener("input", e => {
       state.query = e.target.value;
       state.activeQuick = "";
       state.aiResult = null;
+      state.visibleCount = 5;
       document.querySelectorAll(".quick-btn").forEach(b => b.classList.remove("active"));
       renderSearchResults();
     });
@@ -16058,6 +16580,7 @@
     amountInput.addEventListener("input", e => {
       const v = parseFloat(e.target.value);
       state.amount = (!Number.isNaN(v) && v > 0) ? v : 0;
+      state.visibleCount = 5;
       renderSearchResults();
     });
 
@@ -16065,6 +16588,7 @@
       state.query = "";
       state.activeQuick = "";
       state.aiResult = null;
+      state.visibleCount = 5;
       searchInput.value = "";
       document.querySelectorAll(".quick-btn").forEach(b => b.classList.remove("active"));
       renderSearchResults();
@@ -16077,6 +16601,7 @@
       btn.addEventListener("click", () => {
         const val = btn.dataset.quick;
         state.aiResult = null;
+        state.visibleCount = 5;
         if (state.activeQuick === val) {
           state.activeQuick = ""; state.query = ""; searchInput.value = "";
         } else {
@@ -16088,7 +16613,7 @@
     });
 
     function triggerGuideCategory(val) {
-      state.activeQuick = val; state.query = val; state.aiResult = null; searchInput.value = val;
+      state.activeQuick = val; state.query = val; state.aiResult = null; state.visibleCount = 5; searchInput.value = val;
       document.querySelectorAll(".quick-btn").forEach(b => b.classList.toggle("active", b.dataset.quick === val));
       renderSearchResults();
     }
@@ -16101,9 +16626,10 @@
       triggerGuideCategory(btn.dataset.guide);
     });
 
-    easyOnlyToggle.addEventListener("change", e => { state.easyOnly = e.target.checked; renderSearchResults(); });
+    easyOnlyToggle.addEventListener("change", e => { state.easyOnly = e.target.checked; state.visibleCount = 5; renderSearchResults(); });
     hideExpiredToggle.addEventListener("change", e => {
       state.hideExpired = e.target.checked;
+      state.visibleCount = 5;
       try { localStorage.setItem(HIDE_EXPIRED_STORAGE_KEY, String(state.hideExpired)); } catch (err) {}
       renderSearchResults();
     });
@@ -16118,12 +16644,14 @@
     if (todayOnlyToggle) {
       todayOnlyToggle.addEventListener("change", e => {
         state.todayOnly = e.target.checked;
+        state.visibleCount = 5;
         renderSearchResults();
       });
     }
     if (hideHighBarrierToggle) {
       hideHighBarrierToggle.addEventListener("change", e => {
         state.hideHighBarrier = e.target.checked;
+        state.visibleCount = 5;
         renderSearchResults();
       });
     }
@@ -16232,6 +16760,31 @@
           toggleBtn.querySelector("span").textContent = willOpen ? "收合詳細規則" : "展開詳細規則";
           if (arrow) arrow.textContent = willOpen ? "▴" : "▾";
         }
+        return;
+      }
+      const markBtn = e.target.closest("[data-mark-maxed]");
+      if (markBtn) {
+        openMaxedModal(markBtn.dataset.markMaxed);
+        return;
+      }
+      const unmarkBtn = e.target.closest("[data-unmark-maxed]");
+      if (unmarkBtn) {
+        unmarkRuleMaxedOut(unmarkBtn.dataset.unmarkMaxed);
+        return;
+      }
+      if (e.target.closest("[data-show-more]")) {
+        state.visibleCount += 5;
+        renderSearchResults();
+        return;
+      }
+      if (e.target.closest("[data-collapse-top5]")) {
+        state.visibleCount = 5;
+        renderSearchResults();
+        return;
+      }
+      if (e.target.closest("[data-toggle-maxed-drawer]")) {
+        state.showMaxedDrawer = !state.showMaxedDrawer;
+        renderSearchResults();
         return;
       }
       if (e.target.closest("[data-open-tricks-tab]")) switchTab("tricks");
