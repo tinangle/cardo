@@ -51,7 +51,7 @@
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 truncate">
             <span>💳</span>
             <span>51張卡 + 全支付生態</span>
-            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-20-v2</span>
+            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-21-v1</span>
           </h1>
         </div>
         <button
@@ -452,6 +452,11 @@
         <button id="closeMaxedModalBtn" type="button" aria-label="關閉視窗" class="w-7 h-7 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold flex items-center justify-center">✕</button>
       </div>
 
+      <div id="maxedCapGroupBox" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-2.5 space-y-1.5">
+        <div id="maxedCapGroupTitle" class="text-[11px] font-bold text-amber-900"></div>
+        <div id="maxedCapGroupOptions" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
       <div class="space-y-2">
         <!-- Option 1: Next Month 1st -->
         <button id="maxedOptNextMonthBtn" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/70 transition flex items-center justify-between gap-2">
@@ -506,12 +511,12 @@
   </div>
 
   <script>
-    const DATA_VERSION = "2026-12-20-v2";
+    const DATA_VERSION = "2026-12-21-v1";
 
     const CARD_DB = {
-  "data_version": "2026-12-20-v2",
+  "data_version": "2026-12-21-v1",
   "updated_at": "2026-12",
-  "built_at": "2026-12-20T14:52:00+08:00",
+  "built_at": "2026-12-21T11:17:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -570,7 +575,8 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "easywallet_dining_coupon"
     },
     {
       "id": "ep01_fri",
@@ -631,7 +637,23 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "components": [
+        {
+          "cap_group_id": "easywallet_dining_coupon",
+          "rate": 11,
+          "label": "餐廳週週券 11%"
+        },
+        {
+          "cap_group_id": "easywallet_fri_2",
+          "rate": 2,
+          "label": "週五會員日 2%"
+        }
+      ],
+      "cap_group_id": [
+        "easywallet_dining_coupon",
+        "easywallet_fri_2"
+      ]
     },
     {
       "id": "ep02_base",
@@ -689,7 +711,8 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "easywallet_monthly_3"
     },
     {
       "id": "ep02_fri",
@@ -749,7 +772,23 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "easywallet_monthly_3",
+          "rate": 3,
+          "label": "月級挑戰 3%"
+        },
+        {
+          "cap_group_id": "easywallet_fri_2",
+          "rate": 2,
+          "label": "週五會員日 2%"
+        }
+      ],
+      "cap_group_id": [
+        "easywallet_monthly_3",
+        "easywallet_fri_2"
+      ]
     },
     {
       "id": "ep03",
@@ -805,7 +844,8 @@
         "全支付"
       ],
       "wallet_id": "全支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ep03"
     },
     {
       "id": "ep04",
@@ -859,7 +899,8 @@
         "全支付"
       ],
       "wallet_id": "全支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ep04"
     },
     {
       "id": "ep05_fri_drugstore",
@@ -913,7 +954,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 666
+      "min_spend_amount": 666,
+      "cap_group_id": "ep05_fri_drugstore"
     },
     {
       "id": "ep05_sun_carrefour",
@@ -965,7 +1007,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 600
+      "min_spend_amount": 600,
+      "cap_group_id": "ep05_sun_carrefour"
     },
     {
       "id": "ep06_mon_agoda",
@@ -1020,7 +1063,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ep06_mon_agoda"
     },
     {
       "id": "ep06_daily",
@@ -1073,7 +1117,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 120
+      "min_spend_amount": 120,
+      "cap_group_id": "ep06_daily"
     },
     {
       "id": "ep07",
@@ -1132,7 +1177,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ep07"
     },
     {
       "id": "c01",
@@ -1214,7 +1260,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_eats",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "cathay_cube_dining_33"
     },
     {
       "id": "c02",
@@ -1273,7 +1320,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c02"
     },
     {
       "id": "c03",
@@ -1339,7 +1387,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c03"
     },
     {
       "id": "c04",
@@ -1402,7 +1451,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c04"
     },
     {
       "id": "c04b_overseas",
@@ -1467,7 +1517,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c04b_overseas"
     },
     {
       "id": "c04b_domestic",
@@ -1533,7 +1584,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_ride",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c04b_domestic"
     },
     {
       "id": "c05",
@@ -1598,7 +1650,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "best_path": "切換「集精選」→ 7-11（OPEN錢包／實體感應）或全家（My FamiPay／實體感應）結帳享 2% 無上限"
+      "best_path": "切換「集精選」→ 7-11（OPEN錢包／實體感應）或全家（My FamiPay／實體感應）結帳享 2% 無上限",
+      "cap_group_id": "cathay_cube_select_2"
     },
     {
       "id": "c06",
@@ -1651,7 +1704,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c06"
     },
     {
       "id": "c07",
@@ -1735,7 +1789,8 @@
         "玉山 Wallet"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_unicard_bonus"
     },
     {
       "id": "c08",
@@ -1813,7 +1868,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_eats",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_unicard_bonus"
     },
     {
       "id": "c08_hsr",
@@ -1881,7 +1937,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_ride",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_unicard_bonus"
     },
     {
       "id": "c08_overseas",
@@ -1945,7 +2002,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_unicard_bonus"
     },
     {
       "id": "c09",
@@ -1999,7 +2057,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c09"
     },
     {
       "id": "c10",
@@ -2057,7 +2116,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_ubear_sub_10"
     },
     {
       "id": "c11",
@@ -2143,7 +2203,8 @@
       ],
       "wallet_id": "LINE Pay",
       "uber_scope": "both",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_ubear_online"
     },
     {
       "id": "c11_sub",
@@ -2207,7 +2268,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_ubear_sub_10"
     },
     {
       "id": "c11_hsr",
@@ -2268,7 +2330,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_ubear_online"
     },
     {
       "id": "c12",
@@ -2325,7 +2388,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c12"
     },
     {
       "id": "c13",
@@ -2379,7 +2443,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c13"
     },
     {
       "id": "c14",
@@ -2450,7 +2515,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_eats",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c14"
     },
     {
       "id": "c15",
@@ -2543,7 +2609,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c15"
     },
     {
       "id": "c16",
@@ -2617,7 +2684,8 @@
         "全盈+PAY"
       ],
       "wallet_id": "台新 Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c16"
     },
     {
       "id": "c17_dom",
@@ -2702,7 +2770,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_ride",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c17_dom"
     },
     {
       "id": "c17_overseas",
@@ -2765,7 +2834,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c17_overseas"
     },
     {
       "id": "c18",
@@ -2833,7 +2903,8 @@
       "uber_scope": "both",
       "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 0.5%）",
       "fx_fee_exempt": false,
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c18"
     },
     {
       "id": "c18_ins",
@@ -2893,7 +2964,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c18_ins"
     },
     {
       "id": "c19",
@@ -2948,7 +3020,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "c19"
     },
     {
       "id": "c20",
@@ -3002,7 +3075,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c20"
     },
     {
       "id": "c21",
@@ -3054,7 +3128,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c21"
     },
     {
       "id": "c22",
@@ -3128,7 +3203,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c22"
     },
     {
       "id": "c23",
@@ -3207,7 +3283,8 @@
       "wallet_id": "",
       "is_movie_general": true,
       "uber_scope": "both",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_dawho_bonus"
     },
     {
       "id": "c23_overseas",
@@ -3272,7 +3349,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_dawho_bonus"
     },
     {
       "id": "c24",
@@ -3340,7 +3418,8 @@
         "Garmin Pay"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c24"
     },
     {
       "id": "c25_offline",
@@ -3411,7 +3490,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_currency_6"
     },
     {
       "id": "c25_online_select",
@@ -3490,7 +3570,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_currency_6"
     },
     {
       "id": "c25_general",
@@ -3551,7 +3632,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c25_general"
     },
     {
       "id": "c26",
@@ -3609,7 +3691,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c26"
     },
     {
       "id": "c27",
@@ -3666,7 +3749,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c27"
     },
     {
       "id": "c28",
@@ -3727,7 +3811,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c28"
     },
     {
       "id": "c29",
@@ -3813,7 +3898,8 @@
       "uber_scope": "uber_eats",
       "fx_fee_note": "台灣 Uber Eats 餐點境內請款免 1.5%（Uber One 若境外請款收 1.5%）",
       "fx_fee_exempt": false,
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c29"
     },
     {
       "id": "c30",
@@ -3875,7 +3961,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c30"
     },
     {
       "id": "c30_dom",
@@ -3931,7 +4018,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c30_dom"
     },
     {
       "id": "c31",
@@ -3987,7 +4075,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c31"
     },
     {
       "id": "c32",
@@ -4073,7 +4162,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "is_movie_general": true,
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "hsbc_liveplus_3"
     },
     {
       "id": "c33",
@@ -4133,7 +4223,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "hsbc_liveplus_3"
     },
     {
       "id": "c34",
@@ -4193,7 +4284,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c34"
     },
     {
       "id": "c35",
@@ -4248,7 +4340,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c35"
     },
     {
       "id": "c36",
@@ -4306,7 +4399,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 2000
+      "min_spend_amount": 2000,
+      "cap_group_id": "c36"
     },
     {
       "id": "c37",
@@ -4367,7 +4461,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ubot_linebank_3"
     },
     {
       "id": "c37_overseas",
@@ -4426,7 +4521,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "ubot_linebank_3"
     },
     {
       "id": "c38",
@@ -4482,7 +4578,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c38"
     },
     {
       "id": "c38_dom",
@@ -4538,7 +4635,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c38_dom"
     },
     {
       "id": "c39",
@@ -4590,7 +4688,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c39"
     },
     {
       "id": "c40",
@@ -4646,7 +4745,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c40"
     },
     {
       "id": "c41",
@@ -4723,7 +4823,8 @@
       "uber_scope": "uber_ride",
       "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 2.5%）",
       "fx_fee_exempt": false,
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c41"
     },
     {
       "id": "c42",
@@ -4798,7 +4899,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "feib_happy_5"
     },
     {
       "id": "c43",
@@ -4855,7 +4957,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c43"
     },
     {
       "id": "c43_charge",
@@ -4912,7 +5015,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c43_charge"
     },
     {
       "id": "c44",
@@ -4971,7 +5075,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "fubon_op_2"
     },
     {
       "id": "c44_overseas",
@@ -5026,7 +5131,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "fubon_op_2"
     },
     {
       "id": "c45",
@@ -5077,7 +5183,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c45"
     },
     {
       "id": "c46",
@@ -5164,7 +5271,8 @@
         "橘子支付"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c46"
     },
     {
       "id": "c47",
@@ -5234,7 +5342,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "chb_mybuy_bonus"
     },
     {
       "id": "c48",
@@ -5293,7 +5402,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "chb_mybuy_bonus"
     },
     {
       "id": "c48_weekday",
@@ -5353,7 +5463,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "chb_mybuy_bonus"
     },
     {
       "id": "c49",
@@ -5431,7 +5542,8 @@
         "Google Pay"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "chb_mylove_wallet"
     },
     {
       "id": "c49_dom",
@@ -5494,7 +5606,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "chb_mylove_wallet"
     },
     {
       "id": "c49_overseas",
@@ -5555,7 +5668,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c49_overseas"
     },
     {
       "id": "c50",
@@ -5615,7 +5729,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c50"
     },
     {
       "id": "c50_overseas",
@@ -5670,7 +5785,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c50_overseas"
     },
     {
       "id": "c51",
@@ -5725,7 +5841,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c51"
     },
     {
       "id": "c52",
@@ -5778,7 +5895,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c52"
     },
     {
       "id": "c53",
@@ -5849,7 +5967,8 @@
         "icash"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 300
+      "min_spend_amount": 300,
+      "cap_group_id": "c53"
     },
     {
       "id": "c54",
@@ -5903,7 +6022,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c54"
     },
     {
       "id": "c55",
@@ -5985,7 +6105,8 @@
         "icash Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "tcb_kanahei_11"
     },
     {
       "id": "c56",
@@ -6073,7 +6194,8 @@
       "uber_scope": "both",
       "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 3.5%）",
       "fx_fee_exempt": false,
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c56"
     },
     {
       "id": "c57",
@@ -6127,7 +6249,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c57"
     },
     {
       "id": "c58",
@@ -6195,7 +6318,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c58"
     },
     {
       "id": "c59_overseas",
@@ -6255,7 +6379,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c59_overseas"
     },
     {
       "id": "c59_transit",
@@ -6314,7 +6439,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c59_transit"
     },
     {
       "id": "c59_taoyuan",
@@ -6370,7 +6496,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c59_taoyuan"
     },
     {
       "id": "c60",
@@ -6431,7 +6558,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c60"
     },
     {
       "id": "c60_ec",
@@ -6491,7 +6619,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "both",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mega_happy_ec"
     },
     {
       "id": "c61",
@@ -6544,7 +6673,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c61"
     },
     {
       "id": "c62",
@@ -6606,7 +6736,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 600
+      "min_spend_amount": 600,
+      "cap_group_id": "c62"
     },
     {
       "id": "c63_yolo",
@@ -6668,7 +6799,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "c63_yolo"
     },
     {
       "id": "c63_tgif",
@@ -6729,7 +6861,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "c63_tgif"
     },
     {
       "id": "c63_overseas",
@@ -6787,7 +6920,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c63_overseas"
     },
     {
       "id": "c64",
@@ -6871,7 +7005,8 @@
       ],
       "wallet_id": "LINE Pay",
       "uber_scope": "uber_eats",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "nextbank_card_5"
     },
     {
       "id": "c64_overseas",
@@ -6940,7 +7075,8 @@
         "icash Pay"
       ],
       "wallet_id": "",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "nextbank_card_5"
     },
     {
       "id": "c64_dom",
@@ -7005,7 +7141,8 @@
         "icash Pay"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c64_dom"
     },
     {
       "id": "c65",
@@ -7088,7 +7225,8 @@
         "Pi 拍錢包"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 300
+      "min_spend_amount": 300,
+      "cap_group_id": "c65"
     },
     {
       "id": "c66",
@@ -7151,7 +7289,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c66"
     },
     {
       "id": "c67",
@@ -7209,7 +7348,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c67"
     },
     {
       "id": "c67_ins",
@@ -7264,7 +7404,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c67_ins"
     },
     {
       "id": "c68",
@@ -7318,7 +7459,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "c68"
     },
     {
       "id": "c68_ec",
@@ -7375,7 +7517,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "c68_ec"
     },
     {
       "id": "c69",
@@ -7430,7 +7573,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c69"
     },
     {
       "id": "c70",
@@ -7492,7 +7636,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_mitsui_7"
     },
     {
       "id": "c71",
@@ -7552,7 +7697,8 @@
         "全盈+PAY"
       ],
       "wallet_id": "全盈+PAY",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "sinopac_mitsui_7"
     },
     {
       "id": "c72",
@@ -7608,7 +7754,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c72"
     },
     {
       "id": "c73",
@@ -7665,7 +7812,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c73"
     },
     {
       "id": "c74",
@@ -7723,7 +7871,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c74"
     },
     {
       "id": "c74_dom",
@@ -7779,7 +7928,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c74_dom"
     },
     {
       "id": "c75",
@@ -7846,7 +7996,8 @@
         "全支付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 168
+      "min_spend_amount": 168,
+      "cap_group_id": "c75"
     },
     {
       "id": "c76",
@@ -7903,7 +8054,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c76"
     },
     {
       "id": "c76_overseas",
@@ -7958,7 +8110,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c76_overseas"
     },
     {
       "id": "bill01",
@@ -8033,7 +8186,23 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "huanan_jkopay_10",
+          "rate": 10,
+          "label": "華南帳戶 10%"
+        },
+        {
+          "cap_group_id": "jkopay_bill_1000_2",
+          "rate": 2,
+          "label": "滿千 2%"
+        }
+      ],
+      "cap_group_id": [
+        "huanan_jkopay_10",
+        "jkopay_bill_1000_2"
+      ]
     },
     {
       "id": "bill02",
@@ -8103,7 +8272,23 @@
         "全盈+PAY"
       ],
       "wallet_id": "全盈+PAY",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "esun_pluspay_6",
+          "rate": 6,
+          "label": "全盈全場域 6%"
+        },
+        {
+          "cap_group_id": "esun_unicard_fm_5",
+          "rate": 5,
+          "label": "Unicard 全家 5%"
+        }
+      ],
+      "cap_group_id": [
+        "esun_pluspay_6",
+        "esun_unicard_fm_5"
+      ]
     },
     {
       "id": "bill03_base",
@@ -8177,7 +8362,8 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "easywallet_monthly_3"
     },
     {
       "id": "bill03_fri",
@@ -8253,7 +8439,23 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "easywallet_monthly_3",
+          "rate": 3,
+          "label": "月級挑戰 3%"
+        },
+        {
+          "cap_group_id": "easywallet_fri_2",
+          "rate": 2,
+          "label": "週五會員日 2%"
+        }
+      ],
+      "cap_group_id": [
+        "easywallet_monthly_3",
+        "easywallet_fri_2"
+      ]
     },
     {
       "id": "bill04",
@@ -8319,7 +8521,8 @@
         "全盈+PAY"
       ],
       "wallet_id": "全盈+PAY",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_pluspay_6"
     },
     {
       "id": "bill06",
@@ -8387,7 +8590,8 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill06"
     },
     {
       "id": "bill07",
@@ -8444,7 +8648,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill07"
     },
     {
       "id": "bill08",
@@ -8512,7 +8717,8 @@
         "全支付"
       ],
       "wallet_id": "全支付",
-      "min_spend_amount": 500
+      "min_spend_amount": 500,
+      "cap_group_id": "bill08"
     },
     {
       "id": "bill10",
@@ -8571,7 +8777,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill10"
     },
     {
       "id": "bill11",
@@ -8627,7 +8834,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill11"
     },
     {
       "id": "bill12",
@@ -8684,7 +8892,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "jcb_easycard_10"
     },
     {
       "id": "bill13",
@@ -8750,7 +8959,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill13"
     },
     {
       "id": "bill14",
@@ -8807,7 +9017,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "bill14"
     },
     {
       "id": "bill15",
@@ -8870,7 +9081,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 500
+      "min_spend_amount": 500,
+      "cap_group_id": "bill15"
     },
     {
       "id": "promo01",
@@ -8944,7 +9156,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 50
+      "min_spend_amount": 50,
+      "cap_group_id": "promo01"
     },
     {
       "id": "promo02",
@@ -9006,7 +9219,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 200
+      "min_spend_amount": 200,
+      "cap_group_id": "promo02"
     },
     {
       "id": "promo03",
@@ -9068,7 +9282,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo03"
     },
     {
       "id": "promo04",
@@ -9137,7 +9352,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "promo04"
     },
     {
       "id": "promo05",
@@ -9198,7 +9414,8 @@
         "悠遊付"
       ],
       "wallet_id": "悠遊付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo05"
     },
     {
       "id": "promo06",
@@ -9257,7 +9474,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 120
+      "min_spend_amount": 120,
+      "cap_group_id": "promo06"
     },
     {
       "id": "promo07",
@@ -9313,7 +9531,8 @@
         "全支付"
       ],
       "wallet_id": "全支付",
-      "min_spend_amount": 200
+      "min_spend_amount": 200,
+      "cap_group_id": "promo07"
     },
     {
       "id": "promo08",
@@ -9379,7 +9598,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo08"
     },
     {
       "id": "promo09",
@@ -9438,7 +9658,23 @@
       "supported_wallets": [],
       "wallet_id": "",
       "uber_scope": "uber_eats",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "cube_ubereats_4",
+          "rate": 4,
+          "label": "Uber Eats 領券 4%"
+        },
+        {
+          "cap_group_id": "cathay_cube_dining_33",
+          "rate": 3.3,
+          "label": "CUBE 樂饗購 3.3%"
+        }
+      ],
+      "cap_group_id": [
+        "cube_ubereats_4",
+        "cathay_cube_dining_33"
+      ]
     },
     {
       "id": "promo10",
@@ -9505,7 +9741,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo10"
     },
     {
       "id": "promo11",
@@ -9563,7 +9800,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 1000
+      "min_spend_amount": 1000,
+      "cap_group_id": "promo11"
     },
     {
       "id": "promo12",
@@ -9624,7 +9862,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo12"
     },
     {
       "id": "promo13",
@@ -9689,7 +9928,23 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "taishin_lp_coupon_15",
+          "rate": 1.5,
+          "label": "LINE Pay 領券 1.5%"
+        },
+        {
+          "cap_group_id": "taishin_pay_23",
+          "rate": 2.3,
+          "label": "Pay 著刷 2.3%"
+        }
+      ],
+      "cap_group_id": [
+        "taishin_lp_coupon_15",
+        "taishin_pay_23"
+      ]
     },
     {
       "id": "promo13_mos_fri",
@@ -9750,7 +10005,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo13_mos_fri"
     },
     {
       "id": "promo14",
@@ -9810,7 +10066,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "promo14"
     },
     {
       "id": "promo15",
@@ -9871,7 +10128,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 2000
+      "min_spend_amount": 2000,
+      "cap_group_id": "promo15"
     },
     {
       "id": "klook01",
@@ -9932,7 +10190,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 3000
+      "min_spend_amount": 3000,
+      "cap_group_id": "klook01"
     },
     {
       "id": "klook02",
@@ -9991,7 +10250,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 2500
+      "min_spend_amount": 2500,
+      "cap_group_id": "klook02"
     },
     {
       "id": "pay01",
@@ -10047,7 +10307,23 @@
         "iPASS MONEY"
       ],
       "wallet_id": "iPASS MONEY",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "ipass_voucher_10",
+          "rate": 10,
+          "label": "好禮券綠點 10%"
+        },
+        {
+          "cap_group_id": "ipass_ubot_10",
+          "rate": 10,
+          "label": "聯邦綁卡加碼 10%"
+        }
+      ],
+      "cap_group_id": [
+        "ipass_voucher_10",
+        "ipass_ubot_10"
+      ]
     },
     {
       "id": "pay02",
@@ -10103,7 +10379,23 @@
         "iPASS MONEY"
       ],
       "wallet_id": "iPASS MONEY",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "ipass_hilife_10",
+          "rate": 10,
+          "label": "萊爾富 10% 現折"
+        },
+        {
+          "cap_group_id": "ipass_ubot_10",
+          "rate": 10,
+          "label": "聯邦 10% 綠點"
+        }
+      ],
+      "cap_group_id": [
+        "ipass_hilife_10",
+        "ipass_ubot_10"
+      ]
     },
     {
       "id": "pay03",
@@ -10161,7 +10453,8 @@
         "LINE Pay Money"
       ],
       "wallet_id": "LINE Pay Money",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "pay03"
     },
     {
       "id": "pay04",
@@ -10217,7 +10510,8 @@
         "全盈+PAY"
       ],
       "wallet_id": "全盈+PAY",
-      "min_spend_amount": 200
+      "min_spend_amount": 200,
+      "cap_group_id": "pay04"
     },
     {
       "id": "pay05",
@@ -10281,7 +10575,8 @@
         "icash Pay"
       ],
       "wallet_id": "icash Pay",
-      "min_spend_amount": 200
+      "min_spend_amount": 200,
+      "cap_group_id": "pay05"
     },
     {
       "id": "pay06",
@@ -10342,7 +10637,8 @@
       ],
       "wallet_id": "icash Pay",
       "min_spend_amount": 150,
-      "updated_at": "2026-12-18T19:15:00+08:00"
+      "updated_at": "2026-12-18T19:15:00+08:00",
+      "cap_group_id": "pay06"
     },
     {
       "id": "pay07",
@@ -10400,7 +10696,8 @@
         "TWQR"
       ],
       "wallet_id": "TWQR",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "pay07"
     },
     {
       "id": "pay08",
@@ -10458,7 +10755,23 @@
         "PX Pay"
       ],
       "wallet_id": "PX Pay",
-      "min_spend_amount": 1200
+      "min_spend_amount": 1200,
+      "components": [
+        {
+          "cap_group_id": "pxpay_wknd_3",
+          "rate": 3,
+          "label": "週六日滿額 3%"
+        },
+        {
+          "cap_group_id": "cathay_cube_select_2",
+          "rate": 2,
+          "label": "CUBE 集精選 2%"
+        }
+      ],
+      "cap_group_id": [
+        "pxpay_wknd_3",
+        "cathay_cube_select_2"
+      ]
     },
     {
       "id": "pay09",
@@ -10516,7 +10829,8 @@
         "OPEN 錢包"
       ],
       "wallet_id": "OPEN 錢包",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "pay09"
     },
     {
       "id": "pay10",
@@ -10573,7 +10887,23 @@
         "My FamiPay"
       ],
       "wallet_id": "My FamiPay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "components": [
+        {
+          "cap_group_id": "cube_famipay_4",
+          "rate": 4,
+          "label": "CUBE 馬上折 4%"
+        },
+        {
+          "cap_group_id": "cathay_cube_select_2",
+          "rate": 2,
+          "label": "CUBE 集精選 2%"
+        }
+      ],
+      "cap_group_id": [
+        "cube_famipay_4",
+        "cathay_cube_select_2"
+      ]
     },
     {
       "id": "pay11",
@@ -10628,7 +10958,8 @@
         "HiPay"
       ],
       "wallet_id": "HiPay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "pay11"
     },
     {
       "id": "pay12",
@@ -10683,7 +11014,8 @@
         "麥當勞點點卡"
       ],
       "wallet_id": "麥當勞點點卡",
-      "min_spend_amount": 10
+      "min_spend_amount": 10,
+      "cap_group_id": "pay12"
     },
     {
       "id": "pay13",
@@ -10744,7 +11076,8 @@
         "Breeze Pay"
       ],
       "wallet_id": "Breeze Pay",
-      "min_spend_amount": 2000
+      "min_spend_amount": 2000,
+      "cap_group_id": "pay13"
     },
     {
       "id": "pay14",
@@ -10802,7 +11135,8 @@
         "skm pay"
       ],
       "wallet_id": "skm pay",
-      "min_spend_amount": 8000
+      "min_spend_amount": 8000,
+      "cap_group_id": "pay14"
     },
     {
       "id": "pay14_shop",
@@ -10859,7 +11193,8 @@
         "skm pay"
       ],
       "wallet_id": "skm pay",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "pay14_shop"
     },
     {
       "id": "pay15",
@@ -10919,7 +11254,23 @@
         "HAPPY GO Pay"
       ],
       "wallet_id": "HAPPY GO Pay",
-      "min_spend_amount": 1200
+      "min_spend_amount": 1200,
+      "components": [
+        {
+          "cap_group_id": "feib_happy_5",
+          "rate": 5,
+          "label": "遠銀快樂卡 5%"
+        },
+        {
+          "cap_group_id": "hgpay_promo_15",
+          "rate": 1.5,
+          "label": "HAPPY GO Pay 滿額 1.5%"
+        }
+      ],
+      "cap_group_id": [
+        "feib_happy_5",
+        "hgpay_promo_15"
+      ]
     },
     {
       "id": "pay15_amart_fri",
@@ -10974,7 +11325,23 @@
         "HAPPY GO Pay"
       ],
       "wallet_id": "HAPPY GO Pay",
-      "min_spend_amount": 1200
+      "min_spend_amount": 1200,
+      "components": [
+        {
+          "cap_group_id": "feib_happy_5",
+          "rate": 5,
+          "label": "遠銀快樂卡 5%"
+        },
+        {
+          "cap_group_id": "hgpay_amart_fri_83",
+          "rate": 8.3,
+          "label": "愛買週五滿 $1,200 送 $100"
+        }
+      ],
+      "cap_group_id": [
+        "feib_happy_5",
+        "hgpay_amart_fri_83"
+      ]
     },
     {
       "id": "pay16",
@@ -11034,7 +11401,23 @@
         "GM Pay"
       ],
       "wallet_id": "GM Pay",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "components": [
+        {
+          "cap_group_id": "hsbc_liveplus_3",
+          "rate": 4.88,
+          "label": "滙豐 Live+ 4.88%"
+        },
+        {
+          "cap_group_id": "imall_base_03",
+          "rate": 0.3,
+          "label": "iMall 會員 0.3%"
+        }
+      ],
+      "cap_group_id": [
+        "hsbc_liveplus_3",
+        "imall_base_03"
+      ]
     },
     {
       "id": "pay17",
@@ -11089,7 +11472,8 @@
         "Q Pay"
       ],
       "wallet_id": "Q Pay",
-      "min_spend_amount": 100
+      "min_spend_amount": 100,
+      "cap_group_id": "pay17"
     },
     {
       "id": "fund_huanan_jko",
@@ -11148,7 +11532,8 @@
         "街口支付"
       ],
       "wallet_id": "街口支付",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "huanan_jkopay_10"
     },
     {
       "id": "c28_dom",
@@ -11207,7 +11592,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "c28_dom"
     },
     {
       "id": "c28_high",
@@ -11265,7 +11651,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 20000
+      "min_spend_amount": 20000,
+      "cap_group_id": "c28_high"
     },
     {
       "id": "promo_momentum_twpay",
@@ -11326,7 +11713,8 @@
         "台灣 Pay"
       ],
       "wallet_id": "台灣Pay",
-      "min_spend_amount": 2000
+      "min_spend_amount": 2000,
+      "cap_group_id": "promo_momentum_twpay"
     },
     {
       "id": "promo_decathlon_lp",
@@ -11387,7 +11775,8 @@
         "LINE Pay"
       ],
       "wallet_id": "LINE Pay",
-      "min_spend_amount": 2000
+      "min_spend_amount": 2000,
+      "cap_group_id": "promo_decathlon_lp"
     },
     {
       "id": "c55_game",
@@ -11448,7 +11837,8 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "tcb_kanahei_11"
     },
     {
       "id": "jcb_easycard_10",
@@ -11517,7 +11907,8 @@
         "悠遊卡"
       ],
       "wallet_id": "",
-      "min_spend_amount": 500
+      "min_spend_amount": 500,
+      "cap_group_id": "jcb_easycard_10"
     },
     {
       "id": "mv_ts_shinkong_wk",
@@ -11585,7 +11976,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_shinkong_wk"
     },
     {
       "id": "mv_ts_shinkong_we",
@@ -11653,7 +12045,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_shinkong_we"
     },
     {
       "id": "mv_ts_shinkong_sp",
@@ -11719,7 +12112,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_shinkong_sp"
     },
     {
       "id": "mv_dbs_vieshow_wk",
@@ -11789,7 +12183,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_dbs_vieshow_wk"
     },
     {
       "id": "mv_dbs_vieshow_we",
@@ -11859,7 +12254,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_dbs_vieshow_we"
     },
     {
       "id": "mv_ts_vieshow_wk",
@@ -11928,7 +12324,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_vieshow_wk"
     },
     {
       "id": "mv_ubot_ambassador",
@@ -11993,7 +12390,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ubot_ambassador"
     },
     {
       "id": "mv_ts_ambassador_we",
@@ -12063,7 +12461,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_ambassador_we"
     },
     {
       "id": "mv_ts_centuryasia",
@@ -12127,7 +12526,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_ts_centuryasia"
     },
     {
       "id": "mv_sk_miramar",
@@ -12191,7 +12591,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mv_sk_miramar"
     },
     {
       "id": "mv_esun_unicard",
@@ -12259,7 +12660,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_unicard_bonus"
     },
     {
       "id": "mv_esun_ubear_online",
@@ -12330,7 +12732,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "esun_ubear_online"
     },
     {
       "id": "mv_mega_happy_online",
@@ -12399,7 +12802,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "updated_at": "2026-12-17T00:05:00+08:00",
-      "min_spend_amount": 0
+      "min_spend_amount": 0,
+      "cap_group_id": "mega_happy_ec"
     },
     {
       "id": "cvs_ubear_icashpay",
@@ -12460,7 +12864,8 @@
         "icash Pay"
       ],
       "wallet_id": "icash Pay",
-      "updated_at": "2026-12-18T19:20:00+08:00"
+      "updated_at": "2026-12-18T19:20:00+08:00",
+      "cap_group_id": "cvs_ubear_icashpay"
     },
     {
       "id": "cvs_feib_happy_easycard",
@@ -12524,7 +12929,8 @@
         "悠遊卡"
       ],
       "wallet_id": "悠遊卡",
-      "updated_at": "2026-12-18T19:20:00+08:00"
+      "updated_at": "2026-12-18T19:20:00+08:00",
+      "cap_group_id": "cvs_feib_happy_easycard"
     },
     {
       "id": "cvs_dawho_easycard",
@@ -12589,7 +12995,8 @@
         "悠遊卡"
       ],
       "wallet_id": "悠遊卡",
-      "updated_at": "2026-12-18T19:20:00+08:00"
+      "updated_at": "2026-12-18T19:20:00+08:00",
+      "cap_group_id": "sinopac_dawho_bonus"
     }
   ],
   "monthly_calendar": [
@@ -13180,7 +13587,8 @@
     "per_tx_cap_spend": "無單筆上限",
     "per_tx_cap_num": 0,
     "monthly_cap_spend": "每期最高刷 $1,428（上限 $100）",
-    "monthly_cap_num": 1428
+    "monthly_cap_num": 1428,
+    "cap_group_id": "sinopac_mitsui_7"
   },
   {
     "id": "trick_default_2",
@@ -13238,7 +13646,8 @@
     "per_tx_cap_spend": "7-11 單筆 $2萬／全家 $1,000",
     "per_tx_cap_num": 20000,
     "monthly_cap_spend": "每期最高刷 $60,000（上限 $600）",
-    "monthly_cap_num": 60000
+    "monthly_cap_num": 60000,
+    "cap_group_id": "fubon_op_2"
   },
   {
     "id": "trick_default_4",
@@ -13673,6 +14082,57 @@
       } catch (e) {}
     }
 
+    const CAP_GROUP_LABELS = {
+      huanan_jkopay_10: "街口×華南帳戶 10%（月上限 200 街口幣）",
+      esun_ubear_online: "玉山 UBear 網購／行動支付／訂票 3%（每期 $150）",
+      esun_ubear_sub_10: "玉山 UBear 數位訂閱／娛樂影音 10%（每期 $100）",
+      esun_unicard_bonus: "玉山 Unicard 百大特店加碼（每月 1,000／5,000 點）",
+      esun_pluspay_6: "玉山全盈+PAY 全場域 6%（月上限 100 點）",
+      sinopac_mitsui_7: "永豐三井聯名卡 7%（餐飲與全盈+PAY 共用 $100）",
+      sinopac_dawho_bonus: "永豐大戶卡加碼（國內／海外／悠遊卡共用上限）",
+      sinopac_currency_6: "永豐幣倍卡精選 6%（每期上限 $800）",
+      hsbc_liveplus_3: "滙豐 Live+ 餐飲／購物／娛樂加碼（888 點上限）",
+      ubot_linebank_3: "聯邦 LINE Bank 卡網購／影音加碼（每月 $300）",
+      feib_happy_5: "遠銀快樂卡指定通路 5%（每月 $300）",
+      fubon_op_2: "富邦台哥大聯名卡 2%（每期 $600 上限）",
+      chb_mybuy_bonus: "彰銀 My 購卡網購加碼（每月 $300）",
+      chb_mylove_wallet: "彰銀 My 樂卡行動支付／指定通路（每月 $200）",
+      tcb_kanahei_11: "合庫卡納赫拉 11%（行動支付與遊戲共用 $100）",
+      mega_happy_ec: "兆豐 e 秒 Happy 網購 2.5%（每月 $200）",
+      nextbank_card_5: "將來將將卡 5%（國內外共用 200 N 點）",
+      jcb_easycard_10: "JCB 悠遊自動加值 10%（每卡每月 $50）",
+      easywallet_monthly_3: "悠遊付月級挑戰白金 3%（一般與繳費共用 $300）",
+      easywallet_dining_coupon: "悠遊付指定餐廳週週領券",
+      easywallet_fri_2: "悠遊付週五會員日 2%",
+      ipass_ubot_10: "iPASS MONEY 綁聯邦卡 10% 綠點（上限 50 點）"
+    };
+
+    function getCapGroupDisplayName(capGroupId, fallbackName) {
+      return CAP_GROUP_LABELS[capGroupId] || fallbackName || capGroupId;
+    }
+
+    function getRuleCapGroups(rule) {
+      if (!rule) return [];
+      if (Array.isArray(rule.cap_group_id)) {
+        return rule.cap_group_id.map(String).filter(Boolean);
+      }
+      if (typeof rule.cap_group_id === "string" && rule.cap_group_id.trim()) {
+        return [rule.cap_group_id.trim()];
+      }
+      return rule.id ? [String(rule.id)] : [];
+    }
+
+    function resolveCapGroupIdForRuleId(ruleId) {
+      const sid = String(ruleId || "").trim();
+      if (!sid) return "";
+      const found = CARD_DB.cards_rules.find(r => r.id === sid) || DEFAULT_SECRET_TRICKS.find(t => t.id === sid);
+      if (found) {
+        const groups = getRuleCapGroups(found);
+        if (groups.length === 1) return groups[0];
+      }
+      return sid;
+    }
+
     function loadMaxedOutRecords() {
       const todayIso = getTodayTaipeiIso();
       state.maxedOutCheckedDate = todayIso;
@@ -13684,12 +14144,17 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
             records = parsed
-              .filter(r => r && r.ruleId)
-              .map(r => ({
-                ruleId: String(r.ruleId),
-                resetDate: r.resetDate ? String(r.resetDate).slice(0, 10) : null,
-                label: String(r.label || (r.resetDate ? "自動復活" : "手動解除"))
-              }));
+              .filter(r => r && (r.capGroupId || r.ruleId))
+              .map(r => {
+                const cid = String(r.capGroupId || resolveCapGroupIdForRuleId(r.ruleId));
+                return {
+                  capGroupId: cid,
+                  ruleId: String(r.ruleId || cid),
+                  resetDate: r.resetDate ? String(r.resetDate).slice(0, 10) : null,
+                  label: String(r.label || (r.resetDate ? "自動復活" : "手動解除")),
+                  displayName: String(r.displayName || getCapGroupDisplayName(cid, ""))
+                };
+              });
           }
         }
         // 平滑遷移舊版 maxed_out_YYYY-MM 紀錄至 v2 格式
@@ -13700,7 +14165,7 @@
             if (k && k.startsWith(MAXED_OUT_STORAGE_PREFIX)) legacyKeys.push(k);
           }
         }
-        const existingIds = new Set(records.map(r => r.ruleId));
+        const existingCaps = new Set(records.map(r => r.capGroupId));
         legacyKeys.forEach(k => {
           const ym = k.slice(MAXED_OUT_STORAGE_PREFIX.length);
           const ymMatch = ym.match(/^(\d{4})-(\d{2})$/);
@@ -13712,9 +14177,10 @@
                 if (Array.isArray(legacyIds)) {
                   legacyIds.forEach(id => {
                     const sid = String(id || "").trim();
-                    if (sid && !existingIds.has(sid)) {
-                      existingIds.add(sid);
-                      records.push({ ruleId: sid, resetDate: legacyReset, label: "下月 1 號" });
+                    const cid = resolveCapGroupIdForRuleId(sid);
+                    if (cid && !existingCaps.has(cid)) {
+                      existingCaps.add(cid);
+                      records.push({ capGroupId: cid, ruleId: sid, resetDate: legacyReset, label: "下月 1 號", displayName: getCapGroupDisplayName(cid, sid) });
                       dirty = true;
                     }
                   });
@@ -13726,42 +14192,113 @@
           dirty = true;
         });
 
-        // 自動復活判斷：只要 today >= resetDate 即自動移除額滿標記
-        const beforeLen = records.length;
-        records = records.filter(r => !r.resetDate || todayIso < r.resetDate);
-        if (records.length !== beforeLen) dirty = true;
+        // 去重並自動復活判斷：只要 today >= resetDate 即自動移除額滿標記
+        const dedup = new Map();
+        records.forEach(r => {
+          if (!r.resetDate || todayIso < r.resetDate) {
+            dedup.set(r.capGroupId, r);
+          } else {
+            dirty = true;
+          }
+        });
+        records = [...dedup.values()];
       } catch (e) {}
 
       state.maxedOutRecords = records;
       if (dirty) saveMaxedOutRecords();
     }
 
-    function getMaxedOutRecord(ruleId) {
-      const sid = String(ruleId || "");
-      if (!sid) return null;
-      return state.maxedOutRecords.find(r => r.ruleId === sid) || null;
+    function getMaxedOutRecordByCapGroup(capGroupId) {
+      const cid = String(capGroupId || "");
+      if (!cid) return null;
+      return state.maxedOutRecords.find(r => r.capGroupId === cid) || null;
+    }
+
+    function getMaxedOutRecord(ruleOrId) {
+      if (!ruleOrId) return null;
+      if (typeof ruleOrId === "string") {
+        return getMaxedOutRecordByCapGroup(ruleOrId) || state.maxedOutRecords.find(r => r.ruleId === ruleOrId) || null;
+      }
+      const groups = getRuleCapGroups(ruleOrId);
+      for (const g of groups) {
+        const rec = getMaxedOutRecordByCapGroup(g);
+        if (rec) return rec;
+      }
+      return state.maxedOutRecords.find(r => r.ruleId === String(ruleOrId.id || "")) || null;
+    }
+
+    function isCapGroupMaxed(capGroupId) {
+      return Boolean(getMaxedOutRecordByCapGroup(capGroupId));
+    }
+
+    function evaluateRuleWithMaxedCaps(rule) {
+      if (!rule) return { status: "active", rule };
+      // 1. 複合規則（具 components 陣列）：自動扣除已額滿子項目並重算回饋率
+      if (Array.isArray(rule.components) && rule.components.length > 0) {
+        const activeComps = [];
+        const maxedComps = [];
+        rule.components.forEach(c => {
+          if (isCapGroupMaxed(c.cap_group_id)) maxedComps.push(c);
+          else activeComps.push(c);
+        });
+        if (activeComps.length === 0) {
+          return { status: "maxed", rule, deductedComponents: maxedComps };
+        }
+        if (maxedComps.length > 0) {
+          const newRate = Math.round(activeComps.reduce((sum, c) => sum + (Number(c.rate) || 0), 0) * 100) / 100;
+          if (newRate <= 0) {
+            return { status: "maxed", rule, deductedComponents: maxedComps };
+          }
+          return {
+            status: "degraded",
+            deductedComponents: maxedComps,
+            rule: {
+              ...rule,
+              rate_num: newRate,
+              original_rate_num: rule.rate_num,
+              deducted_components: maxedComps,
+              active_components: activeComps
+            }
+          };
+        }
+        return { status: "active", rule };
+      }
+      // 2. 一般單一額度池規則：任一 cap_group_id 額滿即連動失效
+      const groups = getRuleCapGroups(rule);
+      if (groups.some(g => isCapGroupMaxed(g)) || state.maxedOutRecords.some(r => r.ruleId === String(rule.id || ""))) {
+        return { status: "maxed", rule };
+      }
+      return { status: "active", rule };
     }
 
     function isRuleMaxedOut(rule) {
-      if (!rule || !rule.id) return false;
-      return Boolean(getMaxedOutRecord(rule.id));
+      return evaluateRuleWithMaxedCaps(rule).status === "maxed";
     }
 
-    function markRuleMaxedOutWithReset(ruleId, resetDate, label) {
-      const sid = String(ruleId || "").trim();
-      if (!sid) return;
+    function markCapGroupsMaxedOutWithReset(capGroupIds, resetDate, label, displayNameMap) {
+      const ids = (Array.isArray(capGroupIds) ? capGroupIds : [capGroupIds]).map(x => String(x || "").trim()).filter(Boolean);
+      if (ids.length === 0) return;
       const cleanReset = resetDate ? String(resetDate).slice(0, 10) : null;
       const cleanLabel = String(label || (cleanReset ? "自動復活" : "手動解除"));
-      state.maxedOutRecords = state.maxedOutRecords.filter(r => r.ruleId !== sid);
-      state.maxedOutRecords.push({ ruleId: sid, resetDate: cleanReset, label: cleanLabel });
+      ids.forEach(cid => {
+        state.maxedOutRecords = state.maxedOutRecords.filter(r => r.capGroupId !== cid);
+        const dName = (displayNameMap && displayNameMap[cid]) || getCapGroupDisplayName(cid, cid);
+        state.maxedOutRecords.push({
+          capGroupId: cid,
+          ruleId: cid,
+          resetDate: cleanReset,
+          label: cleanLabel,
+          displayName: dName
+        });
+      });
       saveMaxedOutRecords();
       renderSearchResults();
     }
 
-    function unmarkRuleMaxedOut(ruleId) {
-      const sid = String(ruleId || "").trim();
-      if (!sid) return;
-      state.maxedOutRecords = state.maxedOutRecords.filter(r => r.ruleId !== sid);
+    function unmarkCapGroupMaxedOut(capGroupId) {
+      const cid = String(capGroupId || "").trim();
+      if (!cid) return;
+      state.maxedOutRecords = state.maxedOutRecords.filter(r => r.capGroupId !== cid && r.ruleId !== cid);
       saveMaxedOutRecords();
       renderSearchResults();
     }
@@ -13850,6 +14387,7 @@
         category: "繞道攻略",
         only_specific: true,
         scope_type: "merchant_only",
+        cap_group_id: trick.cap_group_id || trick.id,
         is_secret: true,
         trust_level: trick.trust_level || "🧪 2026實測",
         best_path: trick.path,
@@ -15106,8 +15644,9 @@
         if (allowedBanks && !allowedBanks.some(b => String(f.bank || "").includes(b))) return false;
         if (easyOnly && !isEasyRule(f)) return false;
         if (state.todayOnly && !evaluateRuleAvailabilityToday(f).available) return false;
+        if (evaluateRuleWithMaxedCaps(f).status === "maxed") return false;
         return true;
-      });
+      }).map(f => evaluateRuleWithMaxedCaps(f).rule);
 
       const amt = Number(amount) || 0;
       candidates.sort((a, b) => {
@@ -15214,6 +15753,7 @@
         stack_formula: `${l1Rate}% ${l1Label} ＋ ${l2Rate}% ${l2Label}`,
         stack_platform: {
           id: platformRule.id,
+          cap_group_id: getRuleCapGroups(platformRule)[0] || platformRule.id,
           label: l1Label,
           rate_num: l1Rate,
           min_spend: platformRule.min_spend,
@@ -15223,6 +15763,7 @@
         },
         stack_funding: {
           id: fundingRule.id,
+          cap_group_id: getRuleCapGroups(fundingRule)[0] || fundingRule.id,
           bank: fundingRule.bank,
           label: l2Label,
           rate_num: l2Rate,
@@ -15400,6 +15941,7 @@
                 : `<div class="text-3xl sm:text-4xl font-black ${isBypass ? "text-indigo-700" : "text-emerald-700"} leading-none tracking-tight">${escapeHtml(rule.rate_num)}<span class="text-base font-bold">%</span></div>`
               }
               ${rule.is_stacked && rule.stack_formula ? `<div class="mt-1 text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">${escapeHtml(rule.stack_formula)}</div>` : ""}
+              ${Array.isArray(rule.deducted_components) && rule.deducted_components.length > 0 ? `<div class="mt-1 text-[10px] font-bold text-amber-900 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">原 ${escapeHtml(rule.original_rate_num)}% → 降級</div>` : ""}
               ${amtInfo.html || `<div class="text-[10px] text-slate-400 font-semibold mt-1">${isTicketDiscount ? "票價現折" : (rule.is_stacked ? "雙層合計" : "最高回饋")}</div>`}
             </div>
           </div>
@@ -15408,6 +15950,7 @@
           <div class="mt-2.5 rounded-xl border px-3 py-2 text-xs leading-snug ${pathStyle}">
             <span class="font-bold">${pathIcon} 操作路徑：</span>${escapeHtml(defaultPathText)}
           </div>
+          ${Array.isArray(rule.deducted_components) && rule.deducted_components.length > 0 ? `<div class="mt-1.5 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[11px] font-bold text-amber-900">⚡ 已扣除額滿項目：${escapeHtml(rule.deducted_components.map(c => c.label).join("、"))}（剩餘有效回饋 ${escapeHtml(rule.rate_num)}%，可於下方「目前已額滿」隨時還原）</div>` : ""}
           ${ncccWarnText ? `<div class="mt-1.5 rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] font-bold text-rose-800">${escapeHtml(ncccWarnText)}</div>` : ""}
 
           <!-- Layer 4: Fixed 3-Column Threshold & Cap Strip -->
@@ -15508,21 +16051,54 @@
       `;
     }
 
-    function renderMaxedOutDrawer(maxedRules) {
-      if (!Array.isArray(maxedRules) || maxedRules.length === 0) return "";
+    function renderMaxedOutDrawer(maxedRules, degradedRules) {
+      const items = [];
+      const seenCapIds = new Set();
+
+      (Array.isArray(maxedRules) ? maxedRules : []).forEach(r => {
+        const rec = getMaxedOutRecord(r);
+        const capId = rec ? rec.capGroupId : (getRuleCapGroups(r)[0] || r.id);
+        seenCapIds.add(capId);
+        items.push({
+          capGroupId: capId,
+          rateLabel: r.rate_num + "%",
+          title: r.card_name,
+          bank: r.bank,
+          rec
+        });
+      });
+
+      // 若複合規則已降級仍留在上方排名，也將其「被扣除的額滿額度池」列在底部抽屜方便一鍵還原
+      (Array.isArray(degradedRules) ? degradedRules : []).forEach(r => {
+        (r.deducted_components || []).forEach(c => {
+          if (!seenCapIds.has(c.cap_group_id)) {
+            seenCapIds.add(c.cap_group_id);
+            const rec = getMaxedOutRecordByCapGroup(c.cap_group_id);
+            items.push({
+              capGroupId: c.cap_group_id,
+              rateLabel: c.rate + "%",
+              title: getCapGroupDisplayName(c.cap_group_id, c.label) + "（已從複合卡扣除）",
+              bank: r.bank,
+              rec
+            });
+          }
+        });
+      });
+
+      if (items.length === 0) return "";
       const open = Boolean(state.showMaxedDrawer);
       return `
         <div class="bg-slate-100/90 rounded-2xl border border-slate-200 p-3 mt-2">
           <button type="button" data-toggle-maxed-drawer="1" class="w-full flex items-center justify-between gap-2 text-left">
             <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-xs font-bold text-slate-700">🚫 目前已額滿（${maxedRules.length} 筆）</span>
-              <span class="text-[10px] text-slate-500 hidden sm:inline">已自動由後方名次遞補・到期自動復活</span>
+              <span class="text-xs font-bold text-slate-700">🚫 目前已額滿（${items.length} 筆）</span>
+              <span class="text-[10px] text-slate-500 hidden sm:inline">已自動遞補或降級重算・到期自動復活</span>
             </div>
             <span class="text-xs font-bold text-slate-500 shrink-0">${open ? "收合 ▴" : "展開還原 ▾"}</span>
           </button>
           <div class="${open ? "" : "hidden"} mt-2.5 pt-2.5 border-t border-slate-200 space-y-2">
-            ${maxedRules.map(r => {
-              const rec = getMaxedOutRecord(r.id);
+            ${items.map(item => {
+              const rec = item.rec;
               const resetText = rec && rec.resetDate
                 ? ("將於 " + formatResetDateShort(rec.resetDate) + " 自動復活")
                 : "手動解除";
@@ -15531,15 +16107,15 @@
               <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3 py-2">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-black shrink-0">${escapeHtml(r.rate_num)}%</span>
-                    <span class="text-xs font-bold text-slate-700 line-through truncate">${escapeHtml(r.card_name)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-black shrink-0">${escapeHtml(item.rateLabel)}</span>
+                    <span class="text-xs font-bold text-slate-700 line-through truncate">${escapeHtml(item.title)}</span>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                    <span class="text-[10px] text-slate-400">${escapeHtml(r.bank)}</span>
+                    <span class="text-[10px] text-slate-400">${escapeHtml(item.bank)}</span>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${rec && rec.resetDate ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-slate-100 text-slate-600 border border-slate-200"}">${escapeHtml(resetText + resetSub)}</span>
                   </div>
                 </div>
-                <button type="button" data-unmark-maxed="${escapeHtml(r.id)}" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
+                <button type="button" data-unmark-maxed="${escapeHtml(item.capGroupId)}" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
                   ↩️ 立即還原
                 </button>
               </div>
@@ -15593,13 +16169,20 @@
           }));
         }
 
-        picks = picks.map(x => {
-          const stacked = applyAutoStacking([x.rule], allDbRulesForStack, state.easyOnly, state.amount)[0];
-          return { ...x, rule: stacked, bestPath: stacked.is_stacked ? stacked.best_path : x.bestPath };
+        const activePicks = [];
+        const maxedAiRules = [];
+        const degradedAiRules = [];
+        picks.forEach(x => {
+          const ev = evaluateRuleWithMaxedCaps(x.rule);
+          if (ev.status === "maxed") {
+            maxedAiRules.push(x.rule);
+            return;
+          }
+          const stacked = applyAutoStacking([ev.rule], allDbRulesForStack, state.easyOnly, state.amount)[0];
+          if (ev.status === "degraded") degradedAiRules.push(stacked);
+          activePicks.push({ ...x, rule: stacked, bestPath: stacked.is_stacked ? stacked.best_path : x.bestPath });
         });
-        picks.sort((a, b) => b.rule.rate_num - a.rule.rate_num || (b.rule.is_secret ? 1 : 0) - (a.rule.is_secret ? 1 : 0));
-        const activePicks = picks.filter(x => !isRuleMaxedOut(x.rule));
-        const maxedAiRules = picks.filter(x => isRuleMaxedOut(x.rule)).map(x => x.rule);
+        activePicks.sort((a, b) => b.rule.rate_num - a.rule.rate_num || (b.rule.is_secret ? 1 : 0) - (a.rule.is_secret ? 1 : 0));
         const shownPicks = activePicks.slice(0, state.visibleCount);
 
         if (state.aiResult.isExcluded) renderExcludedBanner(state.aiResult.excludedLabel, state.aiResult.intermediaryChannels, activePicks.length);
@@ -15610,7 +16193,7 @@
 
         resultSummary.textContent = "AI 嚴選 " + shownPicks.length + " / 共 " + activePicks.length + " 筆";
         if (shownPicks.length === 0) {
-          resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-rose-200 p-6 text-center text-xs sm:text-sm text-rose-800 font-semibold">${maxedAiRules.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方立即還原。" : (state.aiResult.isExcluded ? "此項目直刷多為 0%，請參考上方可行繞道方式或補登私藏神技。" : "目前篩選條件下無符合卡片，請關閉「免登錄／免切換」重試。")}</div>` + renderMaxedOutDrawer(maxedAiRules);
+          resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-rose-200 p-6 text-center text-xs sm:text-sm text-rose-800 font-semibold">${maxedAiRules.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方立即還原。" : (state.aiResult.isExcluded ? "此項目直刷多為 0%，請參考上方可行繞道方式或補登私藏神技。" : "目前篩選條件下無符合卡片，請關閉「免登錄／免切換」重試。")}</div>` + renderMaxedOutDrawer(maxedAiRules, degradedAiRules);
           return;
         }
         resultsContainer.innerHTML = shownPicks.map((x, i) => renderCardItem(x.rule, i, {
@@ -15622,7 +16205,7 @@
           ncccWarning: (state.aiResult.isSmallPaymentRisk && !x.rule.small_payment_ok && !x.rule.is_secret)
             ? "⚠️ 小額支付高風險店家：請勿刷實體卡或 Google Pay／Samsung Pay，務必改用行動支付繞道"
             : ""
-        })).join("") + renderPaginationControls(activePicks.length, shownPicks.length) + renderMaxedOutDrawer(maxedAiRules);
+        })).join("") + renderPaginationControls(activePicks.length, shownPicks.length) + renderMaxedOutDrawer(maxedAiRules, degradedAiRules);
         return;
       }
 
@@ -15644,10 +16227,22 @@
         paymentProfile: analysis.paymentProfile || null,
         isOverseas: analysis.mode === "broad" ? Boolean(BROAD_CATEGORY_MAP[state.query.trim()] && BROAD_CATEGORY_MAP[state.query.trim()].isOverseas) : isOverseasQuery(state.query.trim().toLowerCase())
       });
-      const stackedMatched = applyAutoStacking(safeMatched, getMergedDatabaseRules(), state.easyOnly, state.amount);
-      const sorted = sortRules(stackedMatched);
-      const activeSorted = sorted.filter(r => !isRuleMaxedOut(r));
-      const maxedSorted = sorted.filter(r => isRuleMaxedOut(r));
+      const activePreStack = [];
+      const maxedPreStack = [];
+      const degradedRules = [];
+      safeMatched.forEach(r => {
+        const ev = evaluateRuleWithMaxedCaps(r);
+        if (ev.status === "maxed") {
+          maxedPreStack.push(r);
+        } else {
+          if (ev.status === "degraded") degradedRules.push(ev.rule);
+          activePreStack.push(ev.rule);
+        }
+      });
+      const stackedMatched = applyAutoStacking(activePreStack, getMergedDatabaseRules(), state.easyOnly, state.amount);
+      const activeSorted = sortRules(stackedMatched);
+      const maxedSorted = sortRules(maxedPreStack);
+      state.lastRenderedRules = activeSorted;
       const shown = activeSorted.slice(0, state.visibleCount);
 
       unknownStoreBanner.classList.toggle("hidden", !isUnknown || isExcludedMode);
@@ -15671,7 +16266,7 @@
         : (state.visibleCount <= 5 ? "全庫 Top " + shown.length + " / " + activeSorted.length + " 筆" : "全庫顯示 " + shown.length + " / " + activeSorted.length + " 筆");
 
       if (shown.length === 0) {
-        resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs sm:text-sm text-slate-600">${maxedSorted.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方區塊立即還原。" : (isExcludedMode ? "此項目直刷多為 0%，請參考上方可行繞道方式或點「➕ 新增神技」。" : "無符合卡片，請試著關閉「免登錄／免切換」或更換關鍵字。")}</div>` + renderMaxedOutDrawer(maxedSorted);
+        resultsContainer.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs sm:text-sm text-slate-600">${maxedSorted.length > 0 ? "目前符合卡片均已標記已額滿，可展開下方區塊立即還原。" : (isExcludedMode ? "此項目直刷多為 0%，請參考上方可行繞道方式或點「➕ 新增神技」。" : "無符合卡片，請試著關閉「免登錄／免切換」或更換關鍵字。")}</div>` + renderMaxedOutDrawer(maxedSorted, degradedRules);
         return;
       }
 
@@ -15681,7 +16276,7 @@
         isSecret: Boolean(r.is_secret),
         isNcccMode,
         ncccWarning: r.nccc_warning || ""
-      })).join("") + renderPaginationControls(activeSorted.length, shown.length) + renderMaxedOutDrawer(maxedSorted);
+      })).join("") + renderPaginationControls(activeSorted.length, shown.length) + renderMaxedOutDrawer(maxedSorted, degradedRules);
     }
 
     async function runAiSearch() {
@@ -16455,11 +17050,104 @@
       maxedBillingPreview.textContent = "👉 " + bank + " 每月 " + day + " 號結帳 → 將於 " + formatResetDateShort(resetIso) + " 自動復活";
     }
 
+    const maxedCapGroupBox = document.getElementById("maxedCapGroupBox");
+    const maxedCapGroupTitle = document.getElementById("maxedCapGroupTitle");
+    const maxedCapGroupOptions = document.getElementById("maxedCapGroupOptions");
+
+    function buildCapTargetsForRule(rule) {
+      const targets = [];
+      if (rule && rule.is_stacked && rule.stack_platform && rule.stack_funding) {
+        targets.push({
+          ids: [rule.stack_funding.cap_group_id || rule.stack_funding.id],
+          label: "底層：" + rule.stack_funding.label + " " + rule.stack_funding.rate_num + "%",
+          bank: rule.stack_funding.bank || rule.bank
+        });
+        targets.push({
+          ids: [rule.stack_platform.cap_group_id || rule.stack_platform.id],
+          label: "平台：" + rule.stack_platform.label + " " + rule.stack_platform.rate_num + "%",
+          bank: rule.bank
+        });
+        targets.push({
+          ids: [rule.stack_funding.cap_group_id || rule.stack_funding.id, rule.stack_platform.cap_group_id || rule.stack_platform.id],
+          label: "兩層皆已額滿",
+          bank: rule.bank
+        });
+        return targets;
+      }
+      if (rule && Array.isArray(rule.components) && rule.components.length > 0) {
+        const activeComps = rule.components.filter(c => !isCapGroupMaxed(c.cap_group_id));
+        activeComps.forEach(c => {
+          targets.push({
+            ids: [c.cap_group_id],
+            label: c.label,
+            bank: rule.bank
+          });
+        });
+        if (activeComps.length > 1) {
+          targets.push({
+            ids: activeComps.map(c => c.cap_group_id),
+            label: "全部項目皆額滿",
+            bank: rule.bank
+          });
+        }
+        return targets;
+      }
+      const groups = getRuleCapGroups(rule);
+      const cid = groups[0] || (rule && rule.id) || "";
+      return [{ ids: [cid], label: getCapGroupDisplayName(cid, rule && rule.card_name), bank: rule && rule.bank }];
+    }
+
+    function renderMaxedCapGroupSelector() {
+      if (!maxedCapGroupBox || !maxedCapGroupTitle || !maxedCapGroupOptions) return;
+      const targets = state.pendingMaxedTargets || [];
+      const activeIdx = state.pendingMaxedTargetIdx || 0;
+      if (targets.length > 1) {
+        maxedCapGroupBox.classList.remove("hidden");
+        maxedCapGroupTitle.textContent = "🔗 選擇要標記額滿的額度池（只扣該池、其餘自動重算／遞補）：";
+        maxedCapGroupOptions.innerHTML = targets.map((t, idx) => `
+          <button type="button" data-select-cap-target="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${idx === activeIdx ? "bg-amber-500 text-slate-950 border-amber-600" : "bg-white text-amber-900 border-amber-300 hover:bg-amber-100"}">${escapeHtml(t.label)}</button>
+        `).join("");
+      } else if (targets.length === 1) {
+        const cid = targets[0].ids[0];
+        const linkedCount = CARD_DB.cards_rules.filter(r => getRuleCapGroups(r).includes(cid)).length;
+        if (linkedCount > 1) {
+          maxedCapGroupBox.classList.remove("hidden");
+          maxedCapGroupTitle.textContent = "🔗 共用額度池連動：" + getCapGroupDisplayName(cid, "") + "（同步連動 " + linkedCount + " 筆規則）";
+          maxedCapGroupOptions.innerHTML = "";
+        } else {
+          maxedCapGroupBox.classList.add("hidden");
+        }
+      } else {
+        maxedCapGroupBox.classList.add("hidden");
+      }
+    }
+
+    if (maxedCapGroupOptions) {
+      maxedCapGroupOptions.addEventListener("click", e => {
+        const btn = e.target.closest("[data-select-cap-target]");
+        if (!btn) return;
+        state.pendingMaxedTargetIdx = Number(btn.dataset.selectCapTarget) || 0;
+        renderMaxedCapGroupSelector();
+        updateMaxedBillingPreview();
+      });
+    }
+
+    function getSelectedPendingCapIds() {
+      const targets = state.pendingMaxedTargets || [];
+      const idx = state.pendingMaxedTargetIdx || 0;
+      const picked = targets[idx] || targets[0];
+      return picked ? picked.ids : [];
+    }
+
     function openMaxedModal(ruleId) {
       const sid = String(ruleId || "").trim();
+      const rendered = Array.isArray(state.lastRenderedRules) ? state.lastRenderedRules.find(r => String(r.id) === sid) : null;
       const allRules = [...getMergedDatabaseRules(true), ...state.secretTricks.map(trickToRule)];
-      const rule = allRules.find(r => String(r.id) === sid) || { id: sid, bank: "一般銀行", card_name: sid };
+      const rule = rendered || allRules.find(r => String(r.id) === sid) || { id: sid, bank: "一般銀行", card_name: sid };
       state.pendingMaxedRule = rule;
+      state.pendingMaxedTargets = buildCapTargetsForRule(rule);
+      state.pendingMaxedTargetIdx = 0;
+
       const todayIso = getTodayTaipeiIso();
       const nextMonthIso = computeNextMonthFirstIso(todayIso);
       const nextMonIso = computeNextMondayIso(todayIso);
@@ -16468,11 +17156,12 @@
       if (maxedOptNextMonthSub) maxedOptNextMonthSub.textContent = formatResetDateShort(nextMonthIso) + " 復活";
       if (maxedOptNextMondaySub) maxedOptNextMondaySub.textContent = formatResetDateShort(nextMonIso) + " 復活";
 
-      const bankKey = String(rule.bank || "").trim();
+      const bankKey = String((state.pendingMaxedTargets[0] && state.pendingMaxedTargets[0].bank) || rule.bank || "").trim();
       const savedDay = bankKey && state.bankBillingDays[bankKey] ? Number(state.bankBillingDays[bankKey]) : 0;
       if (maxedBillingBankLabel) maxedBillingBankLabel.textContent = (bankKey ? bankKey.slice(0, 8) : "銀行") + "結帳日";
       if (maxedBillingSavedBadge) maxedBillingSavedBadge.classList.toggle("hidden", !savedDay);
       if (maxedBillingDayInput) maxedBillingDayInput.value = String(savedDay || 15);
+      renderMaxedCapGroupSelector();
       updateMaxedBillingPreview();
 
       if (maxedCustomDateInput) {
@@ -16484,6 +17173,8 @@
 
     function closeMaxedModal() {
       state.pendingMaxedRule = null;
+      state.pendingMaxedTargets = [];
+      state.pendingMaxedTargetIdx = 0;
       if (maxedModal) maxedModal.classList.add("hidden");
     }
 
@@ -16498,14 +17189,20 @@
       });
     }
 
+    function commitPendingMaxedSelection(resetDate, label) {
+      if (!state.pendingMaxedRule) return;
+      const rule = state.pendingMaxedRule;
+      const capIds = getSelectedPendingCapIds();
+      const nameMap = {};
+      capIds.forEach(cid => { nameMap[cid] = getCapGroupDisplayName(cid, rule.card_name); });
+      closeMaxedModal();
+      markCapGroupsMaxedOutWithReset(capIds, resetDate, label, nameMap);
+    }
+
     const maxedOptNextMonthBtn = document.getElementById("maxedOptNextMonthBtn");
     if (maxedOptNextMonthBtn) {
       maxedOptNextMonthBtn.addEventListener("click", () => {
-        if (!state.pendingMaxedRule) return;
-        const resetIso = computeNextMonthFirstIso(getTodayTaipeiIso());
-        const rid = state.pendingMaxedRule.id;
-        closeMaxedModal();
-        markRuleMaxedOutWithReset(rid, resetIso, "下月 1 號");
+        commitPendingMaxedSelection(computeNextMonthFirstIso(getTodayTaipeiIso()), "下月 1 號");
       });
     }
 
@@ -16513,47 +17210,36 @@
     if (maxedOptBillingBtn) {
       maxedOptBillingBtn.addEventListener("click", () => {
         if (!state.pendingMaxedRule) return;
-        const rule = state.pendingMaxedRule;
-        const day = saveBankBillingDay(rule.bank, maxedBillingDayInput ? maxedBillingDayInput.value : 15);
-        const resetIso = computeBillingCycleResetIso(getTodayTaipeiIso(), day);
-        const rid = rule.id;
-        closeMaxedModal();
-        markRuleMaxedOutWithReset(rid, resetIso, "每月 " + day + " 號結帳");
+        const targets = state.pendingMaxedTargets || [];
+        const picked = targets[state.pendingMaxedTargetIdx || 0] || targets[0];
+        const bankKey = (picked && picked.bank) || state.pendingMaxedRule.bank;
+        const day = saveBankBillingDay(bankKey, maxedBillingDayInput ? maxedBillingDayInput.value : 15);
+        commitPendingMaxedSelection(computeBillingCycleResetIso(getTodayTaipeiIso(), day), "每月 " + day + " 號結帳");
       });
     }
 
     const maxedOptNextMondayBtn = document.getElementById("maxedOptNextMondayBtn");
     if (maxedOptNextMondayBtn) {
       maxedOptNextMondayBtn.addEventListener("click", () => {
-        if (!state.pendingMaxedRule) return;
-        const resetIso = computeNextMondayIso(getTodayTaipeiIso());
-        const rid = state.pendingMaxedRule.id;
-        closeMaxedModal();
-        markRuleMaxedOutWithReset(rid, resetIso, "下週一");
+        commitPendingMaxedSelection(computeNextMondayIso(getTodayTaipeiIso()), "下週一");
       });
     }
 
     const maxedOptManualBtn = document.getElementById("maxedOptManualBtn");
     if (maxedOptManualBtn) {
       maxedOptManualBtn.addEventListener("click", () => {
-        if (!state.pendingMaxedRule) return;
-        const rid = state.pendingMaxedRule.id;
-        closeMaxedModal();
-        markRuleMaxedOutWithReset(rid, null, "手動解除");
+        commitPendingMaxedSelection(null, "手動解除");
       });
     }
 
     const maxedOptCustomDateBtn = document.getElementById("maxedOptCustomDateBtn");
     if (maxedOptCustomDateBtn) {
       maxedOptCustomDateBtn.addEventListener("click", () => {
-        if (!state.pendingMaxedRule) return;
         const rawDate = maxedCustomDateInput ? String(maxedCustomDateInput.value || "").trim() : "";
-        const rid = state.pendingMaxedRule.id;
-        closeMaxedModal();
         if (rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
-          markRuleMaxedOutWithReset(rid, rawDate, "自訂日期");
+          commitPendingMaxedSelection(rawDate, "自訂日期");
         } else {
-          markRuleMaxedOutWithReset(rid, null, "手動解除");
+          commitPendingMaxedSelection(null, "手動解除");
         }
       });
     }
@@ -16769,7 +17455,7 @@
       }
       const unmarkBtn = e.target.closest("[data-unmark-maxed]");
       if (unmarkBtn) {
-        unmarkRuleMaxedOut(unmarkBtn.dataset.unmarkMaxed);
+        unmarkCapGroupMaxedOut(unmarkBtn.dataset.unmarkMaxed);
         return;
       }
       if (e.target.closest("[data-show-more]")) {
