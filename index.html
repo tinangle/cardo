@@ -51,7 +51,7 @@
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 truncate">
             <span>💳</span>
             <span>51張卡 + 全支付生態</span>
-            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-24-v2</span>
+            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-25-v1</span>
           </h1>
         </div>
         <button
@@ -511,12 +511,12 @@
   </div>
 
   <script>
-    const DATA_VERSION = "2026-12-24-v2";
+    const DATA_VERSION = "2026-12-25-v1";
 
     const CARD_DB = {
-      "data_version": "2026-12-24-v2",
+      "data_version": "2026-12-25-v1",
       "updated_at": "2026-12",
-      "built_at": "2026-12-24T12:18:00+08:00",
+      "built_at": "2026-12-25T18:48:00+08:00",
       "cards_rules": [
         {
           "id": "ep01_base",
@@ -1512,8 +1512,8 @@
             "google_pay",
             "samsung_pay"
           ],
-          "updated_at": "2026-12-11T22:55:00+08:00",
-          "channel_type": "offline_only",
+          "updated_at": "2026-12-25T18:48:00+08:00",
+          "channel_type": "both",
           "valid_days": null,
           "valid_time_range": null,
           "valid_month_days": null,
@@ -2014,8 +2014,8 @@
           ],
           "fx_fee_note": "未扣 1.5% 海外手續費",
           "fx_fee_exempt": false,
-          "updated_at": "2026-12-11T23:08:00+08:00",
-          "channel_type": "offline_only",
+          "updated_at": "2026-12-25T18:48:00+08:00",
+          "channel_type": "both",
           "valid_days": null,
           "valid_time_range": null,
           "valid_month_days": null,
@@ -3312,7 +3312,7 @@
         {
           "id": "c23",
           "bank": "永豐銀行",
-          "card_name": "永豐大戶卡（DAWHO・國內全通路／悠遊卡 5%）",
+          "card_name": "永豐大戶卡（DAWHO 國內全通路：大戶 3.5%／Plus 5%）",
           "card_type": "信用卡",
           "category": "國內一般",
           "only_specific": false,
@@ -3326,8 +3326,6 @@
             "百貨",
             "網購",
             "海外",
-            "悠遊卡",
-            "自動加值",
             "好市多加油",
             "電影院",
             "影城",
@@ -3346,7 +3344,12 @@
             "大都會",
             "55178",
             "叫車",
-            "計程車"
+            "計程車",
+            "電商",
+            "全通路",
+            "餐飲",
+            "購物",
+            "線上"
           ],
           "rate_num": 5,
           "rate_text": "大戶 Plus 國內全通路／悠遊卡自動加值 5% 現金（大戶等級 3.5%／悠遊卡 3%）",
@@ -3356,7 +3359,7 @@
             "需帳戶自動扣繳",
             "需數位帳戶任務"
           ],
-          "eligible_scope": "國內不限通路一般消費（含 LINE GO、台灣大車隊、yoxi、Uber、大都會 55178、全台電影院、高鐵／台鐵直刷與悠遊卡自動加值），免切換權益（須 DAWHO 自扣＋大戶 3.5%／大戶 Plus 5% 等級）。",
+          "eligible_scope": "國內不限通路一般消費（含網購電商、餐飲、購物、LINE GO、台灣大車隊、yoxi、Uber、大都會 55178、全台電影院、高鐵／台鐵直刷），免切換權益（須 DAWHO 自扣＋大戶 3.5%／大戶 Plus 5% 等級）。",
           "excluded_note": "排除超商、全聯/大全聯、分期與保費加碼；平均財富不含股票庫存（大戶可單筆換匯5千保級）。",
           "end_date": "2026/12/31",
           "source_url": "https://dawho.tw/hot/2026h2offer/",
@@ -3383,7 +3386,7 @@
           ],
           "fx_fee_note": "Uber 叫車／Uber One 若境外請款收 1.5% 手續費（大戶 Plus 5% 淨賺約 3.5%）",
           "fx_fee_exempt": false,
-          "updated_at": "2026-12-11T22:55:00+08:00",
+          "updated_at": "2026-12-25T18:48:00+08:00",
           "channel_type": "both",
           "valid_days": null,
           "valid_time_range": null,
@@ -3452,7 +3455,7 @@
           ],
           "fx_fee_note": "未扣 1.5% 海外手續費",
           "fx_fee_exempt": false,
-          "updated_at": "2026-12-11T22:55:00+08:00",
+          "updated_at": "2026-12-25T18:48:00+08:00",
           "channel_type": "both",
           "valid_days": null,
           "valid_time_range": null,
@@ -6935,7 +6938,7 @@
           "bank": "LINE Bank",
           "card_name": "LINE Bank 快點簽帳卡（週五–日 TGIF 實體餐飲百貨 3.67%）",
           "card_type": "簽帳金融卡",
-          "category": "網購",
+          "category": "實體餐廳",
           "only_specific": false,
           "keywords": [
             "網購",
@@ -13912,8 +13915,8 @@
       "實體餐廳": { categories: ["實體餐廳"], label: "泛用實體餐廳" },
       "餐飲": { categories: ["實體餐廳"], label: "泛用實體餐廳" },
       "吃飯": { categories: ["實體餐廳"], label: "泛用實體餐廳" },
-      "網購": { categories: ["網購"], label: "泛用網路購物" },
-      "電商": { categories: ["網購"], label: "泛用網路購物" },
+      "網購": { categories: ["網購", "國內一般"], label: "泛用網路購物", isOnline: true },
+      "電商": { categories: ["網購", "國內一般"], label: "泛用網路購物", isOnline: true },
       "百貨": { categories: ["量販百貨"], label: "泛用百貨消費" },
       "量販": { categories: ["量販百貨"], label: "泛用量販超市" },
       "量販百貨": { categories: ["量販百貨"], label: "泛用量販百貨" },
@@ -15783,16 +15786,19 @@
         const bCfg = BROAD_CATEGORY_MAP[q];
         const matched = activeRules.filter(r => {
           if (isMerchantOnly(r)) return false;
+          if (bCfg.isOnline && (isOfflineOnlyOrEasycardAutoload(r) || r.region_scope === "overseas")) return false;
           if (bCfg.categories.includes(r.category)) return true;
           if (bCfg.isOverseas && r.fx_fee_note && !isMerchantOnly(r)) return true;
           return false;
         });
         return {
           mode: "broad",
-          detectedTags: [bCfg.label, "已隔離單一平台限定卡"],
+          detectedTags: [bCfg.label, bCfg.isOnline ? "含全通路萬用卡｜已排除實體限定" : "已隔離單一平台限定卡"],
           matchedRules: matched,
           excludedInfo: { isExcluded: false, key: "", label: "", intermediaries: [], exclKeywords: [] },
-          rollupNote: bCfg.isOverseas ? "泛用海外已隔離單一平台限定卡，並標註 1.5% 海外手續費差異。" : ""
+          rollupNote: bCfg.isOverseas
+            ? "泛用海外已隔離單一平台限定卡，並標註 1.5% 海外手續費差異。"
+            : (bCfg.isOnline ? "已同步納入【一般網購卡】與【全通路萬用卡（如永豐大戶 3.5%/5%）】，並 100% 排除實體限定與悠遊卡自動加值。" : "")
         };
       }
 
