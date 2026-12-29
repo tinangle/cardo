@@ -51,7 +51,7 @@
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 truncate">
             <span>💳</span>
             <span>51張卡 + 全支付生態</span>
-            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-25-v3</span>
+            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-29-v1</span>
           </h1>
         </div>
         <button
@@ -517,12 +517,12 @@
   </div>
 
   <script>
-    const DATA_VERSION = "2026-12-25-v3";
+    const DATA_VERSION = "2026-12-29-v1";
 
     const CARD_DB = {
-  "data_version": "2026-12-25-v3",
+  "data_version": "2026-12-29-v1",
   "updated_at": "2026-12",
-  "built_at": "2026-12-25T22:10:00+08:00",
+  "built_at": "2026-12-29T20:05:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -1745,7 +1745,13 @@
         "iPASS MONEY",
         "icash Pay",
         "玉山Wallet",
-        "TWQR"
+        "TWQR",
+        "美廉社",
+        "秀泰影城",
+        "秀泰",
+        "好樂迪",
+        "台灣Pay",
+        "台灣 Pay"
       ],
       "rate_num": 4.5,
       "rate_text": "UP選 4.5%／任意選 3.5%／簡單選 3% 玉山 e point",
@@ -1755,14 +1761,14 @@
         "需帳戶自動扣繳",
         "限指定支付"
       ],
-      "eligible_scope": "9大行動支付（LINE Pay、街口、全支付、悠遊付、全盈+PAY、iPASS、icash、玉山Wallet、支付寶）一般消費。",
-      "excluded_note": "須帳單e化+玉山台幣自扣拿基本1%；UP選未達「上月刷3萬且資產30萬」將扣149點；排除超商、全聯與繳費。",
-      "end_date": "2026/12/31",
+      "eligible_scope": "2026/12/31 前適用 9 大行動支付（含街口）；2027/1/1–2027/6/30 續期維持 1% 無上限＋百大特店最高加碼 3.5%（新增美廉社／秀泰影城／好樂迪），持續涵蓋 LINE Pay、全支付、悠遊付、全盈+PAY、iPASS MONEY、icash Pay、玉山 Wallet。",
+      "excluded_note": "⚠️ 2027/1/1–2027/6/30 異動重點：街口支付／屈臣氏退出百大特店（街口改綁 UBear 3%）、UP 選調漲至 199 點（原 149 點）、新增美廉社／秀泰／好樂迪；須帳單 e 化＋玉山台幣自扣，排除超商、全聯、全電商與繳費。",
+      "end_date": "2027-06-30",
       "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": true,
-      "best_path": "LINE Pay／街口支付／悠遊付／全支付 → 綁定玉山 Unicard 卡（3%–4.5%）",
+      "best_path": "LINE Pay／悠遊付／全支付／全盈+PAY／icash Pay／玉山 Wallet → 綁定玉山 Unicard 卡（3%–4.5%）；2027/1/1 起街口退出改綁 UBear 3%",
       "path_type": "bypass",
       "min_spend": "無低消（UP選須達門檻或扣點）",
       "min_spend_per_tx_num": 0,
@@ -1813,7 +1819,8 @@
       "cap_group_id": "esun_unicard_bonus",
       "excluded_merchants": [
         "全電商"
-      ]
+      ],
+      "updated_at": "2026-12-29T20:05:00+08:00"
     },
     {
       "id": "c08",
@@ -7835,7 +7842,7 @@
         "限指定支付"
       ],
       "eligible_scope": "全盈+PAY 綁卡於全家便利商店、PChome、屈臣氏等合作通路一般商品消費（免低消，須登錄＋電子帳單＋永豐／京城自扣）。",
-      "excluded_note": "⚠️ 全家繳費稅等代收代付、水電費一律排除不計回饋。",
+      "excluded_note": "⚠️ 全家繳費稅等代收代付、水電費一律排除不計回饋。 💡 若用於 TWQR 掃碼，須店家 TWQR 有開通信用卡收單。",
       "end_date": "2026/12/31",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "merchant_only",
@@ -7870,7 +7877,8 @@
       ],
       "wallet_id": "全盈+PAY",
       "min_spend_amount": 0,
-      "cap_group_id": "sinopac_mitsui_7"
+      "cap_group_id": "sinopac_mitsui_7",
+      "updated_at": "2026-12-29T20:05:00+08:00"
     },
     {
       "id": "c72",
@@ -8106,14 +8114,13 @@
     {
       "id": "c75",
       "bank": "元大銀行",
-      "card_name": "元大台灣吧鑽金卡／分享黑啤卡（悠遊付・全盈+PAY・全支付 5%）",
+      "card_name": "元大台灣吧鑽金卡／分享黑啤卡（悠遊付・全盈+PAY 5%）",
       "card_type": "信用卡",
       "category": "行動支付",
       "only_specific": true,
       "keywords": [
         "悠遊付",
         "全盈+PAY",
-        "全支付",
         "Google Pay",
         "Samsung Pay",
         "行動支付",
@@ -8121,20 +8128,20 @@
         "7-11"
       ],
       "rate_num": 5,
-      "rate_text": "悠遊付／全盈+PAY 滿 168 享 5% 刷卡金；全支付非全聯週週 5% 全點（首綁 Google Pay／Samsung Pay 登錄 20%）",
+      "rate_text": "悠遊付／全盈+PAY 滿 $168 享 5% 刷卡金（首綁 Google Pay／Samsung Pay 登錄 20%）",
       "monthly_cap_spend": "每月最高刷 $2,000（上限 $100）",
       "condition_tags": [
         "無腦刷",
         "限指定支付"
       ],
-      "eligible_scope": "綁悠遊付或全盈+PAY 單筆滿 168 元享 5% 免登錄（至 12/31）；綁全支付境內非全聯享 5% 全點（至 2027/1/3）；首綁 Google Pay／Samsung Pay 登錄享 20% 上限 200 元。",
+      "eligible_scope": "綁悠遊付或全盈+PAY 單筆滿 168 元享 5% 免登錄（至 12/31）；首綁 Google Pay／Samsung Pay 登錄享 20% 上限 200 元。（全支付非全聯週週 5% 請見獨立規則）",
       "excluded_note": "全盈+PAY 5% 排除全家超商；全支付排除全聯／大全聯且不給原卡基本紅利；各活動均有總額上限。",
-      "end_date": "2027/01/03",
+      "end_date": "2026/12/31",
       "source_url": "https://www.yuantabank.com.tw/bankUrl/BJrAJz",
       "scope_type": "merchant_only",
       "small_payment_ok": true,
       "small_payment_bypass": true,
-      "best_path": "悠遊付／全盈+PAY／全支付 → 綁定元大台灣吧鑽金／分享黑啤卡（5%）",
+      "best_path": "悠遊付／全盈+PAY → 綁定元大台灣吧鑽金／分享黑啤卡（5%）",
       "path_type": "bypass",
       "min_spend": "單筆滿 $168（悠遊付／全盈）",
       "min_spend_per_tx_num": 168,
@@ -8146,16 +8153,14 @@
       "stack_wallet": "悠遊付",
       "stack_wallets": [
         "悠遊付",
-        "全盈+PAY",
-        "全支付"
+        "全盈+PAY"
       ],
       "short_label": "元大鑽金卡",
       "region_scope": "domestic",
       "is_high_barrier": false,
       "accepted_by_payment": [
         "easywallet",
-        "pluspay",
-        "pxpay_plus"
+        "pluspay"
       ],
       "channel_type": "both",
       "valid_days": null,
@@ -8164,15 +8169,15 @@
       "requires_merchant_support": false,
       "supported_wallets": [
         "悠遊付",
-        "全盈+PAY",
-        "全支付"
+        "全盈+PAY"
       ],
       "wallet_id": "悠遊付",
       "min_spend_amount": 168,
       "cap_group_id": "c75",
       "excluded_merchants": [
         "全電商"
-      ]
+      ],
+      "updated_at": "2026-12-29T20:05:00+08:00"
     },
     {
       "id": "c76",
@@ -13244,61 +13249,6 @@
       "updated_at": "2026-12-24T12:18:00+08:00"
     },
     {
-      "id": "daily_1798124089263_0",
-      "bank": "玉山銀行",
-      "card_name": "Unicard（2027上半年續期）",
-      "card_type": "信用卡",
-      "category": "指定精選特店",
-      "only_specific": true,
-      "scope_type": "merchant_only",
-      "is_limited_promo": true,
-      "small_payment_ok": false,
-      "small_payment_bypass": false,
-      "trust_level": "✅ 官方明列",
-      "best_path": "2027/1/1–2027/6/30維持1%無上限+百大特店最高加碼3.5%，百大特店零退出；訂閱UP選前須確認2027最新點數門檻",
-      "path_type": "direct",
-      "keywords": [
-        "玉山Unicard",
-        "百大特店",
-        "美廉社",
-        "秀泰影城",
-        "好樂迪",
-        "LINE Pay",
-        "街口支付",
-        "全支付",
-        "悠遊付"
-      ],
-      "rate_num": 4.5,
-      "rate_text": "簡單選3%／任意選3.5%／UP選最高4.5%（玉山e point）",
-      "min_spend": "無低消",
-      "min_spend_per_tx_num": 0,
-      "per_tx_cap_spend": "無單筆上限",
-      "per_tx_cap_num": 0,
-      "monthly_cap_spend": "依方案上限（簡單選／任意選／UP選）",
-      "monthly_cap_num": 0,
-      "condition_tags": [
-        "2027續期",
-        "百大特店",
-        "需選方案"
-      ],
-      "eligible_scope": "2027/1/1–2027/6/30維持1%無上限+百大特店最高加碼3.5%，百大特店零退出；訂閱UP選前須確認2027最新點數門檻",
-      "excluded_note": "排除全電商；訂閱UP選前請先確認2027最新點數門檻與百大特店名單。",
-      "excluded_merchants": [
-        "全電商"
-      ],
-      "end_date": "2027-06-30",
-      "source_url": "https://www.cardu.com.tw/news/detail.php?67421",
-      "channel_type": "both",
-      "region_scope": "domestic",
-      "supported_wallets": [
-        "LINE Pay",
-        "街口支付",
-        "全支付",
-        "悠遊付"
-      ],
-      "updated_at": "2026-12-25T20:56:00+08:00"
-    },
-    {
       "id": "daily_1798124089267_1",
       "bank": "台新銀行",
       "card_name": "Richart卡（2027綁LINE Pay縮水異動）",
@@ -13403,7 +13353,9 @@
         "非全聯",
         "行動支付",
         "一般消費",
-        "週週5%"
+        "週週5%",
+        "TWQR",
+        "台灣Pay"
       ],
       "rate_num": 5,
       "rate_text": "全支付非全聯週週 5% 全點",
@@ -13429,14 +13381,15 @@
       "channel_type": "both",
       "region_scope": "domestic",
       "supported_wallets": [
-        "全支付"
+        "全支付",
+        "TWQR"
       ],
       "accepted_by_payment": [
         "pxpay_plus"
       ],
       "wallet_id": "全支付",
       "cap_group_id": "yuanta_pxpayplus_outside_weekly_5pct",
-      "updated_at": "2026-12-25T20:56:00+08:00"
+      "updated_at": "2026-12-29T20:05:00+08:00"
     },
     {
       "id": "easywallet_xmas_2026_wallet_account_2pct",
@@ -13489,6 +13442,201 @@
       "wallet_id": "悠遊付",
       "cap_group_id": "easywallet_xmas_2026_2pct",
       "updated_at": "2026-12-25T20:56:00+08:00"
+    },
+    {
+      "id": "nextbank_pay_100_10n",
+      "bank": "將來銀行",
+      "card_name": "將來銀行｜將來支付滿百送 10 N點（最高 10%・限全聯／四大超商）",
+      "card_type": "電子支付",
+      "category": "超商",
+      "only_specific": true,
+      "scope_type": "merchant_only",
+      "is_limited_promo": true,
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "全聯福利中心（不含大全聯）或四大超商實體門市 → 使用將來支付單筆剛好刷 $100 拿 10 N點（須 App 登錄）",
+      "path_type": "wallet",
+      "keywords": [
+        "將來支付",
+        "將來銀行",
+        "全聯",
+        "7-11",
+        "7-ELEVEN",
+        "全家",
+        "萊爾富",
+        "OK超商",
+        "四大超商",
+        "超商",
+        "N點"
+      ],
+      "rate_num": 10,
+      "rate_text": "單筆滿 $100 送 10 N點（剛好刷 $100 達 10%，每人每月上限 30 N點／最多 3 筆）",
+      "min_spend": "單筆滿 $100（須 App 登錄）",
+      "min_spend_amount": 100,
+      "min_spend_per_tx_num": 100,
+      "per_tx_cap_spend": "單筆剛好刷 $100 達 10%",
+      "per_tx_cap_num": 100,
+      "monthly_cap_spend": "每月上限 30 N點（最多 3 筆，全行月限量 9 萬點）",
+      "monthly_cap_num": 300,
+      "condition_tags": [
+        "需登錄",
+        "限指定支付",
+        "限實體門市"
+      ],
+      "eligible_scope": "適用通路僅限「全台全聯福利中心（不含大全聯）」及「四大超商（7-11、全家、萊爾富、OK）」實體門市；單筆滿 $100 贈 10 N點（剛好刷 $100 達 10%），每人每月上限 30 N點（最多 3 筆），須 App 登錄。",
+      "excluded_note": "不含大全聯、全電商及一般 TWQR／夜市／小店；全行月限量 9 萬點，額滿為止。備註：首次綁定另享首綁加碼 10 N點。",
+      "excluded_merchants": [
+        "全電商",
+        "大全聯",
+        "twqr"
+      ],
+      "end_date": "2026-12-31",
+      "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1177",
+      "channel_type": "offline_only",
+      "region_scope": "domestic",
+      "requires_merchant_support": true,
+      "supported_wallets": [
+        "將來支付"
+      ],
+      "accepted_by_payment": [
+        "nextbank_pay"
+      ],
+      "wallet_id": "將來支付",
+      "cap_group_id": "nextbank_pay_100_10n",
+      "updated_at": "2026-12-29T20:05:00+08:00"
+    },
+    {
+      "id": "dbs_pxpayplus_twqr_5pct",
+      "bank": "星展銀行",
+      "card_name": "星展信用卡｜全支付非全聯／TWQR 筆筆 5% 全點",
+      "card_type": "信用卡",
+      "category": "行動支付",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": true,
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "trust_level": "✅ 官方明列",
+      "best_path": "非全聯合作通路或 TWQR 掃碼 → 全支付綁定星展信用卡筆筆 5% 全點（免登錄、週刷 $400 封頂）",
+      "path_type": "bypass",
+      "keywords": [
+        "星展",
+        "星展信用卡",
+        "全支付",
+        "TWQR",
+        "台灣Pay",
+        "台灣 Pay",
+        "行動支付",
+        "非全聯",
+        "一般消費",
+        "eco卡",
+        "傳說對決卡"
+      ],
+      "rate_num": 5,
+      "rate_text": "全支付非全聯／TWQR 筆筆 5% 全點（不限金額免登錄，週上限 20 全點）",
+      "min_spend": "無低消（免登錄）",
+      "min_spend_amount": 0,
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "週刷 $400 封頂（每週上限 20 全點）",
+      "per_tx_cap_num": 400,
+      "monthly_cap_spend": "每週上限 20 全點（週刷 $400，每週總限量 2 萬點）",
+      "monthly_cap_num": 1600,
+      "condition_tags": [
+        "免登錄",
+        "限指定支付",
+        "限時加碼"
+      ],
+      "eligible_scope": "全支付綁定星展信用卡於非全聯合作通路或 TWQR 掃碼消費，不限金額免登錄享筆筆 5% 全點回饋，每週上限 20 全點（週刷 $400 封頂）。",
+      "excluded_note": "排除全聯福利中心、大全聯、大全聯線上購物（全電商）；每週總限量 2 萬點，額滿為止。",
+      "excluded_merchants": [
+        "全聯",
+        "大全聯",
+        "全電商"
+      ],
+      "end_date": "2027-01-03",
+      "source_url": "https://www.dbs.com.tw/personal-zh/cards/offers/pxpayplus/index.html?pid=tw-personal-card-carousel-pxpayplus",
+      "channel_type": "both",
+      "region_scope": "domestic",
+      "requires_merchant_support": false,
+      "supported_wallets": [
+        "全支付",
+        "TWQR"
+      ],
+      "accepted_by_payment": [
+        "pxpay_plus"
+      ],
+      "stack_layer": "funding",
+      "funding_type": "credit_card",
+      "stack_wallet": "全支付",
+      "stack_wallets": [
+        "全支付"
+      ],
+      "short_label": "星展×全支付",
+      "wallet_id": "全支付",
+      "cap_group_id": "dbs_pxpayplus_twqr_5pct",
+      "updated_at": "2026-12-29T20:05:00+08:00"
+    },
+    {
+      "id": "ipass_qsquare_20pct",
+      "bank": "iPASS MONEY",
+      "card_name": "iPASS MONEY｜京站台北店／小碧潭店 最高 20%",
+      "card_type": "電子支付",
+      "category": "量販百貨",
+      "only_specific": true,
+      "scope_type": "merchant_only",
+      "is_limited_promo": true,
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "京站台北店／小碧潭店 → iPASS MONEY 付款（餘額或綁卡皆計入），當日滿 $500 拿 $50 券＋10% 綠點（建議 12/30 拿券、12/31 核銷）",
+      "path_type": "wallet",
+      "keywords": [
+        "iPASS MONEY",
+        "一卡通",
+        "京站",
+        "京站時尚廣場",
+        "京站台北店",
+        "小碧潭店",
+        "Q square",
+        "百貨"
+      ],
+      "rate_num": 20,
+      "rate_text": "當日累積每滿 $500 贈 $50 優惠券（10%）＋消費享 10% 一卡通綠點 ＝ 最高 20%",
+      "min_spend": "當日累積滿 $500（優惠券後續須單筆滿 $299 兌換）",
+      "min_spend_amount": 500,
+      "min_spend_per_tx_num": 500,
+      "per_tx_cap_spend": "每人限領 2 張 $50 券（滿 $1,000 領滿）",
+      "per_tx_cap_num": 1000,
+      "monthly_cap_spend": "綠點月上限 200 點（刷 $2,000）／優惠券總限量 5,000 張",
+      "monthly_cap_num": 2000,
+      "condition_tags": [
+        "限指定支付",
+        "限時加碼",
+        "限實體門市"
+      ],
+      "eligible_scope": "於京站時尚廣場台北店／小碧潭店使用 iPASS MONEY 付款（帳戶餘額或綁定信用卡皆計入）：當日累積每滿 $500 贈 $50 優惠券（每人限 2 張，總限量 5,000 張，後續須單筆滿 $299 兌換）＋消費享 10% 一卡通綠點（月上限 200 點）。",
+      "excluded_note": "排除屈臣氏、萊爾富、海底撈、Mia C'bon。⚠️ 優惠券適用交易至 12/31、兌換至 2027/1/1 且至遲隔日才能兌換（建議 12/30 拿券、12/31 核銷）。",
+      "excluded_merchants": [
+        "twqr",
+        "屈臣氏",
+        "萊爾富",
+        "海底撈"
+      ],
+      "end_date": "2026-12-31",
+      "source_url": "https://www.i-pass.com.tw/Preferential/Detail/GM2DEMY5UQHAO64HZOTi",
+      "channel_type": "offline_only",
+      "region_scope": "domestic",
+      "requires_merchant_support": true,
+      "supported_wallets": [
+        "iPASS MONEY"
+      ],
+      "accepted_by_payment": [
+        "ipass_money"
+      ],
+      "wallet_id": "iPASS MONEY",
+      "cap_group_id": "ipass_qsquare_20pct",
+      "updated_at": "2026-12-29T20:05:00+08:00"
     }
   ],
   "monthly_calendar": [
@@ -14379,7 +14527,29 @@
           byKey.set(k, { ...r });
         }
       });
-      const all = [...byKey.values()];
+      const is2027OrLater = Date.now() >= new Date("2027-01-01T00:00:00+08:00").getTime();
+      const all = [...byKey.values()]
+        .filter(r => r && r.id !== "daily_1798124089263_0" && !/^unicard（2027上半年/i.test(String(r.card_name || "").trim()))
+        .map(r => {
+          if (is2027OrLater && r.id === "c07") {
+            return {
+              ...r,
+              keywords: (r.keywords || []).filter(k => !/^(?:街口|街口支付|屈臣氏)$/i.test(String(k).trim())),
+              supported_wallets: (r.supported_wallets || []).filter(w => !/^(?:街口|街口支付)$/i.test(String(w).trim())),
+              stack_wallets: (r.stack_wallets || []).filter(w => !/^(?:街口|街口支付)$/i.test(String(w).trim())),
+              accepted_by_payment: (r.accepted_by_payment || []).filter(p => p !== "jkopay"),
+              excluded_merchants: Array.from(new Set([...(r.excluded_merchants || []), "街口支付", "屈臣氏"]))
+            };
+          }
+          if (is2027OrLater && r.id === "c08") {
+            return {
+              ...r,
+              keywords: (r.keywords || []).filter(k => String(k).trim() !== "屈臣氏"),
+              excluded_merchants: Array.from(new Set([...(r.excluded_merchants || []), "屈臣氏"]))
+            };
+          }
+          return r;
+        });
       if (includeExpiredOverride) return all;
       return state.hideExpired ? all.filter(r => !isRuleExpired(r)) : all;
     }
@@ -14967,6 +15137,7 @@
         if (!xl) return false;
         if (mLow === "px_ecommerce" && (xl === "全電商" || xl === "px_ecommerce" || xl === "pxgo")) return true;
         if (mLow === "paypal" && (xl === "paypal" || xl === "貝寶")) return true;
+        if (mLow === "twqr" && (xl === "twqr" || xl === "台灣pay" || xl === "台灣 pay")) return true;
         return xl === mLow;
       });
     }
@@ -15251,7 +15422,7 @@
         allow_mobile_bypass: false,
         label: "7-ELEVEN（7-11）",
         match: ["7-11", "7-eleven", "統一超商", "小七"],
-        supported_payments: ["icash_pay", "open_wallet", "taishin_pay", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["icash_pay", "open_wallet", "taishin_pay", "line_pay", "jkopay", "easywallet", "ipass_money", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay", "nextbank_pay"],
         accepted_labels: ["icash Pay", "OPEN 錢包", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "7-11"],
         region: "domestic",
@@ -15262,7 +15433,7 @@
         allow_mobile_bypass: false,
         label: "全家便利商店（FamilyMart）",
         match: ["全家", "familymart", "famipay"],
-        supported_payments: ["pluspay", "my_famipay", "taishin_pay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["pluspay", "my_famipay", "taishin_pay", "line_pay", "jkopay", "easywallet", "pxpay_plus", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay", "nextbank_pay"],
         accepted_labels: ["全盈+PAY", "My FamiPay", "LINE Pay", "街口支付", "悠遊付", "全支付", "悠遊卡"],
         expanded_tags: ["超商", "全家"],
         region: "domestic",
@@ -15273,7 +15444,7 @@
         allow_mobile_bypass: false,
         label: "萊爾富（Hi-Life）",
         match: ["萊爾富", "hilife", "hi-life"],
-        supported_payments: ["hipay", "ipass_money", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["hipay", "ipass_money", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay", "nextbank_pay"],
         accepted_labels: ["HiPay", "iPASS MONEY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "萊爾富"],
         region: "domestic",
@@ -15284,7 +15455,7 @@
         allow_mobile_bypass: false,
         label: "OK 超商（OKmart）",
         match: ["ok超商", "ok mart", "okmart"],
-        supported_payments: ["pluspay", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay"],
+        supported_payments: ["pluspay", "taishin_pay", "line_pay", "jkopay", "easywallet", "taiwan_pay", "easycard_autoload", "physical_card", "google_pay", "samsung_pay", "nextbank_pay"],
         accepted_labels: ["全盈+PAY", "LINE Pay", "街口支付", "悠遊付", "悠遊卡", "實體卡"],
         expanded_tags: ["超商", "OK超商"],
         region: "domestic",
@@ -15379,7 +15550,7 @@
         merchant_display: "全聯",
         channel_type: "offline_only",
         match: ["全聯福利中心", "全聯門市", "全聯", "pxmart", "px mart"],
-        supported_payments: ["pxpay", "pxpay_plus", "physical_card"],
+        supported_payments: ["pxpay", "pxpay_plus", "physical_card", "nextbank_pay"],
         supported_wallets: ["全支付", "PX Pay"],
         accepted_labels: ["全支付", "PX Pay", "指定實體卡"],
         expanded_tags: ["全聯", "量販百貨"],
@@ -15521,7 +15692,7 @@
       { wallet: "全盈+PAY", regex: /(?:全盈\+?pay|全盈|pluspay)/i },
       { wallet: "街口支付", regex: /(?:街口支付|街口|jkopay)/i },
       { wallet: "悠遊付", regex: /(?:悠遊付|easywallet)/i },
-      { wallet: "台灣 Pay", regex: /(?:台灣\s*pay|臺灣\s*pay|taiwan\s*pay)/i },
+      { wallet: "台灣 Pay", regex: /(?:twqr|台灣\s*pay|臺灣\s*pay|taiwan\s*pay)/i },
       { wallet: "Google Pay", regex: /(?:google\s*pay|\bgpay\b)/i },
       { wallet: "Samsung Pay", regex: /(?:samsung\s*pay|\bspay\b)/i },
       { wallet: "Garmin Pay", regex: /garmin\s*pay/i },
@@ -15596,6 +15767,83 @@
       if (rule.stack_layer === "platform" && rBank === tLow) return true;
       if (rule.is_stacked && rule.platform_rule && ruleSupportsWallet(rule.platform_rule, targetWallet)) return true;
       return false;
+    }
+
+    const TWQR_COMPAT_WALLETS = [
+      "twqr", "台灣 pay", "台灣pay", "臺灣pay", "臺灣 pay",
+      "全盈+pay", "全盈pay", "全支付", "悠遊付", "icash pay",
+      "ipass money", "玉山 wallet", "玉山wallet", "街口支付", "街口"
+    ];
+
+    function isTwqrQuery(qLower) {
+      return /(?:twqr|台灣\s*pay|臺灣\s*pay|taiwan\s*pay)/i.test(String(qLower || ""));
+    }
+
+    function ruleHasTwqrCompatibleWallet(rule) {
+      if (!rule) return false;
+      const wallets = [
+        ...(Array.isArray(rule.supported_wallets) ? rule.supported_wallets : []),
+        ...(Array.isArray(rule.stack_wallets) ? rule.stack_wallets : []),
+        rule.wallet_id || "",
+        rule.stack_wallet || ""
+      ].map(s => String(s || "").trim().toLowerCase()).filter(Boolean);
+      const textBlob = [
+        rule.bank || "",
+        rule.card_name || "",
+        rule.best_path || "",
+        ...(Array.isArray(rule.keywords) ? rule.keywords : [])
+      ].join(" ").toLowerCase();
+
+      const hasCompatInWallets = wallets.some(w => TWQR_COMPAT_WALLETS.some(tw => w === tw || w.includes(tw)));
+      const hasCompatInText = /(?:twqr|台灣\s*pay|臺灣\s*pay|全盈\+?pay|全盈pay|全支付|悠遊付|icash\s*pay|ipass\s*money|玉山\s*wallet|街口支付|街口)/i.test(textBlob);
+
+      if (!hasCompatInWallets && !hasCompatInText) return false;
+
+      const onlyIncompatibleRegex = /(?:google\s*pay|samsung\s*pay|apple\s*pay|nfc\s*感應|line\s*pay|悠遊卡|icash\s*2\.0|實體卡感應)/i;
+      const titleAndPath = ((rule.card_name || "") + " " + (rule.best_path || "")).toLowerCase();
+      const titleHasCompat = /(?:twqr|台灣\s*pay|臺灣\s*pay|全盈\+?pay|全盈pay|全支付|悠遊付|icash\s*pay|ipass\s*money|玉山\s*wallet|街口支付|街口)/i.test(titleAndPath);
+      if (onlyIncompatibleRegex.test(titleAndPath) && !titleHasCompat && !hasCompatInWallets) {
+        return false;
+      }
+      if (wallets.length > 0 && !hasCompatInWallets) return false;
+      return true;
+    }
+
+    function isRuleEligibleForTwqrQuery(rule) {
+      if (!rule) return false;
+      if (rule.is_secret) return true;
+      if (rule.region_scope === "overseas") return false;
+      if (isRuleExcludedForMerchant(rule, "twqr")) return false;
+      if (!ruleHasTwqrCompatibleWallet(rule)) return false;
+
+      // Explicitly allow general e-wallet cards marked merchant_only (c71 永豐三井全盈7%, c75 元大悠遊付/全盈5%)
+      if (rule.id === "c71" || rule.id === "c75") return true;
+
+      // Exclude non-general categories (bills, dining-only, dept-store, cinema, savings, overseas, transit, delivery, cvs)
+      if (["繳費電信保費", "實體餐廳", "量販百貨", "電影院", "高利活存", "旅遊海外", "交通加油醫療", "外送平台", "超商"].includes(rule.category)) return false;
+
+      // Exclude single-brand / specific-merchant-only promos (e.g., 摩斯漢堡, 好禮券專區, 全聯限定, 京站限定, 指定遊戲影音)
+      if (isMerchantOnly(rule)) return false;
+
+      // Exclude pure online-only cards that don't actually support TWQR QR-code scanning (except UBear which supports 街口/行動支付)
+      if (rule.category === "網購" && rule.id !== "c11") return false;
+      return true;
+    }
+
+    function decorateTwqrRule(rule) {
+      if (!rule || rule.is_secret) return rule;
+      const blob = ((rule.card_name || "") + " " + (rule.best_path || "") + " " + (rule.supported_wallets || []).join(" ")).toLowerCase();
+      const isPlusPayCard = rule.card_type === "信用卡" && /(?:全盈\+?pay|全盈pay)/i.test(blob);
+      if (isPlusPayCard) {
+        const note = "⚠️ 全盈+PAY 綁信用卡掃 TWQR：須店家 TWQR 有開通信用卡收單";
+        const basePath = rule.best_path || ("開啟全盈+PAY 掃 TWQR → 綁定 " + rule.card_name);
+        return {
+          ...rule,
+          best_path: basePath.includes("信用卡收單") ? basePath : (basePath + "（須店家 TWQR 有開通信用卡收單）"),
+          nccc_warning: rule.nccc_warning ? (rule.nccc_warning + "；" + note) : note
+        };
+      }
+      return rule;
     }
 
     function detectMerchantPaymentProfile(qLower) {
@@ -15753,10 +16001,16 @@
         if (strictMerchantBrand && isMerchantOnly(r) && !ruleExplicitlyMatchesQuery(r, qLower, [])) return false;
         // 4a. Strict specific-wallet match (e.g. searching "LINE Pay" MUST match supported_wallets, never broad 行動支付!)
         const targetWallet = qLower ? detectWalletQuery(qLower) : null;
-        if (targetWallet && !ruleSupportsWallet(r, targetWallet)) return false;
+        if (targetWallet) {
+          if (isTwqrQuery(qLower)) {
+            if (!isRuleEligibleForTwqrQuery(r)) return false;
+          } else if (!ruleSupportsWallet(r, targetWallet)) {
+            return false;
+          }
+        }
         // 4b. Tightened merchant-support gate for icash Pay / 全支付 / 全盈+PAY
         if (qLower && r.requires_merchant_support) {
-          const userExplicitWallet = /(icash|全支付|全盈|twqr|愛金卡)/.test(qLower);
+          const userExplicitWallet = /(icash|全支付|全盈|twqr|愛金卡)/i.test(qLower) || isTwqrQuery(qLower);
           const isBroadOrQuick = Boolean(BROAD_CATEGORY_MAP[rawQuery.trim()] || QUICK_MAP[rawQuery.trim()]);
           if (!userExplicitWallet && !isBroadOrQuick) {
             const accepted = Array.isArray(r.accepted_by_payment) ? r.accepted_by_payment : [];
@@ -16118,6 +16372,21 @@
 
       const directWalletTarget = detectWalletQuery(qLower);
       if (directWalletTarget && !detectMerchantPaymentProfile(qLower)) {
+        if (isTwqrQuery(qLower)) {
+          const twqrMatched = activeRules
+            .filter(r => isRuleEligibleForTwqrQuery(r))
+            .map(r => decorateTwqrRule(r));
+          const combinedMap = new Map();
+          matchedTricks.forEach(t => combinedMap.set(t.id, t));
+          twqrMatched.forEach(r => combinedMap.set(r.id, r));
+          return {
+            mode: "wallet",
+            detectedTags: ["TWQR／台灣 Pay（掃碼共通規格）", "自動帶出支援 TWQR 之電支規則"],
+            matchedRules: [...combinedMap.values()],
+            excludedInfo,
+            rollupNote: "已嚴格封鎖 Google Pay／Samsung Pay／Apple Pay／NFC 感應／LINE Pay／悠遊卡等不相容規則，並自動帶出支援 TWQR 掃碼之電支綁卡／帳戶規則（排除單一品牌門市限定）；全盈+PAY 信用卡須留意店家 TWQR 有開通信用卡收單。"
+          };
+        }
         const walletMatched = activeRules.filter(r => ruleSupportsWallet(r, directWalletTarget));
         const combinedMap = new Map();
         matchedTricks.forEach(t => combinedMap.set(t.id, t));
