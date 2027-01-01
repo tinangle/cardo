@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>51張卡 + 全支付生態｜3秒查回饋（2026-12 智慧版）</title>
+  <title>51張卡 + 活存排行｜2027 刷卡回饋快查</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body {
@@ -51,7 +51,7 @@
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 truncate">
             <span>💳</span>
             <span>51張卡 + 全支付生態</span>
-            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2026-12-29-v1</span>
+            <span id="dataVersionBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-teal-200 border border-teal-300/30 shrink-0">2027-01-01-v1</span>
           </h1>
         </div>
         <button
@@ -64,18 +64,21 @@
         </button>
       </div>
 
-      <nav class="grid grid-cols-4 gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70" aria-label="主分頁導覽">
-        <button type="button" data-tab="search" class="tab-btn active text-[11px] sm:text-xs font-semibold py-1.5 px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
-          🔍 刷卡快查
+      <nav class="grid grid-cols-5 gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70" aria-label="主分頁導覽">
+        <button type="button" data-tab="search" class="tab-btn active text-[10px] sm:text-xs font-semibold py-1.5 px-0.5 sm:px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
+          🔍 刷卡
         </button>
-        <button type="button" data-tab="calendar" class="tab-btn text-[11px] sm:text-xs font-semibold py-1.5 px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
-          📅 每月行事曆
+        <button type="button" data-tab="savings" class="tab-btn text-[10px] sm:text-xs font-semibold py-1.5 px-0.5 sm:px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
+          💰 活存排行
         </button>
-        <button type="button" data-tab="accounts" class="tab-btn text-[11px] sm:text-xs font-semibold py-1.5 px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
-          🏦 帳戶扣繳
+        <button type="button" data-tab="calendar" class="tab-btn text-[10px] sm:text-xs font-semibold py-1.5 px-0.5 sm:px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
+          📅 行事曆
         </button>
-        <button type="button" data-tab="tricks" class="tab-btn text-[11px] sm:text-xs font-semibold py-1.5 px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
-          ⭐ 私藏神技 <span id="tricksCountBadge" class="inline-block ml-0.5 px-1.5 rounded-full text-[10px] bg-amber-400 text-slate-950 font-bold">4</span>
+        <button type="button" data-tab="accounts" class="tab-btn text-[10px] sm:text-xs font-semibold py-1.5 px-0.5 sm:px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
+          🏦 扣繳
+        </button>
+        <button type="button" data-tab="tricks" class="tab-btn text-[10px] sm:text-xs font-semibold py-1.5 px-0.5 sm:px-1 rounded-lg transition-all text-slate-200 hover:text-white truncate">
+          ⭐ 神技 <span id="tricksCountBadge" class="inline-block ml-0.5 px-1 rounded-full text-[9px] bg-amber-400 text-slate-950 font-bold">4</span>
         </button>
       </nav>
     </div>
@@ -269,6 +272,95 @@
         </button>
         <div id="expiredCalendarList" class="hidden space-y-2"></div>
       </div>
+    </section>
+
+    <!-- TAB: HIGH-YIELD SAVINGS RANKING -->
+    <section id="panel-savings" class="hidden space-y-3.5">
+      <!-- Idle Cash Allocator Card -->
+      <div class="bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-white rounded-2xl shadow-sm border border-emerald-700/40 p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold flex items-center gap-1.5">
+              <span>💰</span>
+              <span>2027 個人活存利率排行＆最佳擺放試算</span>
+            </h2>
+            <p class="text-[11px] text-emerald-200/90 mt-0.5">
+              依你名下 17 個高利數位／活儲帳戶，自動由高利率往低利率填滿額度試算年息
+            </p>
+          </div>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            2027-01 更新
+          </span>
+        </div>
+
+        <div class="bg-white/10 rounded-xl p-3 space-y-2.5 border border-white/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="savingsAmountInput" class="text-xs font-semibold text-emerald-100 shrink-0">閒置資金（萬元）</label>
+            <div class="relative flex-1 min-w-[110px] max-w-[160px]">
+              <input
+                id="savingsAmountInput"
+                type="number"
+                min="1"
+                max="5000"
+                step="5"
+                value="100"
+                class="w-full px-3 py-1.5 text-sm font-bold text-slate-900 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              >
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 pointer-events-none">萬</span>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" data-wan="30" class="savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white transition">30萬</button>
+              <button type="button" data-wan="50" class="savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white transition">50萬</button>
+              <button type="button" data-wan="100" class="savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500 text-slate-950 transition">100萬</button>
+              <button type="button" data-wan="200" class="savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white transition">200萬</button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-emerald-100 cursor-pointer select-none">
+            <input id="savingsAllocNoTaskOnly" type="checkbox" class="rounded border-emerald-300 text-emerald-500 focus:ring-emerald-400">
+            <span>僅使用「免任務無腦存」帳戶試算（排除需解任務帳戶）</span>
+          </label>
+
+          <div id="savingsAllocatorSummary" class="grid grid-cols-3 gap-2 pt-1"></div>
+          <div id="savingsAllocatorBreakdown" class="space-y-1.5 pt-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[160px]">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔎</span>
+            <input
+              id="savingsSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="搜尋銀行、帳戶或關鍵字（例：無上限、跨轉、免任務）..."
+              class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+            >
+          </div>
+          <select
+            id="savingsSortSelect"
+            aria-label="活存排序方式"
+            class="px-2.5 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          >
+            <option value="rate">排序：年利率 高 → 低</option>
+            <option value="cap">排序：高利額度 高 → 低</option>
+            <option value="transfer">排序：免費跨轉 高 → 低</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="活存篩選條件">
+          <button type="button" data-sav-filter="all" class="sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">全部帳戶 (17)</button>
+          <button type="button" data-sav-filter="no_task" class="sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">免任務無腦存</button>
+          <button type="button" data-sav-filter="big_cap" class="sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">額度 ≥ 30 萬</button>
+          <button type="button" data-sav-filter="unlimited" class="sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">無上限／超高額度</button>
+          <button type="button" data-sav-filter="active_2027" class="sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">已公告 2027 有效</button>
+        </div>
+      </div>
+
+      <!-- Savings Ranking List -->
+      <div id="savingsRankingList" class="space-y-2.5"></div>
     </section>
 
     <!-- TAB 3: ACCOUNT TIPS -->
@@ -517,12 +609,12 @@
   </div>
 
   <script>
-    const DATA_VERSION = "2026-12-29-v1";
+    const DATA_VERSION = "2027-01-01-v2";
 
     const CARD_DB = {
-  "data_version": "2026-12-29-v1",
-  "updated_at": "2026-12",
-  "built_at": "2026-12-29T20:05:00+08:00",
+  "data_version": "2027-01-01-v2",
+  "updated_at": "2027-01-01",
+  "built_at": "2027-01-01T17:25:00+08:00",
   "cards_rules": [
     {
       "id": "ep01_base",
@@ -1237,9 +1329,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "國內一般實體餐飲、外送、百貨藥妝，並明確納入 NCCC 小額支付餐廳（點名麥當勞、SUBWAY、50嵐、麻古、%Arabica、黑沃、拉亞、六扇門、八方雲集）；麥當勞 App 手機點餐再加碼 1.2%＝4.5%。",
-      "excluded_note": "須於消費當日切「樂饗購」；僅含 Uber Eats／foodpanda 外送（Uber 叫車請改切「趣旅行」）；排除餐券、LINE Pay／街口等第三方支付與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+      "excluded_note": "2027 H1 異動：移除淘寶、天貓、Booking.com、Airbnb、iRent、IKEA；2027/3/1 起加碼上限改為「信用額度＋20 萬」。 須於消費當日切「樂饗購」；僅含 Uber Eats／foodpanda 外送（Uber 叫車請改切「趣旅行」）；排除餐券、LINE Pay／街口等第三方支付與特店分期。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": false,
@@ -1270,7 +1362,8 @@
       "wallet_id": "",
       "uber_scope": "uber_eats",
       "min_spend_amount": 0,
-      "cap_group_id": "cathay_cube_dining_33"
+      "cap_group_id": "cathay_cube_dining_33",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c02",
@@ -1347,7 +1440,6 @@
         "PChome",
         "酷澎",
         "Coupang",
-        "淘寶",
         "串流",
         "Netflix",
         "Spotify",
@@ -1366,9 +1458,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "蝦皮、momo、PChome 24h、酷澎、淘寶、指定AI工具（ChatGPT/Claude/Gemini等）與數位串流平台。",
-      "excluded_note": "特店分期降為0.3%；排除PChome儲值/電子票券與LINE Pay/街口結帳。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+      "excluded_note": "2027 H1 異動：移除淘寶、天貓、Booking.com、Airbnb、iRent、IKEA；2027/3/1 起加碼上限改為「信用額度＋20 萬」。 特店分期降為0.3%；排除PChome儲值/電子票券與LINE Pay/街口結帳。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -1397,7 +1489,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c03"
+      "cap_group_id": "c03",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c04",
@@ -1496,9 +1589,9 @@
         "需切換權益"
       ],
       "eligible_scope": "全球海外實體商店、外幣航空與訂房網（須於當日切換至「趣旅行」權益）。",
-      "excluded_note": "歐盟地區實體消費受條款限制請留意最新公告；未切換至趣旅行僅基本 0.3%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html",
+      "excluded_note": "2027 H1 異動：移除淘寶、天貓、Booking.com、Airbnb、iRent、IKEA；2027/3/1 起加碼上限改為「信用額度＋20 萬」。 歐盟地區實體消費受條款限制請留意最新公告；未切換至趣旅行僅基本 0.3%。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消",
@@ -1518,7 +1611,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-25T18:48:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -1567,9 +1660,9 @@
         "需切換權益"
       ],
       "eligible_scope": "國內高鐵、Uber 叫車、yoxi、台灣大車隊（55688）、國內航空與指定訂房（須當日切「趣旅行」）；不含 LINE GO、台灣 Bolt、大都會 55178 與 Uber Eats 美食外送。",
-      "excluded_note": "指定計程車僅限 Uber、yoxi、台灣大車隊（明確不含 LINE GO、台灣 Bolt、大都會 55178）；未切換至趣旅行僅基本 0.3%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html",
+      "excluded_note": "2027 H1 異動：移除淘寶、天貓、Booking.com、Airbnb、iRent、IKEA；2027/3/1 起加碼上限改為「信用額度＋20 萬」。 指定計程車僅限 Uber、yoxi、台灣大車隊（明確不含 LINE GO、台灣 Bolt、大都會 55178）；未切換至趣旅行僅基本 0.3%。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "small_payment_ok": false,
       "small_payment_bypass": false,
       "min_spend": "無低消",
@@ -1590,7 +1683,7 @@
         "samsung_pay"
       ],
       "best_path": "當日切「趣旅行」→ 高鐵官網／T-EX／車站刷實體卡或 Google Pay／Samsung Pay",
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -1610,7 +1703,7 @@
     {
       "id": "c05",
       "bank": "國泰世華",
-      "card_name": "國泰 CUBE 卡｜OPEN錢包／實體感應（集精選・7-11／全家 2% 無上限）",
+      "card_name": "國泰 CUBE 卡（全支付／台塑家方案・全聯／7-11／全家 2%）",
       "card_type": "信用卡",
       "category": "超商",
       "only_specific": false,
@@ -1627,19 +1720,21 @@
         "My FamiPay",
         "中油",
         "IKEA",
-        "充電"
+        "充電",
+        "台塑家",
+        "7-ELEVEN"
       ],
-      "rate_num": 2,
-      "rate_text": "7-11（含 OPEN錢包、行動隨時取）與全家（含 My FamiPay）2% 小樹點無上限",
+      "rate_num": 2.0,
+      "rate_text": "2% 小樹點無上限（全聯切全支付方案／7-11 切台塑家方案）",
       "monthly_cap_spend": "2% 無上限",
       "condition_tags": [
         "需切換權益",
         "限指定支付"
       ],
-      "eligible_scope": "切換「集精選」，7-ELEVEN（含 OPEN錢包、行動隨時取）與全家（含 My FamiPay）享 2% 小樹點無上限，免登錄、免低消（不含代收繳費與儲值）。",
-      "excluded_note": "排除菸品、代收代售、繳費稅與禮券。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube-list/",
+      "eligible_scope": "2027 H1：全聯福利中心切換「全支付方案」並以全支付或 PX Pay 結帳享 2%；7-ELEVEN 切換「台塑家方案」享 2% 小樹點無上限（須持國泰帳戶／C3 等級）。",
+      "excluded_note": "2027/1/1 起原集精選拆分，刷全聯請切「全支付方案」、刷 7-11 請切「台塑家方案」。",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -1671,7 +1766,8 @@
       "wallet_id": "",
       "min_spend_amount": 0,
       "best_path": "切換「集精選」→ 7-11（OPEN錢包／實體感應）或全家（My FamiPay／實體感應）結帳享 2% 無上限",
-      "cap_group_id": "cathay_cube_select_2"
+      "cap_group_id": "cathay_cube_select_2",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c06",
@@ -1737,8 +1833,6 @@
       "keywords": [
         "行動支付",
         "LINE Pay",
-        "街口",
-        "街口支付",
         "全支付",
         "悠遊付",
         "全盈+PAY",
@@ -1762,9 +1856,9 @@
         "限指定支付"
       ],
       "eligible_scope": "2026/12/31 前適用 9 大行動支付（含街口）；2027/1/1–2027/6/30 續期維持 1% 無上限＋百大特店最高加碼 3.5%（新增美廉社／秀泰影城／好樂迪），持續涵蓋 LINE Pay、全支付、悠遊付、全盈+PAY、iPASS MONEY、icash Pay、玉山 Wallet。",
-      "excluded_note": "⚠️ 2027/1/1–2027/6/30 異動重點：街口支付／屈臣氏退出百大特店（街口改綁 UBear 3%）、UP 選調漲至 199 點（原 149 點）、新增美廉社／秀泰／好樂迪；須帳單 e 化＋玉山台幣自扣，排除超商、全聯、全電商與繳費。",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 ⚠️ 2027/1/1–2027/6/30 異動重點：街口支付／屈臣氏退出百大特店（街口改綁 UBear 3%）、UP 選調漲至 199 點（原 149 點）、新增美廉社／秀泰／好樂迪；須帳單 e 化＋玉山台幣自扣，排除超商、全聯、全電商與繳費。",
       "end_date": "2027-06-30",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": true,
@@ -1774,7 +1868,7 @@
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 142857,
+      "monthly_cap_num": 40000,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "LINE Pay",
@@ -1820,7 +1914,7 @@
       "excluded_merchants": [
         "全電商"
       ],
-      "updated_at": "2026-12-29T20:05:00+08:00"
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c08",
@@ -1840,7 +1934,6 @@
         "三井",
         "LaLaport",
         "誠品",
-        "屈臣氏",
         "康是美",
         "特力屋",
         "UNIQLO",
@@ -1854,7 +1947,10 @@
         "foodpanda",
         "王品瘋Pay",
         "UberEats",
-        "優食"
+        "優食",
+        "美廉社",
+        "秀泰影城",
+        "好樂迪"
       ],
       "rate_num": 3.5,
       "rate_text": "任意選 3.5%／簡單選 3% 玉山 e point（達 UP 選門檻可升至 4.5%）",
@@ -1864,9 +1960,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "17 大百貨、4 大電商、家樂福／屈臣氏／康是美、Uber Eats／foodpanda／王品瘋Pay（無高資產門檻即可拿簡單選 3%／任意選 3.5%，達 UP 選可升至 4.5%）。",
-      "excluded_note": "不含一般未入列之獨立實體餐廳（除非綁上述9大行動支付）；排除超商、全聯與大全聯。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 不含一般未入列之獨立實體餐廳（除非綁上述9大行動支付）；排除超商、全聯與大全聯。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -1889,7 +1985,7 @@
       ],
       "fx_fee_note": "",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T23:08:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -1933,9 +2029,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "百大特店「加油交通」涵蓋 Uber 叫車、55688、台灣高鐵與台鐵（簡單選 3%／任意選 3.5%／UP 選 4.5%，須帳單 e 化＋玉山自扣）；不含 Uber Eats（另歸百大特店餐飲美食）。",
-      "excluded_note": "須設定帳單 e 化與玉山台幣帳戶自動扣繳；未選入任意選時以簡單選 3% 計。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 須設定帳單 e 化與玉山台幣帳戶自動扣繳；未選入任意選時以簡單選 3% 計。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -1960,7 +2056,7 @@
       "path_type": "direct",
       "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 1.5%–3%）",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T23:08:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -2005,9 +2101,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "18 國海外實體商店與 21 家指定航空／訂房平台（達 UP 選可升至 4.5%）。",
-      "excluded_note": "不含一般未入列之獨立實體餐廳（除非綁上述9大行動支付）；排除超商、全聯與大全聯。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 不含一般未入列之獨立實體餐廳（除非綁上述9大行動支付）；排除超商、全聯與大全聯。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -2030,7 +2126,7 @@
       ],
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-25T18:48:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -2066,9 +2162,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "國內外一般消費1%（須帳單e化+玉山台幣自扣）；玉山人壽傳統保費最高1.5%。",
-      "excluded_note": "排除超商、全聯/大全聯、稅費、非玉山人壽特定保費與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 排除超商、全聯/大全聯、稅費、非玉山人壽特定保費與特店分期。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -2097,7 +2193,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c09"
+      "cap_group_id": "c09",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c10",
@@ -2126,8 +2223,8 @@
       ],
       "eligible_scope": "僅限 Netflix、ChatGPT、Gemini、Steam、Nintendo、PlayStation 原平台直刷。",
       "excluded_note": "達上限後無任何基本回饋；透過 PayPal 或 Google Play 商店代扣不認列。",
-      "end_date": "2027/02/28",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "end_date": "2027-02-28",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -2156,7 +2253,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "esun_ubear_sub_10"
+      "cap_group_id": "esun_ubear_sub_10",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c11",
@@ -2202,15 +2300,15 @@
       ],
       "rate_num": 3,
       "rate_text": "3% 現金回饋（一般消費含歐洲實體 1% 無上限）",
-      "monthly_cap_spend": "每期最高刷 $7,500（加碼上限 $150）",
+      "monthly_cap_spend": "網購／行動支付 3% 月上限 150 元（月刷 $7,500 封頂，含街口支付／LINE Pay）",
       "condition_tags": [
         "無腦刷",
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "國內外不限通路網路消費（含 LINE GO、Uber、yoxi、55688、台灣 Bolt、大都會 55178 等叫車 APP 線上刷卡、Epic Games Store、momo、蝦皮）與指定行動支付享 3% 現金回饋（須帳單 e 化＋玉山自扣，共用每期 $150 上限）。",
       "excluded_note": "注意：UBear 10% 指定娛樂影音僅含 Steam／PlayStation／Nintendo／Netflix／ChatGPT／Gemini，不含 Epic Games Store（Epic 以一般網購 3% 計；海外請款另收 1.5% 手續費）。",
-      "end_date": "2027/02/28",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "end_date": "2027-02-28",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": true,
@@ -2256,7 +2354,8 @@
       "cap_group_id": "esun_ubear_online",
       "ride_platforms": [
         "all"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c11_sub",
@@ -2310,9 +2409,9 @@
       "short_label": "玉山 UBear 10%",
       "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "end_date": "2027/02/28",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
-      "updated_at": "2026-12-12T01:08:00+08:00",
+      "end_date": "2027-02-28",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "online_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -2353,8 +2452,8 @@
       ],
       "eligible_scope": "高鐵官網、T-EX 行動購票 App 及台鐵線上購票刷卡享 3% 現金回饋（基本 1% 無上限＋網購加碼 2% 上限 $150／月，約刷 $7,500；須帳單 e 化＋玉山自扣）。",
       "excluded_note": "⚠️ 僅限官網／T-EX 線上購票，車站現場售票機或人工窗口刷實體卡／感應支付不適用 3% 網購加碼！",
-      "end_date": "2027/02/28",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "end_date": "2027-02-28",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": true,
@@ -2377,7 +2476,7 @@
       ],
       "fx_fee_note": "",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T23:08:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "online_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -2404,16 +2503,16 @@
         "遊輪",
         "旅遊"
       ],
-      "rate_num": 10,
-      "rate_text": "易遊網機票/團旅/訂房最高 10% eMoney（易遊網一般 2% 無上限）",
+      "rate_num": 10.0,
+      "rate_text": "易遊網指定旅遊最高 10% eMoney（全站基本 2% 無上限）",
       "monthly_cap_spend": "無上限（依易遊網直刷）",
       "condition_tags": [
         "無腦刷"
       ],
       "eligible_scope": "僅限易遊網官網／App 直接刷卡；一般國內外消費僅 0.5%。",
       "excluded_note": "機票10%須當月非易遊網消費滿1.5萬；訂房10%須購機票後60天內一次付清；不含行動支付與分期，eMoney效期僅6個月。",
-      "end_date": "2027/06/30",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/eztravel",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.eztravel.com.tw/events/ez-creditcard/index.html",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費（淨賺約 8.5%）",
@@ -2447,7 +2546,8 @@
       "cap_group_id": "c12",
       "excluded_merchants": [
         "paypal"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c13",
@@ -2543,8 +2643,8 @@
       ],
       "eligible_scope": "全台實體餐飲、王品瘋Pay、Uber Eats、foodpanda、指定飯店與KTV（須台新/Richart帳戶自扣升LEVEL 2）。",
       "excluded_note": "未設自扣僅 1.3%；僅含 Uber Eats／foodpanda 外送（Uber 叫車請改切「天天刷」）；排除餐券、街口／全支付與特店分期。",
-      "end_date": "2027/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -2574,12 +2674,13 @@
       "wallet_id": "",
       "uber_scope": "uber_eats",
       "min_spend_amount": 0,
-      "cap_group_id": "c14"
+      "cap_group_id": "c14",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c15",
       "bank": "台新銀行",
-      "card_name": "台新 Richart 卡（Chill 刷・龜記／50嵐／得正等指定手搖餐飲 10%）",
+      "card_name": "台新 Richart 卡（Chill 刷 2.0・手搖餐飲等最高 10%）",
       "card_type": "信用卡",
       "category": "指定精選特店",
       "only_specific": true,
@@ -2636,8 +2737,8 @@
       ],
       "eligible_scope": "獨立門市或官網：10% 含 50嵐、得正、五桐號、龜記、UG TEA、叮哥（茶之魔手/八曜亦認列）、CAFE!N、%Arabica、詹記/海底撈/屋馬/茶六/碳佐麻里/雞湯大叔/貳樓/樂子等；5% 含饗饗/NAGOMI/Pinkoi/串流/運動品牌。",
       "excluded_note": "須達 Level 2（台新帳戶自扣）；限獨立門市（排除百貨／商場／飯店內門市）；排除街口、全支付與台灣 Pay。",
-      "end_date": "2026/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-03-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -2668,7 +2769,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c15"
+      "cap_group_id": "c15",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c16",
@@ -2691,20 +2793,22 @@
         "統一超商",
         "小七",
         "萊爾富",
-        "OK超商"
+        "OK超商",
+        "新光寰宇卡",
+        "Pay著刷"
       ],
       "rate_num": 3.8,
-      "rate_text": "四大超商（7-11／全家／萊爾富／OK）與指定通路台新 Pay 3.8% 台新 Point",
-      "monthly_cap_spend": "信用額度＋$30萬（超商除外）",
+      "rate_text": "3.8% 台新 Point（含原新光寰宇卡 1/1 起適用）",
+      "monthly_cap_spend": "月上限：永久額度＋30 萬內",
       "condition_tags": [
         "需切換權益",
         "需帳戶自動扣繳",
         "限指定支付"
       ],
-      "eligible_scope": "四大超商（7-11／全家／萊爾富／OK）及指定通路透過台新 Pay 結帳享 3.8% 台新 Point（須台新帳戶自扣達 LEVEL 2＋切換「Pay 著刷」），至 2027/03/31。",
+      "eligible_scope": "切換「Pay 著刷」使用台新 Pay 消費（四大超商、康是美、新光三越等）享 3.8% 台新 Point，須設定台新帳戶自動扣繳。原新光寰宇現金回饋卡 2027/1/1 起同享 Richart 卡權益。",
       "excluded_note": "限透過台新 Pay 結帳（不含代收繳費、儲值與菸品）；街口、全支付、My FamiPay、OPEN錢包皆無加碼；超商單筆限 $3,000。",
-      "end_date": "2027/03/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
@@ -2741,7 +2845,8 @@
       ],
       "wallet_id": "台新 Pay",
       "min_spend_amount": 0,
-      "cap_group_id": "c16"
+      "cap_group_id": "c16",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c16_linepay",
@@ -2854,8 +2959,8 @@
       ],
       "eligible_scope": "天天刷指定通勤交通明確包含 LINE GO（原 LINE TAXI，限 APP 直接輸入卡號綁定）、台灣大車隊（55688）、yoxi、Uber 叫車、台灣 Bolt（限台灣台幣交易）及高鐵／台鐵／藥妝享 3.3% 無上限（須台新自扣 Level 2，不適用 LINE Pay）；數趣刷含網購；大筆刷含百貨。",
       "excluded_note": "須台新帳戶自扣達 Level 2（未達僅 1.3%）；天天刷限直接刷卡／APP 綁卡號或 Google Pay，不適用 LINE Pay（用 LINE Pay 請改切 Pay 著刷）；全面排除全聯與大全聯、特店 0 利率分期。",
-      "end_date": "2027/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "Uber 叫車若境外請款收 1.5% 海外手續費（淨賺約 1.8%）",
@@ -2879,7 +2984,7 @@
         "samsung_pay"
       ],
       "best_path": "Richart Life 切「天天刷」（須台新自扣 Level 2）→ 叫車 APP 直接輸入卡號或 Google Pay 付款享 3.3% 無上限（勿選 LINE Pay）",
-      "updated_at": "2026-12-22T09:07:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -2927,8 +3032,8 @@
       ],
       "eligible_scope": "海外實體含歐盟、海外網購與航空訂房（當日切「玩旅刷」，延至 2027/12/31）。",
       "excluded_note": "全面排除全聯與大全聯、特店0利率分期、Apple/Google/YouTube/Spotify媒體服務。",
-      "end_date": "2027/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費",
@@ -2951,7 +3056,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -2991,8 +3096,8 @@
       ],
       "eligible_scope": "國內國定例假日不限通路一般消費 2%（含手動刷保費與 LINE Pay）。",
       "excluded_note": "排除躉繳／投資型／三商美邦／海外保費與0利率分期；平日非指定通路僅0.3%。",
-      "end_date": "2027/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -3013,7 +3118,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": [
         0,
@@ -3053,8 +3158,8 @@
       ],
       "eligible_scope": "平日台灣保險公司一次付清保費免切換權益享 1.3%。",
       "excluded_note": "排除躉繳／投資型／三商美邦／海外保費與0利率分期；平日非指定通路僅0.3%。",
-      "end_date": "2027/12/31",
-      "source_url": "https://mkp.taishinbank.com.tw/TsCms/WebMarketing?id=WM_20261103171652257",
+      "end_date": "2027-12-31",
+      "source_url": "https://money.udn.com/money/story/5613/9971558",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -3075,7 +3180,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": [
         1,
@@ -3095,7 +3200,7 @@
     {
       "id": "c19",
       "bank": "台新銀行",
-      "card_name": "台新大全聯聯名卡",
+      "card_name": "台新大全聯聯名卡（既有舊卡・店內 3%／全聯 2%／店外 1.5%）",
       "card_type": "信用卡",
       "category": "量販百貨",
       "only_specific": true,
@@ -3107,25 +3212,25 @@
         "全支付",
         "PX Pay"
       ],
-      "rate_num": 7,
-      "rate_text": "大全聯店內最高 7% 福利點（全支付店外 1.5%、一般 0.3%）",
-      "monthly_cap_spend": "每期最高刷 $10,000～$15,000",
+      "rate_num": 3.0,
+      "rate_text": "大全聯店內最高 3%／全聯 2%（須踩點大全聯）／店外全支付 1.5%",
+      "monthly_cap_spend": "每期上限 15,000 福利點（約 $1,500）",
       "condition_tags": [
         "需帳戶自動扣繳",
         "限指定支付"
       ],
-      "eligible_scope": "僅限大全聯（原大潤發）賣場內消費（綁全支付單筆滿千達7%）；店外限綁全支付享1.5%（須台新自扣）。",
-      "excluded_note": "嚴禁綁台新Pay（0%回饋）；排除全聯福利中心實體門市／小時達／全電商與賣場美食街。 明確排除全電商／PXGo 線上消費。",
-      "end_date": "2026/12/31",
+      "eligible_scope": "2027 H1 既有舊卡權益：大全聯店內最高 3%、全聯店內 2%（須當月先於大全聯實體店消費 1 筆滿百解鎖）、店外綁全支付 1.5% 福利點。",
+      "excluded_note": "2027 上半年調降回饋結構，全聯 2% 必須當月踩點大全聯 1 筆；每期總上限 15,000 福利點。",
+      "end_date": "2027-06-30",
       "source_url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg010/card001/",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
-      "min_spend": "大全聯單筆滿 $1,000 達 7%",
-      "min_spend_per_tx_num": 1000,
+      "min_spend": "單筆滿 $100（全聯 2% 須當月於大全聯消費 1 筆）",
+      "min_spend_per_tx_num": 100,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 15000,
+      "monthly_cap_num": 50000,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "",
@@ -3149,7 +3254,8 @@
       "cap_group_id": "c19",
       "excluded_merchants": [
         "全電商"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c20",
@@ -3386,8 +3492,8 @@
       ],
       "eligible_scope": "國內不限通路一般消費（含網購電商、餐飲、購物、LINE GO、台灣大車隊、yoxi、Uber、大都會 55178、全台電影院、高鐵／台鐵直刷），免切換權益（須 DAWHO 自扣＋大戶 3.5%／大戶 Plus 5% 等級）。",
       "excluded_note": "排除超商、全聯/大全聯、分期與保費加碼；平均財富不含股票庫存（大戶可單筆換匯5千保級）。",
-      "end_date": "2026/12/31",
-      "source_url": "https://dawho.tw/hot/2026h2offer/",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -3411,7 +3517,7 @@
       ],
       "fx_fee_note": "Uber 叫車／Uber One 若境外請款收 1.5% 手續費（大戶 Plus 5% 淨賺約 3.5%）",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-25T18:48:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -3455,8 +3561,8 @@
       ],
       "eligible_scope": "海外外幣一般消費（須 DAWHO 自扣＋電子帳單＋大戶／Plus 等級）。",
       "excluded_note": "排除超商、全聯/大全聯、分期與保費加碼；平均財富不含股票庫存（大戶可單筆換匯5千保級）。",
-      "end_date": "2026/12/31",
-      "source_url": "https://dawho.tw/hot/2026h2offer/",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -3480,7 +3586,7 @@
       ],
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-25T18:48:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -3494,7 +3600,7 @@
     {
       "id": "c24",
       "bank": "永豐銀行",
-      "card_name": "永豐 SPORT 卡（Google Pay／Samsung Pay／運動通路 5%）",
+      "card_name": "永豐 SPORT 卡（既有卡友續享・Google Pay／Samsung Pay 5%）",
       "card_type": "信用卡",
       "category": "行動支付",
       "only_specific": false,
@@ -3513,17 +3619,17 @@
         "迪卡儂",
         "運動"
       ],
-      "rate_num": 5,
+      "rate_num": 5.0,
       "rate_text": "達運動門檻：Google Pay／Samsung Pay／Garmin Pay 與指定運動藥妝 5% 豐點（一般 2%）",
-      "monthly_cap_spend": "每月最高刷 $10,000（加碼上限 300 點）",
+      "monthly_cap_spend": "月上限 $10,000（須達成運動門檻）",
       "condition_tags": [
         "需帳戶自動扣繳",
         "限指定支付"
       ],
       "eligible_scope": "須於汗水不白流 App 達標（月 10,000 大卡或 Apple Watch／Google Fit 達標），限 Google Pay、Samsung Pay、Garmin Pay 感應支付及指定健身房／藥妝／摩曼頓／迪卡儂等通路享 5%。",
-      "excluded_note": "明確不適用 LINE Pay、街口支付、悠遊付、全支付等掃碼行動支付（僅限感應式國際 Pay）；排除超商、全聯與 NCCC 小額支付。",
-      "end_date": "2026/12/31",
-      "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html",
+      "excluded_note": "2027/1/1 起停辦新卡，既有卡友續享 5% 豐點至 2027/6/30；須達成汗水不白流運動條件。僅限 Google Pay／Samsung Pay／指定運動通路。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -3558,7 +3664,8 @@
       ],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c24"
+      "cap_group_id": "c24",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c25_offline",
@@ -3598,8 +3705,8 @@
       ],
       "eligible_scope": "交易地區非臺灣且非新臺幣之國外實體商店一般消費（須台外幣自扣＋電子帳單＋大戶等級或月均資產 10 萬）。",
       "excluded_note": "僅限海外實體商店消費（不適用海外線上網購／Epic 等數位平台）；外幣帳款不可分期，刷卡切勿選 DCC 台幣結帳。",
-      "end_date": "2026/12/31",
-      "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "channel_type": "offline_only",
       "fx_fee_exempt": false,
@@ -3630,7 +3737,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "sinopac_currency_6"
+      "cap_group_id": "sinopac_currency_6",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c25_online_select",
@@ -3680,8 +3788,8 @@
       ],
       "eligible_scope": "限指定海外電商（Amazon、淘寶、iHerb、Rakuten、Mercari、Selfridges、eBay、Gmarket、Olive Young、日本交通卡儲值）與指定航空／旅行社／訂房平台（Agoda、Booking、Trip.com、Klook、KKday 等）。",
       "excluded_note": "非表列之海外網購（如 Epic Games Store、Steam 等）不享 +4% 加碼，僅適用國外一般消費 2%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "merchant_only",
       "channel_type": "online_only",
       "fx_fee_exempt": false,
@@ -3713,7 +3821,8 @@
       "cap_group_id": "sinopac_currency_6",
       "excluded_merchants": [
         "paypal"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c25_general",
@@ -3743,8 +3852,8 @@
       ],
       "eligible_scope": "國外外幣一般消費皆享 2% 現金回饋無上限（含不在精選通路表列之海外網購，如 Epic Games Store 等）。",
       "excluded_note": "不含歐盟實體等一般消費排除項目；外幣消費須計 1.5% 國外交易手續費，淨回饋約 0.5%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "channel_type": "both",
       "fx_fee_exempt": false,
@@ -3775,7 +3884,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c25_general"
+      "cap_group_id": "c25_general",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c26",
@@ -3860,9 +3970,9 @@
       "condition_tags": [
         "無腦刷"
       ],
-      "eligible_scope": "僅限 Tesla 充電、Gogoro（含PBGN）電池資費及鮮乳坊／綠藤生機／茶籽堂等指定社企直刷。",
+      "eligible_scope": "僅限 Tesla 充電、Gogoro（含PBGN）電池資費及鮮乳坊／綠藤生機／茶籽堂等指定社企直刷。 2027 全年續享；2027/1–4 月登錄集刷 5 筆滿 $888 再加碼 +2%。",
       "excluded_note": "嚴格排除LINE Pay／街口等第三方支付與分期；積點效期18個月。",
-      "end_date": "2026/12/31",
+      "end_date": "2027-12-31",
       "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
@@ -3892,7 +4002,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c27"
+      "cap_group_id": "c27",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c28",
@@ -3916,13 +4027,13 @@
       ],
       "rate_num": 5,
       "rate_text": "日韓泰新美歐當地實體 5% 現金積點（國內外一般含保費 1% 無上限）",
-      "monthly_cap_spend": "每月最高刷 $21,052（加碼上限 $800）",
+      "monthly_cap_spend": "月刷 $15,000 封頂（日韓泰新美歐實體 5%）",
       "condition_tags": [
         "無腦刷"
       ],
-      "eligible_scope": "日／韓／泰／新／美／歐當地實體商店刷實體卡、Samsung Pay 外幣交易。",
+      "eligible_scope": "日／韓／泰／新／美／歐當地實體商店刷實體卡、Samsung Pay 外幣交易。 2027 全年續享；2027/1–4 月登錄集刷 5 筆滿 $888 再加碼 +2%。",
       "excluded_note": "排除海外網購、日本Suica儲值與特店分期；國內一般含台幣保費與超商街口享1%。",
-      "end_date": "2026/12/31",
+      "end_date": "2027-12-31",
       "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
       "scope_type": "general",
       "fx_fee_exempt": false,
@@ -3933,7 +4044,7 @@
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 21052,
+      "monthly_cap_num": 15000,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "",
@@ -3954,7 +4065,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c28"
+      "cap_group_id": "c28",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c29",
@@ -4001,15 +4113,15 @@
       ],
       "rate_num": 10,
       "rate_text": "10% 現金積點（僅限 40+ 指定精選：遊戲／影音／外送／速食／蝦皮淘寶）",
-      "monthly_cap_spend": "每月最高刷 $5,555（加碼上限 500 點）",
+      "monthly_cap_spend": "精選通路 10% 月刷 $5,555 封頂",
       "condition_tags": [
         "無腦刷",
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "僅限表列40+精選特店（外送雙平台、麥當勞/肯德基/摩斯、遊戲影音、蝦皮/淘寶），須設定星展帳戶自扣。",
       "excluded_note": "⚠️ 一般實體餐廳（如三商巧福、王品、聚餐餐廳）皆不適用 10%，僅享國內一般 1%！",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": true,
@@ -4041,7 +4153,8 @@
       "fx_fee_note": "台灣 Uber Eats 餐點境內請款免 1.5%（Uber One 若境外請款收 1.5%）",
       "fx_fee_exempt": false,
       "min_spend_amount": 0,
-      "cap_group_id": "c29"
+      "cap_group_id": "c29",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c30",
@@ -4071,8 +4184,8 @@
       ],
       "eligible_scope": "日／韓／泰／新／美／歐當地實體商店刷實體卡或 Samsung Pay 享 5%。",
       "excluded_note": "未設自扣國內僅0.2%；排除超商、全聯與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費",
@@ -4095,7 +4208,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "offline_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -4128,8 +4241,8 @@
       ],
       "eligible_scope": "國內一般刷卡消費 1% 無上限。",
       "excluded_note": "未設自扣國內僅0.2%；排除超商、全聯與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
@@ -4152,7 +4265,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -4273,8 +4386,8 @@
       ],
       "eligible_scope": "國內外一般實體餐廳（MCC 5812/5813/5814）、百貨購物、蝦皮、全台電影院（MCC 7832，官網明列新光／威秀／國賓／秀泰等）與主題樂園；權益已延至 2027/03/31。",
       "excluded_note": "排除Uber Eats/foodpanda外送平台；務必直刷實體卡（綁LINE Pay/街口/Google Pay／Samsung Pay易因MCC碼不符失3%）。",
-      "end_date": "2027/03/31",
-      "source_url": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
+      "end_date": "2027-03-31",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": false,
@@ -4305,7 +4418,8 @@
       "wallet_id": "",
       "is_movie_general": true,
       "min_spend_amount": 0,
-      "cap_group_id": "hsbc_liveplus_3"
+      "cap_group_id": "hsbc_liveplus_3",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c33",
@@ -4334,8 +4448,8 @@
       ],
       "eligible_scope": "於日本、新加坡、馬來西亞、越南、菲律賓、印尼、斯里蘭卡當地實體餐廳直刷實體卡。",
       "excluded_note": "⚠️ 精選7國不含韓國與泰國；切勿綁行動支付以免喪失餐飲MCC判定。",
-      "end_date": "2027/03/31",
-      "source_url": "https://www.hsbc.com.tw/credit-cards/products/liveplus/",
+      "end_date": "2027-03-31",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費（淨賺約 4.38%）",
@@ -4366,7 +4480,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "hsbc_liveplus_3"
+      "cap_group_id": "hsbc_liveplus_3",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c34",
@@ -4855,14 +4970,14 @@
       ],
       "rate_num": 10,
       "rate_text": "10% 刷卡金（免自扣門檻）",
-      "monthly_cap_spend": "每期最高刷 $5,000（上限 $500）",
+      "monthly_cap_spend": "寵物 10% 月刷 $4,210 封頂",
       "condition_tags": [
         "無腦刷"
       ],
       "eligible_scope": "僅限寵物公園、東森寵物、魚中魚、汪喵星球、肉球世界及帳單顯示「動物醫院／寵物醫院」交易。",
       "excluded_note": "限一次付清；除牧羊人四品牌與肉球世界外，排除第三方與行動支付。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.feib.com.tw/upload/creditcard/YACard/page2.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -4870,7 +4985,7 @@
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 5000,
+      "monthly_cap_num": 4210,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "",
@@ -4891,7 +5006,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c40"
+      "cap_group_id": "c40",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c41",
@@ -4936,8 +5052,8 @@
       ],
       "eligible_scope": "國內實體餐廳、母嬰藥局、愛買/美廉社/小北、加油/充電/Uber/Bolt、遠傳/台哥大代扣與教育健身。",
       "excluded_note": "⚠️ 須「遠銀一般帳戶自扣（嚴格排除 Bankee）」＋次期一般消費滿 3,000 元；排除LINE Pay/街口、分期與中華電信。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.feib.com.tw/upload/creditcard/YACard/page2.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -4973,12 +5089,13 @@
       "ride_platforms": [
         "uber_ride",
         "bolt"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c42",
       "bank": "遠東商銀",
-      "card_name": "遠銀快樂卡（JCB 晶緻悠遊聯名卡）",
+      "card_name": "遠銀快樂卡（JCB 悠遊卡・指定日常／LINE Pay 滿 $5,000 送 $300＝6%）",
       "card_type": "信用卡",
       "category": "量販百貨",
       "only_specific": true,
@@ -4995,34 +5112,31 @@
         "UNIQLO",
         "NET",
         "ZARA",
-        "屈臣氏",
-        "康是美",
-        "寶雅",
         "LINE Pay",
         "悠遊卡",
         "自動加值"
       ],
-      "rate_num": 5,
-      "rate_text": "指定百貨／網購／服飾藥妝／LINE Pay 5% 刷卡金（悠遊卡自動加值另 5%）",
-      "monthly_cap_spend": "每月最高刷 $6,000（上限 $300）",
+      "rate_num": 6.0,
+      "rate_text": "指定日常／LINE Pay 滿 $5,000 送 $300（6%，限量 15,000 名登錄）",
+      "monthly_cap_spend": "滿 $5,000 送 $300（限量 15,000 名登錄）",
       "condition_tags": [
         "需登錄",
         "限指定支付"
       ],
-      "eligible_scope": "SOGO／遠百／巨城／愛買、momo／蝦皮／酷澎、UNIQLO／NET／ZARA、屈臣氏／康是美／寶雅及 LINE Pay 一般消費 5%；另屬 JCB 晶緻悠遊聯名卡，適用 JCB 悠遊自動加值 10%（每卡年限 3 次）與遠銀悠遊加值 5%。",
-      "excluded_note": "須當月登錄（限1萬名）；排除LINE Pay以外行動支付（含HG Pay）與LINE Pay生活繳費。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.feib.com.tw/activity?id=1980",
+      "eligible_scope": "2027 H1 改制：指定日常／LINE Pay 累積滿 $5,000 登錄送 $300（6%，限量 15,000 名）。日常冷凍僅建議留 JCB 悠遊卡自動加值 10% 搶登。",
+      "excluded_note": "2027 H1 移除屈臣氏、康是美、寶雅；門檻改為滿 $5,000 限量登錄。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": true,
       "best_path": "LINE Pay → 綁定遠東快樂卡（須當月登錄）",
       "path_type": "bypass",
-      "min_spend": "無低消（須當月登錄）",
-      "min_spend_per_tx_num": 0,
+      "min_spend": "單月累積滿 $5,000",
+      "min_spend_per_tx_num": 5000,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 6000,
+      "monthly_cap_num": 5000,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "LINE Pay",
@@ -5049,7 +5163,8 @@
       ],
       "wallet_id": "LINE Pay",
       "min_spend_amount": 0,
-      "cap_group_id": "feib_happy_5"
+      "cap_group_id": "feib_happy_5",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c43",
@@ -5074,10 +5189,10 @@
       "condition_tags": [
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "台哥大本人門號 5G 電信費自動代扣享 3.5%（須北富銀自扣且當期刷滿 5,000 元）。",
+      "eligible_scope": "2027 H1 續期！台哥大本人門號 5G 電信費自動代扣享 3.5%（4G 2%，須北富銀自扣且當期一般消費滿 5,000 元）。",
       "excluded_note": "未滿5,000元僅基本1%；現金回饋限次6期折抵逾期歸零；特店分期0回饋。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.fubon.com/banking/Personal/credit_card/all_card/OpenPossible/OpenPossible.htm",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.taiwanmobile.com/csonline/plcc/open_possible.html",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -5098,7 +5213,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T17:25:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -5112,7 +5227,7 @@
     {
       "id": "c43_charge",
       "bank": "台北富邦",
-      "card_name": "富邦台哥大聯名卡（MyCharge 充電站 10%）",
+      "card_name": "富邦台哥大聯名卡（MyCharge 充電／USPACE 停車 10%）",
       "card_type": "信用卡",
       "category": "交通加油醫療",
       "only_specific": true,
@@ -5121,21 +5236,23 @@
       "path_type": "direct",
       "keywords": [
         "MyCharge",
+        "USPACE",
         "充電",
+        "停車",
         "電動車",
         "Tesla",
         "特斯拉"
       ],
       "rate_num": 10,
-      "rate_text": "MyCharge 電動車充電 10% 現金回饋無上限",
+      "rate_text": "MyCharge 電動車充電與 USPACE 停車 10% 現金回饋（須自扣且當期滿 $5,000）",
       "monthly_cap_spend": "每期最高刷 $20,000（5G 上限 $500）",
       "condition_tags": [
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "僅限 MyCharge 合作充電站消費享 10% 無上限（須自扣且當期刷滿 5,000 元）。",
+      "eligible_scope": "2027 H1 續期！MyCharge 合作充電站與 USPACE 停車消費享 10%（須北富銀自扣且當期一般消費滿 5,000 元）。",
       "excluded_note": "未滿5,000元僅基本1%；現金回饋限次6期折抵逾期歸零；特店分期0回饋。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.fubon.com/banking/Personal/credit_card/all_card/OpenPossible/OpenPossible.htm",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.taiwanmobile.com/csonline/plcc/open_possible.html",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -5156,7 +5273,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T17:25:00+08:00",
       "channel_type": "offline_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -5170,30 +5287,35 @@
     {
       "id": "c44",
       "bank": "台北富邦",
-      "card_name": "富邦台哥大聯名卡（國內超商／加油／AI 2%）",
+      "card_name": "富邦台哥大聯名卡（交通加油／影音娛樂／myfone 3%）",
       "card_type": "信用卡",
-      "category": "超商",
+      "category": "交通加油醫療",
       "only_specific": false,
       "keywords": [
-        "超商",
-        "7-11",
-        "全家",
         "加油",
         "中油",
         "台塑",
-        "AI",
-        "ChatGPT"
+        "捷運",
+        "YouBike",
+        "共享",
+        "交通",
+        "myfone",
+        "影音",
+        "Netflix",
+        "Spotify",
+        "Disney+",
+        "電信代付"
       ],
-      "rate_num": 2,
-      "rate_text": "國內 7-11／全家實體、加油站與五大 AI 工具 2% 現金（當期須刷滿 $5,000）",
+      "rate_num": 3,
+      "rate_text": "交通運輸（加油／捷運／YouBike／共享）、影音娛樂與 myfone／電信代付 3%（當期須刷滿 $5,000）",
       "monthly_cap_spend": "每期最高刷 $60,000（加碼上限 $600）",
       "condition_tags": [
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "國內 7-11／全家實體、加油站（MCC 5541/5542）與五大 AI 工具享 2%。",
-      "excluded_note": "超商不含代收稅費；排除歐盟實體、全聯與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.fubon.com/banking/Personal/credit_card/all_card/OpenPossible/OpenPossible.htm",
+      "eligible_scope": "2027 H1 新制！交通運輸（加油站、捷運、YouBike、共享汽機車）、指定影音娛樂與 myfone／電信代付享 3%（須北富銀自扣且當期一般消費滿 5,000 元）。",
+      "excluded_note": "⚠️ 2027 H1 已正式移除 7-11／全家兩大超商 2% 加碼！超商消費僅計一般自扣 1%（且不含代收稅費）；排除歐盟／澳紐實體與特店分期。",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.taiwanmobile.com/csonline/plcc/open_possible.html",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "",
@@ -5216,8 +5338,8 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
-      "channel_type": "offline_only",
+      "updated_at": "2027-01-01T17:25:00+08:00",
+      "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
       "valid_month_days": null,
@@ -5246,10 +5368,10 @@
       "condition_tags": [
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "海外外幣一般消費 2%（當期帳單須新增消費滿 5,000 元）。",
-      "excluded_note": "超商不含代收稅費；排除歐盟實體、全聯與特店分期。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.fubon.com/banking/Personal/credit_card/all_card/OpenPossible/OpenPossible.htm",
+      "eligible_scope": "2027 H1 續期！海外外幣一般消費 2%（含淘寶／天貓，須北富銀自扣且當期帳單新增消費滿 5,000 元）。",
+      "excluded_note": "排除歐盟與澳紐地區實體消費、全聯與特店分期；未扣 1.5% 海外手續費。",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.taiwanmobile.com/csonline/plcc/open_possible.html",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費",
@@ -5272,7 +5394,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T17:25:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -5361,21 +5483,21 @@
       ],
       "rate_num": 4,
       "rate_text": "12 大行動支付 4% 現金點（國外 2%／國內一般 0.7% 無上限）",
-      "monthly_cap_spend": "每季最高刷 $9,090（每季上限 300 點）",
+      "monthly_cap_spend": "行動支付 4% 月刷 $9,090 封頂",
       "condition_tags": [
         "需登錄",
         "限指定支付"
       ],
       "eligible_scope": "12大行動支付單月累計滿3,000元且每月登錄享4%（免凱基自扣）。",
       "excluded_note": "排除超商、停車、全聯/大全聯（含全支付於全聯）與分期；滿500點兌換（2024核卡點數12/31歸零）。",
-      "end_date": "2026/12/31",
+      "end_date": "2027-12-31",
       "source_url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": true,
       "best_path": "LINE Pay／街口支付／悠遊付 → 綁定凱基魔 BUY 卡（避開 Google Pay 感應與全支付）",
       "path_type": "bypass",
-      "min_spend": "當月行動支付累滿 $3,000",
+      "min_spend": "單月行動支付累積滿 $3,000（須登錄）",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
@@ -5421,7 +5543,8 @@
       ],
       "wallet_id": "LINE Pay",
       "min_spend_amount": 0,
-      "cap_group_id": "c46"
+      "cap_group_id": "c46",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c47",
@@ -5846,8 +5969,8 @@
       ],
       "eligible_scope": "屈臣氏／康是美／大樹／杏一／丁丁等 10 大藥妝藥局享 5%；馬偕醫院滿萬享 3–12 期 0 利率。",
       "excluded_note": "藥妝排除百貨商場門市與第三方支付；國內一般1%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.bankchb.com/frontend/bonusDetail.jsp?id=3390",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.bankchb.com/frontend/mashup.jsp?funcId=84fdc35817",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -5870,7 +5993,7 @@
       ],
       "fx_fee_note": "",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "offline_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -5902,8 +6025,8 @@
       ],
       "eligible_scope": "國外外幣一般消費 3% 無上限。",
       "excluded_note": "藥妝排除百貨商場門市與第三方支付；國內一般1%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.bankchb.com/frontend/bonusDetail.jsp?id=3390",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.bankchb.com/frontend/mashup.jsp?funcId=84fdc35817",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": false,
@@ -5926,7 +6049,7 @@
       ],
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -6203,13 +6326,13 @@
       ],
       "rate_num": 11,
       "rate_text": "6 大行動支付／綠能／遊戲影音 11% 現金（國內外一般 1% 無上限）",
-      "monthly_cap_spend": "每期最高刷 $1,000（加碼上限 $100）",
+      "monthly_cap_spend": "各類加碼上限 $100（每項刷 $1,000 封頂）",
       "condition_tags": [
         "限指定支付"
       ],
       "eligible_scope": "LINE Pay/街口/悠遊付/icash Pay/歐付寶/台灣Pay掃碼、綠能充電與指定遊戲影音（當期一般消費須入帳滿2,999元）。",
       "excluded_note": "不含Google Pay／Samsung Pay（僅1%）；排除icash Pay超商、繳費與小額支付。",
-      "end_date": "2026/12/31",
+      "end_date": "2027-06-30",
       "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/kanahei",
       "scope_type": "merchant_only",
       "small_payment_ok": true,
@@ -6255,7 +6378,8 @@
       ],
       "wallet_id": "LINE Pay",
       "min_spend_amount": 0,
-      "cap_group_id": "tcb_kanahei_11"
+      "cap_group_id": "tcb_kanahei_11",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "c56",
@@ -6495,9 +6619,9 @@
         "無腦刷"
       ],
       "eligible_scope": "海外外幣實體與線上消費（含歐洲實體），僅須申請電子帳單（免一銀／iLEO 帳戶自扣）即可享舊戶 4% 回饋（加碼 2% 上限 $1,000／期）。",
-      "excluded_note": "水電瓦斯電信等生活繳費為0%（排除）；2027年起紅利停車取消台灣聯通且高鐵升等停辦。",
-      "end_date": "2026/12/31",
-      "source_url": "https://card.firstbank.com.tw/sites/card/zh_TW/1565690686039",
+      "excluded_note": "歐盟實體消費同享回饋；若無一銀帳戶則不含 iLEO 加碼。 水電瓦斯電信等生活繳費為0%（排除）；2027年起紅利停車取消台灣聯通且高鐵升等停辦。",
+      "end_date": "2027-12-31",
+      "source_url": "https://lazymoney.tw/credit-cards/channel/overseas",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費",
@@ -6520,7 +6644,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -6675,8 +6799,8 @@
       ],
       "eligible_scope": "11 大指定旅遊平台線上刷卡享 5%（須電子帳單＋帳戶自扣）。",
       "excluded_note": "網購排除LINE Pay／街口等第三方支付；務必關閉單筆滿3千自動分3期否則變0%回饋。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happycombo",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy2",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費（淨賺約 3.5%）",
@@ -6699,7 +6823,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "online_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -6749,8 +6873,8 @@
       ],
       "eligible_scope": "國內外一般網購、串流影音與乘車 APP（含 LINE GO、Uber 叫車、台灣大車隊、yoxi、台灣 Bolt、大都會 55178、Uber Eats）享 2.5% 現金回饋（須電子帳單＋帳戶自扣）。",
       "excluded_note": "網購排除LINE Pay／街口等第三方支付；務必關閉單筆滿3千自動分3期否則變0%回饋。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happycombo",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy2",
       "scope_type": "general",
       "fx_fee_exempt": false,
       "fx_fee_note": "若境外請款收 1.5% 海外手續費（淨賺約 1%）",
@@ -6773,7 +6897,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "online_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -7054,8 +7178,8 @@
       ],
       "eligible_scope": "日本與泰國當地實體及外幣消費 2.5% 無上限。",
       "excluded_note": "YOLO/TGIF於12/27收攤；僅扣主帳戶（不含口袋帳戶）。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.linebank.com.tw/notice/events/1187189",
+      "end_date": "2027-06-30",
+      "source_url": "https://finfin.tw/financial-products/line-bank-debit-card-cashback-2027-h1",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
       "fx_fee_note": "未扣 1.5% 海外手續費",
@@ -7078,7 +7202,7 @@
         "google_pay",
         "samsung_pay"
       ],
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -7180,7 +7304,7 @@
     {
       "id": "c64_overseas",
       "bank": "將來銀行",
-      "card_name": "將來將將卡／大將卡（海外外幣 2.5%～5%）",
+      "card_name": "將來將將卡（達 30 萬資產・海外外幣 2.5% 無上限）",
       "card_type": "簽帳金融卡",
       "category": "旅遊海外",
       "only_specific": false,
@@ -7193,18 +7317,18 @@
         "歐洲",
         "旅遊海外"
       ],
-      "rate_num": 5,
-      "rate_text": "將將卡海外單筆滿千登錄 5%（上限 $4,000）；大將卡海外 2.5% 無上限",
+      "rate_num": 2.5,
+      "rate_text": "達 30 萬資產任務海外外幣 2.5% 無上限（未達 0.5%）",
       "monthly_cap_spend": "每月最高刷 $4,000（大將卡無上限）",
       "condition_tags": [
         "需登錄",
         "需數位帳戶任務",
         "限指定支付"
       ],
-      "eligible_scope": "海外實體與外幣線上消費享將將卡滿千 5% 或大將卡 2.5% 無上限。",
+      "eligible_scope": "2027 H1：原 5% 理想生活已取消；達成將來銀行 30 萬資產任務享海外外幣消費（含國外實體與國外網購）2.5% N點無上限。",
       "excluded_note": "將將卡基本0.5%未滿100元為0點；折抵N點須於刷卡前開啟APP開關。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1186",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1288",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": true,
@@ -7232,7 +7356,7 @@
       ],
       "fx_fee_note": "未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -7250,7 +7374,7 @@
     {
       "id": "c64_dom",
       "bank": "將來銀行",
-      "card_name": "將來大將卡（國內一般消費 1.5% 無上限）",
+      "card_name": "將來將將卡（達 30 萬資產・國內一般 1.5% 無上限）",
       "card_type": "簽帳金融卡",
       "category": "國內一般",
       "only_specific": false,
@@ -7261,16 +7385,16 @@
         "大將卡"
       ],
       "rate_num": 1.5,
-      "rate_text": "大將卡（達資產門檻）國內一般消費 1.5% N 點無上限",
+      "rate_text": "達 30 萬資產任務國內一般 1.5% 無上限（未達 0.5%）",
       "monthly_cap_spend": "無上限",
       "condition_tags": [
         "無腦刷",
         "需數位帳戶任務"
       ],
-      "eligible_scope": "國內不限通路一般消費 1.5% 無上限。",
+      "eligible_scope": "2027 H1：原 5% 理想生活已取消；達成將來銀行 30 萬資產任務享國內一般消費 1.5% N點無上限。",
       "excluded_note": "將將卡基本0.5%未滿100元為0點；折抵N點須於刷卡前開啟APP開關。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1186",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.nextbank.com.tw/announcement/45c1e31fa40000000285cadc56793797/event1288",
       "scope_type": "general",
       "small_payment_ok": false,
       "small_payment_bypass": true,
@@ -7298,7 +7422,7 @@
       ],
       "fx_fee_note": "",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-11T22:55:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -7784,9 +7908,9 @@
         "需登錄",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "館外實體餐廳直刷（MCC 5811–5814），無當期帳單低消門檻，須登錄（不限名額）＋電子帳單＋永豐／京城帳戶自扣。",
+      "eligible_scope": "2027 H1 續期！館外實體餐廳直刷（MCC 5811–5814），無當期帳單低消門檻，須重新登錄（不限名額）＋電子帳單＋永豐帳戶自扣。",
       "excluded_note": "排除百貨／飯店內餐廳、外送平台、綁定行動支付／第三方支付及小額支付速食手搖飲。",
-      "end_date": "2026/12/31",
+      "end_date": "2027/06/30",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "general",
       "small_payment_ok": false,
@@ -7816,7 +7940,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "sinopac_mitsui_7"
+      "cap_group_id": "sinopac_mitsui_7",
+      "updated_at": "2027-01-01T17:25:00+08:00"
     },
     {
       "id": "c71",
@@ -7841,9 +7966,9 @@
         "需帳戶自動扣繳",
         "限指定支付"
       ],
-      "eligible_scope": "全盈+PAY 綁卡於全家便利商店、PChome、屈臣氏等合作通路一般商品消費（免低消，須登錄＋電子帳單＋永豐／京城自扣）。",
-      "excluded_note": "⚠️ 全家繳費稅等代收代付、水電費一律排除不計回饋。 💡 若用於 TWQR 掃碼，須店家 TWQR 有開通信用卡收單。",
-      "end_date": "2026/12/31",
+      "eligible_scope": "2027 H1 續期！全盈+PAY 綁卡於全家便利商店、PChome、屈臣氏等合作通路一般商品消費（免低消，須重新登錄＋電子帳單＋永豐自扣）。",
+      "excluded_note": "⚠️ 官網條款明列排除全家繳費稅等代收代付、水電費（2027 實測是否認列請先小額測試）。💡 若用於 TWQR 掃碼，須店家 TWQR 有開通信用卡收單。",
+      "end_date": "2027/06/30",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "merchant_only",
       "small_payment_ok": true,
@@ -7878,7 +8003,7 @@
       "wallet_id": "全盈+PAY",
       "min_spend_amount": 0,
       "cap_group_id": "sinopac_mitsui_7",
-      "updated_at": "2026-12-29T20:05:00+08:00"
+      "updated_at": "2027-01-01T17:25:00+08:00"
     },
     {
       "id": "c72",
@@ -7898,14 +8023,14 @@
         "百貨"
       ],
       "rate_num": 1,
-      "rate_text": "館內 0.5%–1% 豐點無上限（林口／台南免費停車 2 小時＋85 折起＋冬祭每日最高 1,200 元）",
+      "rate_text": "館內 0.5%–1% 豐點無上限（林口／台南免費停車 2 小時＋館內 85 折起至 2027/12/31；冬祭至 2027/01/03）",
       "monthly_cap_spend": "無上限（冬祭每日最高贈 $1,200）",
       "condition_tags": [
         "無腦刷"
       ],
       "eligible_scope": "僅限 MITSUI OUTLET PARK 林口、台中港、台南三館開立三井發票專櫃；館外一般消費 0.3% 無上限。本卡為 JCB 晶緻悠遊聯名卡，亦適用 JCB 悠遊自動加值 10% 搶登活動。",
       "excluded_note": "不含台灣 LaLaport 南港／台中，亦排除館內 UNIQLO/GU/MUJI/Starbucks/7-11/威秀等非三井發票專櫃與 LINE Pay；分期 0 豐點。",
-      "end_date": "2027/01/03",
+      "end_date": "2027/12/31",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
@@ -7935,7 +8060,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c72"
+      "cap_group_id": "c72",
+      "updated_at": "2027-01-01T17:25:00+08:00"
     },
     {
       "id": "c73",
@@ -7959,9 +8085,9 @@
         "需登錄",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "限 JCB 卡於日本、韓國、泰國實體店每季累積滿 30,000 元（12/21 10:00 登錄限 3,000 名＋自扣）；日本指定三井另有折扣與購物券。",
+      "eligible_scope": "2027 H1 續期！限 JCB 卡於日本、韓國、泰國實體店每季累積滿 30,000 元（2027/03/17、06/17 10:00 登錄＋自扣）；日本指定三井另有折扣與購物券。",
       "excluded_note": "排除英國與歐盟 27 國實體交易及非日韓泰消費。",
-      "end_date": "2026/12/31",
+      "end_date": "2027/06/30",
       "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "scope_type": "merchant_only",
       "fx_fee_exempt": false,
@@ -7993,7 +8119,8 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "c73"
+      "cap_group_id": "c73",
+      "updated_at": "2027-01-01T17:25:00+08:00"
     },
     {
       "id": "c74",
@@ -10021,9 +10148,9 @@
         "需登錄"
       ],
       "eligible_scope": "麥當勞、肯德基、必勝客、達美樂、星巴克、路易莎（另每月 22 日登錄 MOS Order 儲值享 5%）。",
-      "excluded_note": "須登錄＋電子帳單；非上述 6 品牌之一般 NCCC 店家仍排除。",
-      "end_date": "2026/12/31",
-      "source_url": "https://webar.firstbank.com.tw/taoyuan/indexA",
+      "excluded_note": "歐盟實體消費同享回饋；若無一銀帳戶則不含 iLEO 加碼。 須登錄＋電子帳單；非上述 6 品牌之一般 NCCC 店家仍排除。",
+      "end_date": "2027-12-31",
+      "source_url": "https://lazymoney.tw/credit-cards/channel/overseas",
       "min_spend": "無低消（須登錄＋電子帳單）",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
@@ -10049,12 +10176,13 @@
       "supported_wallets": [],
       "wallet_id": "",
       "min_spend_amount": 0,
-      "cap_group_id": "promo12"
+      "cap_group_id": "promo12",
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "promo13",
       "bank": "台新銀行",
-      "card_name": "台新 Richart 卡｜Richart Life 領券 LINE Pay 加碼 3.8%",
+      "card_name": "台新 Richart 卡｜Pay 著刷（LINE Pay 領券 3.0%／全盈+PAY 2.3%）",
       "card_type": "信用卡",
       "category": "行動支付",
       "only_specific": true,
@@ -10074,25 +10202,28 @@
         "飲料店",
         "咖啡",
         "速食",
-        "速食店"
+        "速食店",
+        "全盈+PAY",
+        "全盈PAY",
+        "Pay著刷"
       ],
-      "rate_num": 3.8,
-      "rate_text": "Pay 著刷 LINE Pay 2.3%＋領券加碼 1.5% ＝ 最高 3.8%",
-      "monthly_cap_spend": "每月最高刷 $33,333（上限 500 點）",
+      "rate_num": 3.0,
+      "rate_text": "LINE Pay 2.3%＋領券加碼 0.7% ＝ 3.0%（全盈+PAY 2.3%）",
+      "monthly_cap_spend": "LINE Pay 領券加碼上限 300 點／月（刷 $42,857 封頂）",
       "condition_tags": [
         "需登錄",
         "需切換權益",
         "需帳戶自動扣繳"
       ],
-      "eligible_scope": "支援 LINE Pay 之手搖飲、咖啡、速食、餐廳與一般消費（可成功繞過 NCCC 排除）。",
-      "excluded_note": "須領券＋台新帳戶自扣＋綁定台新官方 LINE 個人化服務；排除四大超商與繳稅費。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
+      "eligible_scope": "2027 Q1 切換「Pay 著刷」：綁 LINE Pay 享 2.3%，於 Richart Life App 領券加碼 +0.7% 合計最高 3.0%（加碼月上限 300 點）；綁全盈+PAY 享 2.3%。須設定台新帳戶自動扣繳。",
+      "excluded_note": "2027/1/1 起 LINE Pay 領券加碼由 1.5% 調整為 0.7%（上限 300 點）；未領券僅 2.3%。",
+      "end_date": "2027-03-31",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
       "min_spend": "無低消（須領券＋自扣）",
       "min_spend_per_tx_num": 0,
       "per_tx_cap_spend": "無單筆上限",
       "per_tx_cap_num": 0,
-      "monthly_cap_num": 33333,
+      "monthly_cap_num": 42857,
       "stack_layer": "funding",
       "funding_type": "credit_card",
       "stack_wallet": "LINE Pay",
@@ -10130,7 +10261,8 @@
       "cap_group_id": [
         "taishin_lp_coupon_15",
         "taishin_pay_23"
-      ]
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
     },
     {
       "id": "promo13_mos_fri",
@@ -11749,7 +11881,7 @@
       "per_tx_cap_num": 0,
       "monthly_cap_spend": "無上限",
       "monthly_cap_num": 0,
-      "eligible_scope": "國內一般刷卡消費（含台灣高鐵官網／T-EX／車站購票、台鐵與日常消費）。",
+      "eligible_scope": "國內一般刷卡消費（含台灣高鐵官網／T-EX／車站購票、台鐵與日常消費）。 2027 全年續享；2027/1–4 月登錄集刷 5 筆滿 $888 再加碼 +2%。",
       "excluded_note": "不含永續特約通路 10%（僅限 Tesla／Gogoro／綠藤生機等）與海外 5%；原 2026/8/31 前高鐵加碼檔期已過期。",
       "condition_tags": [
         "無腦刷",
@@ -11771,9 +11903,9 @@
       "stack_wallet": "",
       "stack_wallets": [],
       "short_label": "星展 eco 卡",
-      "end_date": "2026/12/31",
+      "end_date": "2027-12-31",
       "source_url": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
-      "updated_at": "2026-12-11T22:40:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "both",
       "valid_days": null,
       "valid_time_range": null,
@@ -11988,13 +12120,13 @@
       ],
       "rate_num": 11,
       "rate_text": "6 大行動支付／綠能／遊戲影音 11% 現金（國內外一般 1% 無上限）",
-      "monthly_cap_spend": "每期最高刷 $1,000（加碼上限 $100）",
+      "monthly_cap_spend": "各類加碼上限 $100（每項刷 $1,000 封頂）",
       "condition_tags": [
         "限指定支付"
       ],
       "eligible_scope": "指定遊戲平台（Steam／Nintendo／PlayStation 等）與串流影音線上刷卡享 11%（須當期一般消費滿 $2,999，加碼上限 $100）。",
       "excluded_note": "不含台灣高鐵與一般國內實體刷卡；當期一般消費須入帳滿 $2,999。",
-      "end_date": "2026/12/31",
+      "end_date": "2027-06-30",
       "source_url": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview/kanahei",
       "scope_type": "merchant_only",
       "small_payment_ok": false,
@@ -12018,7 +12150,7 @@
       ],
       "fx_fee_note": "海外請款未扣 1.5% 海外手續費",
       "fx_fee_exempt": false,
-      "updated_at": "2026-12-12T01:08:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "channel_type": "online_only",
       "valid_days": null,
       "valid_time_range": null,
@@ -12804,7 +12936,10 @@
         "影城",
         "電影",
         "看電影",
-        "電影票"
+        "電影票",
+        "美廉社",
+        "秀泰影城",
+        "好樂迪"
       ],
       "rate_num": 3.5,
       "rate_text": "簡單選 3%／任意選 3.5%／UP 選 4.5% 玉山 e point（須電子帳單＋玉山自扣）",
@@ -12815,9 +12950,9 @@
         "需帳戶自動扣繳"
       ],
       "eligible_scope": "玉山 Unicard 百大特店「精選商家」明確涵蓋威秀影城、國賓影城、新光影城（不含秀泰影城）；現場刷卡購票與影城官網／APP 網路訂票皆適用。",
-      "excluded_note": "排除 ez訂等委託代售平台；若影城位於百貨商場內致帳單名稱顯示為百貨（如新光三越館內之新光影城），將不認列影城特店加碼。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "excluded_note": "2027 H1 異動：移除街口支付、屈臣氏、昇恆昌；新增美廉社、秀泰影城、好樂迪。UP 選調漲至 199 點／月（月刷逾 $19,900 才划算），任意選月上限約刷 $40,000。 排除 ez訂等委託代售平台；若影城位於百貨商場內致帳單名稱顯示為百貨（如新光三越館內之新光影城），將不認列影城特店加碼。",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "merchant_only",
       "theater_ids": [
         "vieshow",
@@ -12851,7 +12986,7 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "min_spend_amount": 0,
       "cap_group_id": "esun_unicard_bonus"
     },
@@ -12892,8 +13027,8 @@
       ],
       "eligible_scope": "全台電影院官網、官方 APP 及 ez訂線上刷卡購票均認列網路消費 3%（基本 1% 無上限＋網購加碼 2%），須申辦帳單 e 化＋玉山自扣。",
       "excluded_note": "僅限官網／APP／ez訂線上訂票；現場臨櫃直刷實體卡僅享一般消費 1%。",
-      "end_date": "2027/02/28",
-      "source_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
+      "end_date": "2027-02-28",
+      "source_url": "https://www.bnext.com.tw/article/93705/2027-recommended-credit-card",
       "scope_type": "general",
       "is_movie_general": true,
       "small_payment_ok": false,
@@ -12923,7 +13058,7 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "min_spend_amount": 0,
       "cap_group_id": "esun_ubear_online"
     },
@@ -12964,8 +13099,8 @@
       ],
       "eligible_scope": "全台電影院官網、官方 APP 與 ez訂線上刷卡購票認列國內一般網購 2.5%（須電子帳單＋帳戶自扣）。",
       "excluded_note": "限影城官網／APP／ez訂線上輸入卡號刷卡，排除 LINE Pay／街口等第三方支付與現場臨櫃；單筆滿 $3,000 務必關閉自動分 3 期以免變 0%。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy2",
       "scope_type": "general",
       "is_movie_general": true,
       "small_payment_ok": false,
@@ -12993,7 +13128,7 @@
       "requires_merchant_support": false,
       "supported_wallets": [],
       "wallet_id": "",
-      "updated_at": "2026-12-17T00:05:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "min_spend_amount": 0,
       "cap_group_id": "mega_happy_ec"
     },
@@ -13093,8 +13228,8 @@
       ],
       "eligible_scope": "遠銀快樂卡（JCB 晶緻悠遊聯名卡）當月登錄享悠遊卡自動加值 5% 刷卡金（上限 $50／月，可刷 $1,000）；若同月搶到 JCB 悠遊自動加值 10%（上限 $50），兩者可併享最高 15%！",
       "excluded_note": "須當月完成遠銀登錄；JCB 10% 須另於每月 1／11／21 日 09:00 搶登（2026 全年每卡限 3 次）；不含代收繳費與儲值。",
-      "end_date": "2026/12/31",
-      "source_url": "https://www.feib.com.tw/upload/creditcard/HappyCard/index.html",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": true,
@@ -13121,7 +13256,7 @@
         "悠遊卡"
       ],
       "wallet_id": "悠遊卡",
-      "updated_at": "2026-12-18T19:20:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "cap_group_id": "cvs_feib_happy_easycard"
     },
     {
@@ -13159,8 +13294,8 @@
       ],
       "eligible_scope": "四大超商（7-11／全家／萊爾富／OK）直接嗶永豐大戶卡悠遊卡觸發自動加值，享大戶等級 3%（月上限 $100）或大戶 Plus 5%（月上限 $500），免登錄、免低消。",
       "excluded_note": "須維持 DAWHO 大戶／大戶 Plus 等級並設定永豐帳戶自扣；僅限悠遊卡自動加值觸發（直接刷實體卡超商無回饋，亦不含代收繳費與儲值）。",
-      "end_date": "2026/12/31",
-      "source_url": "https://dawho.tw/hot/2026h2offer/",
+      "end_date": "2027-06-30",
+      "source_url": "https://cardli.app/guides/2027-credit-card-changes.html",
       "scope_type": "general",
       "small_payment_ok": true,
       "small_payment_bypass": true,
@@ -13187,7 +13322,7 @@
         "悠遊卡"
       ],
       "wallet_id": "悠遊卡",
-      "updated_at": "2026-12-18T19:20:00+08:00",
+      "updated_at": "2027-01-01T13:05:00+08:00",
       "cap_group_id": "sinopac_dawho_bonus"
     },
     {
@@ -13247,48 +13382,6 @@
       "best_path": "全電商／PXGo 線上結帳選【全支付】單筆滿 $2,000 並完成活動登記（5%，可疊加王道簽帳卡 6%）",
       "cap_group_id": "pxec_pxpay_2000",
       "updated_at": "2026-12-24T12:18:00+08:00"
-    },
-    {
-      "id": "daily_1798124089267_1",
-      "bank": "台新銀行",
-      "card_name": "Richart卡（2027綁LINE Pay縮水異動）",
-      "card_type": "信用卡",
-      "category": "行動支付",
-      "only_specific": true,
-      "scope_type": "merchant_only",
-      "is_limited_promo": true,
-      "small_payment_ok": false,
-      "small_payment_bypass": false,
-      "trust_level": "✅ 官方明列",
-      "best_path": "2027/1/1起Richart卡綁LINE Pay回饋大降0.8%，建議改用玉山Unicard或遠銀快樂卡等替代",
-      "path_type": "direct",
-      "keywords": [
-        "台新Richart卡",
-        "LINE Pay",
-        "2027縮水"
-      ],
-      "rate_num": 0.7,
-      "rate_text": "2027/1/1起LINE Pay綁卡縮水為0.7%（上限300點）",
-      "min_spend": "無低消",
-      "min_spend_per_tx_num": 0,
-      "per_tx_cap_spend": "無單筆上限",
-      "per_tx_cap_num": 0,
-      "monthly_cap_spend": "最高刷 $42,857",
-      "monthly_cap_num": 42857,
-      "condition_tags": [
-        "2027縮水提醒",
-        "限指定支付"
-      ],
-      "eligible_scope": "2027/1/1起Richart卡綁LINE Pay回饋大降0.8%，建議改用玉山Unicard或遠銀快樂卡等替代",
-      "excluded_note": "2027/1/1起生效之權益縮水提醒；實際消費建議優先改用較高回饋卡片。",
-      "end_date": "2027-12-31",
-      "source_url": "https://finfin.tw/credit-card-offers/2027-changes",
-      "channel_type": "both",
-      "region_scope": "domestic",
-      "supported_wallets": [
-        "LINE Pay"
-      ],
-      "updated_at": "2026-12-25T20:56:00+08:00"
     },
     {
       "id": "daily_1798124089267_2",
@@ -13637,207 +13730,483 @@
       "wallet_id": "iPASS MONEY",
       "cap_group_id": "ipass_qsquare_20pct",
       "updated_at": "2026-12-29T20:05:00+08:00"
+    },
+    {
+      "id": "c41_overseas",
+      "bank": "遠東商銀",
+      "card_name": "遠銀樂家+卡（海外外幣消費 2.5% 無上限）",
+      "card_type": "信用卡",
+      "category": "海外消費",
+      "only_specific": false,
+      "keywords": [
+        "海外",
+        "國外",
+        "外幣",
+        "日本",
+        "韓國",
+        "歐洲",
+        "美國",
+        "海外網購",
+        "PayPal",
+        "一般消費",
+        "遠銀",
+        "樂家卡"
+      ],
+      "rate_num": 2.5,
+      "rate_text": "海外外幣消費 2.5% 無上限（須遠銀帳戶自扣）",
+      "monthly_cap_spend": "回饋無上限",
+      "condition_tags": [
+        "免登錄",
+        "無上限",
+        "需自扣"
+      ],
+      "eligible_scope": "2027 H1 設定遠銀帳戶自動扣繳，海外外幣一般消費（含海外實體與國外網購）享 2.5% 無上限。",
+      "excluded_note": "海外消費須扣 1.5% 國外交易手續費，淨回饋約 1.0%。",
+      "end_date": "2027-06-30",
+      "source_url": "https://www.money101.com.tw/blog/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%84%AA%E6%83%A0%E6%83%85%E5%A0%B1",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "不限金額",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": null,
+      "monthly_cap_num": null,
+      "stack_layer": "card",
+      "stack_wallet": "",
+      "allowed_funding": [],
+      "region_scope": "overseas",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "credit_card"
+      ],
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "fx_fee_note": "海外外幣請款需扣 1.5% 手續費，淨回饋 1.0%",
+      "updated_at": "2027-01-01T13:05:00+08:00"
+    },
+    {
+      "id": "c46_overseas",
+      "bank": "凱基銀行",
+      "card_name": "凱基魔 BUY 卡（國外一般含國外網購 2% 無上限）",
+      "card_type": "信用卡",
+      "category": "海外消費",
+      "only_specific": false,
+      "keywords": [
+        "海外",
+        "國外",
+        "外幣",
+        "海外網購",
+        "國外網購",
+        "PayPal",
+        "日本",
+        "韓國",
+        "歐洲",
+        "美國",
+        "凱基",
+        "魔BUY"
+      ],
+      "rate_num": 2.0,
+      "rate_text": "國外一般消費（含國外網購）2% 無上限",
+      "monthly_cap_spend": "回饋無上限",
+      "condition_tags": [
+        "免登錄",
+        "無上限"
+      ],
+      "eligible_scope": "2027 全年國外一般消費與國外網購享 2% 現金點回饋無上限。",
+      "excluded_note": "海外外幣請款需扣 1.5% 國外交易手續費，淨回饋約 0.5%。",
+      "end_date": "2027-12-31",
+      "source_url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
+      "scope_type": "general",
+      "small_payment_ok": true,
+      "small_payment_bypass": false,
+      "min_spend": "不限金額",
+      "min_spend_per_tx_num": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": null,
+      "monthly_cap_num": null,
+      "stack_layer": "card",
+      "stack_wallet": "",
+      "allowed_funding": [],
+      "region_scope": "overseas",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "credit_card"
+      ],
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "fx_fee_note": "海外外幣請款需扣 1.5% 手續費，淨回饋 0.5%",
+      "updated_at": "2027-01-01T13:05:00+08:00"
+    },
+    {
+      "id": "c63_openwallet_711",
+      "bank": "LINE Bank",
+      "card_name": "LINE Bank 快點卡｜7-11 OPEN 錢包滿 $300 最高 17%",
+      "card_type": "簽帳金融卡",
+      "category": "超商",
+      "only_specific": true,
+      "keywords": [
+        "7-11",
+        "7-ELEVEN",
+        "小七",
+        "統一超商",
+        "OPEN錢包",
+        "OPEN 錢包",
+        "超商",
+        "LINE Bank",
+        "快點卡"
+      ],
+      "rate_num": 17.0,
+      "rate_text": "7-11 綁 OPEN 錢包單筆滿 $300 最高 17%（限量）",
+      "monthly_cap_spend": "依 2027 Q1 活動限量名額",
+      "condition_tags": [
+        "限指定支付",
+        "滿額",
+        "限量"
+      ],
+      "eligible_scope": "2027 Q1 於 7-ELEVEN 實體門市以 OPEN 錢包綁定 LINE Bank 快點卡單筆消費滿 $300，享最高 17% 回饋。",
+      "excluded_note": "須綁定 OPEN 錢包且單筆滿 $300，不含菸品與代收代付；名額有限額滿為止。",
+      "end_date": "2027-03-31",
+      "source_url": "https://finfin.tw/financial-products/line-bank-debit-card-cashback-2027-h1",
+      "scope_type": "merchant_only",
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "min_spend": "單筆滿 $300",
+      "min_spend_per_tx_num": 300,
+      "per_tx_cap_spend": "滿 $300 享最高 17%",
+      "per_tx_cap_num": 300,
+      "monthly_cap_num": 300,
+      "stack_layer": "card",
+      "stack_wallet": "OPEN錢包",
+      "allowed_funding": [],
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "openwallet"
+      ],
+      "channel_type": "offline_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [
+        "OPEN錢包"
+      ],
+      "updated_at": "2027-01-01T13:05:00+08:00"
+    },
+    {
+      "id": "obank_jkopay_2027_5pct",
+      "bank": "王道銀行",
+      "card_name": "王道簽帳金融卡（2027 街口支付加碼 5%）",
+      "card_type": "簽帳金融卡",
+      "category": "行動支付",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": false,
+      "small_payment_ok": true,
+      "small_payment_bypass": true,
+      "trust_level": "✅ 官方明列",
+      "best_path": "街口支付 → 綁定王道簽帳金融卡（筆筆 5% 街口幣，週上限 150 元）",
+      "path_type": "bypass",
+      "keywords": [
+        "王道銀行",
+        "王道簽帳卡",
+        "街口支付",
+        "街口",
+        "行動支付",
+        "TWQR",
+        "2027"
+      ],
+      "rate_num": 5,
+      "rate_text": "綁定街口支付筆筆加碼 5% 街口幣（每週上限 150 元，月刷 $12,000 封頂）",
+      "min_spend": "無低消",
+      "min_spend_per_tx_num": 0,
+      "min_spend_amount": 0,
+      "per_tx_cap_spend": "每週最高刷 $3,000（上限 150 街口幣）",
+      "per_tx_cap_num": 3000,
+      "monthly_cap_spend": "每月最高刷 $12,000（4 週合計 600 街口幣）",
+      "monthly_cap_num": 12000,
+      "condition_tags": [
+        "2027上半年新制",
+        "每週上限150街口幣",
+        "接替退出街口的玉山Unicard"
+      ],
+      "eligible_scope": "2027/1/1–2027/6/30 街口支付綁定王道簽帳金融卡筆筆 5% 街口幣加碼，每街口帳戶每週最高 150 街口幣，接替退出街口的玉山 Unicard。",
+      "excluded_note": "限街口支付綁定王道簽帳金融卡消費；請留意每週 150 街口幣回饋上限與街口排除通路。",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.cardu.com.tw/mpay/detail.php?67466",
+      "stack_layer": "funding",
+      "funding_type": "debit_card",
+      "stack_wallet": "街口支付",
+      "stack_wallets": [
+        "街口支付"
+      ],
+      "short_label": "王道簽帳卡（街口5%）",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "jkopay"
+      ],
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true,
+      "supported_wallets": [
+        "街口支付"
+      ],
+      "wallet_id": "街口支付",
+      "cap_group_id": "obank_jkopay_2027_5",
+      "updated_at": "2027-01-01T17:25:00+08:00"
+    },
+    {
+      "id": "jkopay_2027_themes_ec",
+      "bank": "街口支付",
+      "card_name": "街口支付（2027 四大主題日／指定電商 最高 10%）",
+      "card_type": "電子支付",
+      "category": "行動支付",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": false,
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "街口支付 App 先至活動頁登記 → 搭配王道簽帳卡 5% 可疊加最高 15%–20%",
+      "path_type": "direct",
+      "keywords": [
+        "街口支付",
+        "街口",
+        "momo",
+        "PChome",
+        "蝦皮",
+        "酷澎",
+        "Coupang",
+        "百貨",
+        "採買",
+        "美妍",
+        "餐飲",
+        "網購",
+        "電商"
+      ],
+      "rate_num": 10,
+      "rate_text": "週末採買滿 $300／百貨美妍滿 $600 享 10%；指定電商滿 $500 天天 5%（皆須登記）",
+      "min_spend": "單筆滿 $300（百貨 $600／電商 $500）",
+      "min_spend_per_tx_num": 300,
+      "min_spend_amount": 300,
+      "per_tx_cap_spend": "週末採買上限 30／週、百貨美妍上限 60／週",
+      "per_tx_cap_num": 600,
+      "monthly_cap_spend": "指定電商每品牌上限 200／月（刷 $4,000）",
+      "monthly_cap_num": 4000,
+      "condition_tags": [
+        "需登錄",
+        "週末採買上限30/週",
+        "百貨美妍上限60/週",
+        "電商每品牌上限200/月"
+      ],
+      "eligible_scope": "2027/1/1–2027/6/30 街口四大主題日（週末採買滿 300／百貨美妍滿 600 享 10%）與指定電商（momo、PChome、蝦皮、酷澎滿 500 天天 5%），搭配王道簽帳卡 5% 可疊加最高 15%–20%。",
+      "excluded_note": "皆須先至街口活動頁完成登記，並留意每週／每月回饋名額與上限。",
+      "end_date": "2027/06/30",
+      "source_url": "https://www.cardu.com.tw/mpay/detail.php?67466",
+      "stack_layer": "platform",
+      "stack_wallet": "街口支付",
+      "allowed_funding": [],
+      "short_label": "街口2027主題日/電商",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [
+        "jkopay"
+      ],
+      "channel_type": "both",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": true,
+      "supported_wallets": [
+        "街口支付"
+      ],
+      "wallet_id": "街口支付",
+      "cap_group_id": "jkopay_2027_themes",
+      "updated_at": "2027-01-01T17:25:00+08:00"
+    },
+    {
+      "id": "feib_bankee_2027",
+      "bank": "遠東商銀",
+      "card_name": "Bankee 數位帳戶（2027 活存方案 1.435%／推薦 3.435%）",
+      "card_type": "數位帳戶",
+      "category": "高利活存",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": false,
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "遠東 Bankee 數位帳戶免任務享 1.435% 無上限；推薦成功雙方 5 萬元內 3.435%（6 個月）",
+      "path_type": "direct",
+      "keywords": [
+        "遠東商銀",
+        "Bankee",
+        "數位帳戶",
+        "活存",
+        "活儲",
+        "1.435%",
+        "3.435%"
+      ],
+      "rate_num": 1.435,
+      "rate_text": "基本 1.435% 無上限；推薦成功雙方 5 萬內 3.435%（6 個月）",
+      "min_spend": "無低消",
+      "min_spend_per_tx_num": 0,
+      "min_spend_amount": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "基本無上限（推薦加碼 5 萬元內）",
+      "monthly_cap_num": 50000,
+      "condition_tags": [
+        "基本利率無額度上限",
+        "推薦加碼限6個月"
+      ],
+      "eligible_scope": "活動期間 2026/12/21–2027/12/31，基本利率 1.435% 免任務無上限，推薦成功雙方 5 萬元內享 3.435%（6 個月）。",
+      "excluded_note": "推薦加碼 3.435% 限 5 萬元內且為期 6 個月，期滿回歸 1.435% 無上限。",
+      "end_date": "2027/12/31",
+      "source_url": "https://www.money101.com.tw/blog/%E6%95%B8%E4%BD%8D%E5%B8%B3%E6%88%B6-%E5%AD%98%E6%AC%BE%E5%88%A9%E7%8E%87-%E5%88%A9%E6%81%AF%E4%BD%95%E6%99%82%E7%99%BC",
+      "stack_layer": "platform",
+      "stack_wallet": "",
+      "short_label": "Bankee 2027 活存",
+      "region_scope": "domestic",
+      "is_high_barrier": false,
+      "accepted_by_payment": [],
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "cap_group_id": "feib_bankee_2027",
+      "updated_at": "2027-01-01T17:25:00+08:00"
+    },
+    {
+      "id": "taishin_richart_usd_2027",
+      "bank": "台新銀行",
+      "card_name": "Richart 數位帳戶（美元優利定存專案・最高 6%）",
+      "card_type": "數位帳戶",
+      "category": "外幣定存",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": false,
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "Richart App 承作美元優利定存（50 美元起存，須選本金或本利續存）",
+      "path_type": "direct",
+      "keywords": [
+        "台新",
+        "Richart",
+        "美元定存",
+        "外幣定存",
+        "美元",
+        "定存",
+        "6%"
+      ],
+      "rate_num": 6,
+      "rate_text": "1 個月最高 6%／3 個月 5.2%／6 個月 5.4%／12 個月 4.7%（須選續存）",
+      "min_spend": "50 美元起存",
+      "min_spend_per_tx_num": 0,
+      "min_spend_amount": 0,
+      "per_tx_cap_spend": "無單筆上限",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "依專案總額度為準",
+      "monthly_cap_num": 0,
+      "condition_tags": [
+        "50美元起存",
+        "換匯或美元新資金",
+        "須選本金或本利續存"
+      ],
+      "eligible_scope": "專案至 2027/03/02，換匯或美元新資金 50 美元起存；若選到期不續存則 1/3/6 個月利率降為 3.7%／3.3%／3%。",
+      "excluded_note": "須選本金或本利續存才享最高優利，並留意專案總額度與匯率波動。",
+      "end_date": "2027/03/02",
+      "source_url": "https://money.udn.com/money/story/5613/9965161",
+      "stack_layer": "platform",
+      "stack_wallet": "",
+      "short_label": "Richart 美元定存 6%",
+      "region_scope": "overseas",
+      "is_high_barrier": false,
+      "accepted_by_payment": [],
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "cap_group_id": "taishin_richart_usd_2027",
+      "updated_at": "2027-01-01T17:25:00+08:00"
+    },
+    {
+      "id": "obank_usd_2027",
+      "bank": "王道銀行",
+      "card_name": "王道數位帳戶（6 個月美元新資金定存 5.2%）",
+      "card_type": "數位帳戶",
+      "category": "外幣定存",
+      "only_specific": false,
+      "scope_type": "general",
+      "is_limited_promo": false,
+      "small_payment_ok": false,
+      "small_payment_bypass": false,
+      "trust_level": "✅ 官方明列",
+      "best_path": "王道銀行 App 承作 6 個月美元新資金定存（單筆 1,000–10 萬美元，每人最多 30 筆）",
+      "path_type": "direct",
+      "keywords": [
+        "王道銀行",
+        "王道數位帳戶",
+        "美元定存",
+        "外幣定存",
+        "美元",
+        "定存",
+        "5.2%"
+      ],
+      "rate_num": 5.2,
+      "rate_text": "6 個月期美元新資金定存年利率 5.2%",
+      "min_spend": "單筆 1,000 美元起",
+      "min_spend_per_tx_num": 0,
+      "min_spend_amount": 0,
+      "per_tx_cap_spend": "單筆最高 10 萬美元（每人最多 30 筆）",
+      "per_tx_cap_num": 0,
+      "monthly_cap_spend": "每人最多 30 筆",
+      "monthly_cap_num": 0,
+      "condition_tags": [
+        "單筆1,000至10萬美元",
+        "限美元新資金"
+      ],
+      "eligible_scope": "活動至 2027/01/29，6 個月期美元新資金定存 5.2%，單筆 1,000 至 10 萬美元，每人最多可承作 30 筆。",
+      "excluded_note": "限美元新資金，請留意專案名額與匯率波動。",
+      "end_date": "2027/01/29",
+      "source_url": "https://money.udn.com/money/story/5613/9965161",
+      "stack_layer": "platform",
+      "stack_wallet": "",
+      "short_label": "王道美元定存 5.2%",
+      "region_scope": "overseas",
+      "is_high_barrier": false,
+      "accepted_by_payment": [],
+      "channel_type": "online_only",
+      "valid_days": null,
+      "valid_time_range": null,
+      "valid_month_days": null,
+      "requires_merchant_support": false,
+      "supported_wallets": [],
+      "wallet_id": "",
+      "cap_group_id": "obank_usd_2027",
+      "updated_at": "2027-01-01T17:25:00+08:00"
     }
   ],
   "monthly_calendar": [
-    {
-      "timing": "每月 1 日 08:00–24:00",
-      "card_name": "彰銀 My 樂卡",
-      "task": "官網登錄當月 6 大行動支付 3%（新卡 9%）加碼，逾期無法補登",
-      "start_datetime": "2026-12-01T08:00",
-      "recurrence": "每月 1 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
-      "end_date": "2026-12-31",
-      "register_url": "https://mylove.bankchb.com/",
-      "has_exact_time": true
-    },
-    {
-      "timing": "2026/12/11（週五逢 1 黃金繳費日）",
-      "card_name": "悠遊付（帳戶／玉山・台新卡）",
-      "task": "月級最高 3%＋週五會員日 2%＋逢 1 加碼 2% 三重疊加（白金帳戶 7%、玉山/台新卡 4%），建議上午盡早繳完防逢 1 總額額滿",
-      "start_datetime": "2026-12-11T08:00",
-      "recurrence": "單次",
-      "rrule": "",
-      "end_date": "2026-12-11",
-      "register_url": "https://www.easycard.com.tw/offer?cls=1506473490,&id=1789720786",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 1 日 10:00（限量搶登）",
-      "card_name": "玉山 Unicard／全卡（全盈+PAY 繳費）",
-      "task": "搶登全盈+PAY 全場域 6%（限 2 萬名）與 Unicard 全家 5%（限 1.5 萬名），全家代收水電稅費前 1,000 元享 11% 官方認列回饋",
-      "start_datetime": "2026-12-01T10:00",
-      "recurrence": "每月 1 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=8053",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 1 日、11 日、21 日 09:00",
-      "card_name": "JCB 悠遊自動加值 10%（永豐三井／遠銀快樂卡／華南簽帳卡）",
-      "task": "每月 1／11／21 日 09:00 三梯次搶登 JCB 悠遊自動加值 10%（每梯限量 12,500 卡，自動加值 $500 回饋 $50）。適用卡片：永豐三井聯名卡／遠銀快樂卡／華南簽帳卡（每卡每月限 1 次、2026 全年每卡限 3 次，3 卡合計最多 9 次）。",
-      "start_datetime": "2026-12-11T09:00",
-      "recurrence": "每月 1、11、21 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1,11,21",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.specialoffers.jcb/zh-tw/services/transport/autoload2026/",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月第 1 營業日 11:00",
-      "card_name": "兆豐 e 秒 Happy Combo 卡",
-      "task": "登錄台灣 Pay 信用卡掃碼 1.5% 刷卡金（月限 8,000 名）",
-      "start_datetime": "2026-12-01T11:00",
-      "recurrence": "每月第 1 營業日",
-      "rrule": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=1",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.megabank.com.tw/personal/credit-card/card/overview/happy",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 1 日 12:00",
-      "card_name": "王道簽帳卡",
-      "task": "搶登 9 大行動支付 6%、實體百貨餐飲 6%、海外 6% 與電商雙 12 活動",
-      "start_datetime": "2026-12-01T12:00",
-      "recurrence": "每月 1 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.o-bank.com/zh-tw/retail/event/event-announce/debit_20261231_6",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 1 日（當月內）",
-      "card_name": "凱基魔 BUY 卡 / 將來將將卡 / 遠銀快樂卡",
-      "task": "分別完成凱基 12 大行動支付 4%、將將卡理想生活 5%、遠銀快樂卡 5% 當月登錄",
-      "start_datetime": "2026-12-01T09:00",
-      "recurrence": "每月 1 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.kgibank.com.tw/zh-tw/personal/credit-card/list/more-buy-credit-card",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 5 日 09:00",
-      "card_name": "遠銀樂家卡",
-      "task": "前月一般消費滿 26,000 元搶登 400 元刷卡金或 SPA（月限 200 組）",
-      "start_datetime": "2026-12-05T09:00",
-      "recurrence": "每月 5 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=5",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.feib.com.tw/upload/creditcard/YACard/page2.html",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 9 日 18:00",
-      "card_name": "遠東商銀全卡",
-      "task": "搶登台灣 Pay 綁卡最高 5% 加碼（月限 1,000 名）",
-      "start_datetime": "2026-12-09T18:00",
-      "recurrence": "每月 9 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=9",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.feib.com.tw/activity?id=1980",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 10 日 12:00",
-      "card_name": "王道簽帳卡（保費加碼）",
-      "task": "搶登保費 3% 加碼（月限 5,000 名）",
-      "start_datetime": "2026-12-10T12:00",
-      "recurrence": "每月 10 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=10",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.o-bank.com/zh-tw/retail/debit/cardmain_new",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 10 日 15:00",
-      "card_name": "聯邦全卡",
-      "task": "搶登外送雙平台 3%（限 6,000 名）與旅遊滿額最高 9,500 元",
-      "start_datetime": "2026-12-10T15:00",
-      "recurrence": "每月 10 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=10",
-      "end_date": "2026-12-31",
-      "register_url": "https://activity.ubot.com.tw/LINEBankCard/index.htm",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 15 日 10:00",
-      "card_name": "台新 Richart 卡 / 玉山全卡",
-      "task": "台新搶領一般消費達檻免費 eSIM／機接券；玉山 12/15 搶登 icash Pay 5%",
-      "start_datetime": "2026-12-15T10:00",
-      "recurrence": "每月 15 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=15",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 15–16 日 15:00",
-      "card_name": "永豐全卡 / 永豐幣倍卡",
-      "task": "15 日搶登永豐旅遊／海外實體 4%／月月超級 Pay；16 日搶登幣倍卡海外滿額",
-      "start_datetime": "2026-12-15T15:00",
-      "recurrence": "每月 15、16 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=15,16",
-      "end_date": "2026-12-31",
-      "register_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/discount/650410355.html",
-      "has_exact_time": true
-    },
-    {
-      "timing": "12/21 10:00（Q4 單次）",
-      "card_name": "永豐三井聯名卡（JCB）",
-      "task": "搶登 Q4 日韓泰實體滿 3 萬加碼 2%（限量 3,000 名，上限 1,000 元）",
-      "start_datetime": "2026-12-21T10:00",
-      "recurrence": "單次",
-      "rrule": "",
-      "end_date": "2026-12-21",
-      "register_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每月 22 日 10:00",
-      "card_name": "第一銀行全卡",
-      "task": "搶登美食外送 5%（月限 1,200 份）與 MOS Order 線上儲值 5%",
-      "start_datetime": "2026-12-22T10:00",
-      "recurrence": "每月 22 日",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=22",
-      "end_date": "2026-12-31",
-      "register_url": "https://webar.firstbank.com.tw/taoyuan/indexA",
-      "has_exact_time": true
-    },
-    {
-      "timing": "12/28 10:00（單次）",
-      "card_name": "永豐三井聯名卡（冬祭好物節）",
-      "task": "搶登冬祭好物節館內滿額加碼（林口／台中港／台南各限 3,000 名，每日最高贈 1,200 元）",
-      "start_datetime": "2026-12-28T10:00",
-      "recurrence": "單次",
-      "rrule": "",
-      "end_date": "2026-12-28",
-      "register_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每週三 00:00–00:30",
-      "card_name": "LINE Bank 快點簽帳卡",
-      "task": "搶 Trip.com 日韓泰機票／飯店 15% 現折碼（每週限 100／85 名）",
-      "start_datetime": "2026-12-09T00:00",
-      "recurrence": "每週三",
-      "rrule": "FREQ=WEEKLY;BYDAY=WE",
-      "end_date": "2026-12-27",
-      "register_url": "https://www.linebank.com.tw/notice/events",
-      "has_exact_time": true
-    },
-    {
-      "timing": "每週四 09:00（領券）",
-      "card_name": "悠遊付 / 街口支付 / LINE Pay",
-      "task": "悠遊付搶領指定餐廳 8% 券（含三商餐飲）；街口週四五麥當勞；LINE Pay 好康地圖領週週券",
-      "start_datetime": "2026-12-10T09:00",
-      "recurrence": "每週四",
-      "rrule": "FREQ=WEEKLY;BYDAY=TH",
-      "end_date": "2026-12-31",
-      "register_url": "https://easywallet.easycard.com.tw/benefit/content.php?id=1789526598",
-      "has_exact_time": true
-    },
     {
       "timing": "每週一／二／三 09:00",
       "card_name": "郵局 VISA 金融卡",
@@ -13861,15 +14230,37 @@
       "has_exact_time": false
     },
     {
-      "timing": "每月月底前",
-      "card_name": "玉山 Unicard / 永豐大戶卡 / SPORT 卡 / 王道 O! Range",
-      "task": "檢核 Unicard UP 選續訂、確認大戶保級、大咖 APP 同步運動、確認王道活存達 10 萬",
-      "start_datetime": "2026-12-28T10:00",
-      "recurrence": "每月 28 日檢核",
-      "rrule": "FREQ=MONTHLY;BYMONTHDAY=28",
-      "end_date": "2026-12-31",
-      "register_url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+      "timing": "2027 上半年（須先登錄）",
+      "card_name": "永豐三井聯名卡（特選 7%）",
+      "task": "完成 2027 H1 館外餐飲與全盈+PAY 7% 活動登錄（不限名額，須搭電子帳單＋永豐自扣）",
+      "start_datetime": "2027-01-01T09:00",
+      "recurrence": "半年一次",
+      "rrule": "",
+      "end_date": "2027-06-30",
+      "register_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
+      "has_exact_time": false
+    },
+    {
+      "timing": "2027/03/17、06/17 10:00",
+      "card_name": "永豐三井聯名卡（JCB 日韓泰季登錄）",
+      "task": "搶登 2027 Q1／Q2 日韓泰實體滿 3 萬加碼 2% 刷卡金（上限 1,000 元，須自扣）",
+      "start_datetime": "2027-03-17T10:00",
+      "recurrence": "每季指定日",
+      "rrule": "",
+      "end_date": "2027-06-17",
+      "register_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
       "has_exact_time": true
+    },
+    {
+      "timing": "2027 上半年（消費前登記）",
+      "card_name": "街口支付（四大主題日／指定電商）",
+      "task": "至街口活動頁登記週末採買／百貨美妍 10% 與 momo／PChome／蝦皮／酷澎天天 5%（可疊加王道簽帳卡 5%）",
+      "start_datetime": "2027-01-01T09:00",
+      "recurrence": "活動期間登記",
+      "rrule": "",
+      "end_date": "2027-06-30",
+      "register_url": "https://www.cardu.com.tw/mpay/detail.php?67466",
+      "has_exact_time": false
     }
   ],
   "account_tips": [
@@ -13964,6 +14355,424 @@
     {
       "bank": "元大銀行",
       "tip": "設元大帳戶自扣或電子帳單享鑽金卡／黑啤卡免年費；鑽金數位帳戶每月享 99 次免費跨轉提（擴大至名下所有台幣戶），新戶 1 個月 1–5 萬 12%（舊戶最高 1.125% 至 2027/3/31）；2027/1/1 終止高鐵升等與詮營停車，鑽金紅利效期僅 6 個月記得年底前折抵。"
+    }
+  ],
+  "savings_ranking": [
+    {
+      "id": "sav_ubot_nnb",
+      "bank": "聯邦銀行",
+      "account_name": "New New Bank 數位帳戶",
+      "rate_num": 3.0,
+      "base_rate_num": 1.5,
+      "rate_text": "最高 3.0%（未完成任務 1.5%）",
+      "cap_wan": 40,
+      "cap_text": "40 萬元",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "舊戶須完成指定任務（信用卡自動扣繳達標／證券交割／換匯等擇一）享 3.0%，未達標也有基本 1.5%。",
+      "free_transfer": 10,
+      "free_withdraw": 10,
+      "free_tx_text": "跨轉 10 次／跨提 10 次",
+      "end_date": "2027-01-20",
+      "status_2027": "active_2027",
+      "status_label": "至 2027/01/20（快到期留意續期）",
+      "notes": "40 萬額度搭配 3% 屬高利第一梯隊；2027/1/20 屆期前留意聯邦官網新期公告。",
+      "tags": [
+        "高利前段班",
+        "需任務",
+        "額度 40 萬"
+      ]
+    },
+    {
+      "id": "sav_huanan_sny",
+      "bank": "華南銀行",
+      "account_name": "SnY 數位帳戶",
+      "rate_num": 2.3,
+      "base_rate_num": 1.8,
+      "rate_text": "2.3%（綁華南證券）／1.8%（免任務）",
+      "cap_wan": 10,
+      "cap_text": "10 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "免任務直接享 1.8%（10 萬內）；若綁定華南永昌證券交割可升至 2.3%。",
+      "free_transfer": 20,
+      "free_withdraw": 5,
+      "free_tx_text": "放滿 10 萬跨轉 20 次／跨提 5 次",
+      "end_date": "2027-12-31",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/12/31",
+      "notes": "2027 全年有效！放滿 10 萬即可當日常免費跨轉主力戶之一。",
+      "tags": [
+        "2027全年",
+        "免任務1.8%",
+        "綁證券2.3%"
+      ]
+    },
+    {
+      "id": "sav_obank",
+      "bank": "王道銀行",
+      "account_name": "O-Bank 數位帳戶（6 個月階梯活儲）",
+      "rate_num": 2.1,
+      "base_rate_num": 1.5,
+      "rate_text": "最高 2.1%（6 個月階梯優利）",
+      "cap_wan": 50,
+      "cap_text": "依活動階梯額度（試算以 50 萬計）",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "從他行單筆轉入 5 萬元以上即可啟用 6 個月階梯活儲專案。",
+      "free_transfer": 10,
+      "free_withdraw": 3,
+      "free_tx_text": "跨轉 10 次／跨提 3 次",
+      "end_date": "2027-06-30",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/06/30",
+      "notes": "門檻單純（他行轉入 5 萬觸發），適合承接大筆中期備用金。",
+      "tags": [
+        "2027上半年",
+        "轉入5萬啟用"
+      ]
+    },
+    {
+      "id": "sav_chb_ecai",
+      "bank": "彰化銀行",
+      "account_name": "e 財寶數位帳戶",
+      "rate_num": 2.0,
+      "base_rate_num": 2.0,
+      "rate_text": "2.0%–4.0%（5 選 3 任務）",
+      "cap_wan": 10,
+      "cap_text": "10 萬元",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "完成 5 選 3 任務（如刷卡／自扣／換匯／基金等）享 2.0% 起，最高可達 4.0%。",
+      "free_transfer": 30,
+      "free_withdraw": 30,
+      "free_tx_text": "跨轉 30 次／跨提 30 次",
+      "end_date": "2026-12-31",
+      "status_2027": "pending_check",
+      "status_label": "待確認 2027 續期公告",
+      "notes": "跨轉跨提各 30 次非常大方，同時兼任彰銀信用卡自動扣繳加碼帳戶。",
+      "tags": [
+        "跨轉30次",
+        "待確認2027續期"
+      ]
+    },
+    {
+      "id": "sav_first_ileo",
+      "bank": "第一銀行",
+      "account_name": "iLEO 數位帳戶",
+      "rate_num": 2.0,
+      "base_rate_num": 2.0,
+      "rate_text": "2.0%（免任務）",
+      "cap_wan": 12,
+      "cap_text": "12 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "免任務無腦存 12 萬元享 2.0% 活儲利率。",
+      "free_transfer": 10,
+      "free_withdraw": 10,
+      "free_tx_text": "跨轉 10 次／跨提 10 次",
+      "end_date": "2026-12-31",
+      "status_2027": "pending_check",
+      "status_label": "原至 2026/12/31（待確認續期）",
+      "notes": "歷年多於 1 月初公告延續，請確認一銀 2027 新年度公告後維持放滿 12 萬。",
+      "tags": [
+        "免任務無腦存",
+        "待確認2027續期"
+      ]
+    },
+    {
+      "id": "sav_kgi_karry",
+      "bank": "凱基銀行",
+      "account_name": "Karry 數位帳戶",
+      "rate_num": 1.98,
+      "base_rate_num": 1.98,
+      "rate_text": "最高 1.98%（台幣階梯優利）",
+      "cap_wan": 30,
+      "cap_text": "依台幣階梯額度（試算以 30 萬計）",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "依 Karry 台幣階梯活儲方案達成條件享最高 1.98%。",
+      "free_transfer": 30,
+      "free_withdraw": 30,
+      "free_tx_text": "跨轉 30 次／跨提 30 次",
+      "end_date": "2026-12-31",
+      "status_2027": "pending_check",
+      "status_label": "待確認 2027 續期公告",
+      "notes": "跨轉跨提各 30 次，可搭配凱基魔 BUY 卡自動扣繳。",
+      "tags": [
+        "跨轉30次",
+        "待確認2027續期"
+      ]
+    },
+    {
+      "id": "sav_nextbank",
+      "bank": "將來銀行",
+      "account_name": "將來銀行主帳戶（5–100 萬優利）",
+      "rate_num": 1.85,
+      "base_rate_num": 1.6,
+      "rate_text": "5–100 萬 1.85%（逾百萬 1.6%）",
+      "cap_wan": 100,
+      "cap_text": "100 萬元（5 萬起計，逾百萬 1.6%）",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "完成將來指定任務享 5–100 萬 1.85%，超過 100 萬仍享 1.6%；同時達 30 萬資產可解鎖將將卡國內 1.5%／海外 2.5%。",
+      "free_transfer": 50,
+      "free_withdraw": 5,
+      "free_tx_text": "跨轉 50 次／跨提 5 次",
+      "end_date": "2027-02-05",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/02/05",
+      "notes": "超高免費跨轉 50 次＋百萬額度，建議至少保留 30 萬兼顧將將卡 2027 H1 資產門檻。",
+      "tags": [
+        "百萬額度",
+        "跨轉50次",
+        "兼解鎖將將卡"
+      ]
+    },
+    {
+      "id": "sav_ts_richart",
+      "bank": "台新銀行",
+      "account_name": "Richart 優利子帳戶（舊戶方案）",
+      "rate_num": 1.8,
+      "base_rate_num": 1.8,
+      "rate_text": "舊戶 1.8%（100 萬內）",
+      "cap_wan": 100,
+      "cap_text": "100 萬元",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "舊戶完成指定任務（如跨行轉入／外幣／證券等擇一）享優利子帳戶 100 萬內 1.8%，同時支援 Richart 卡自動扣繳。",
+      "free_transfer": 5,
+      "free_withdraw": 5,
+      "free_tx_text": "跨轉 5 次／跨提 5 次",
+      "end_date": "2027-04-01",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/04/01",
+      "notes": "100 萬大額度主力停泊池之一，資金放優利子帳戶才計高利，扣款日前記得確認主帳戶餘額。",
+      "tags": [
+        "百萬額度",
+        "2027有效",
+        "Richart自扣"
+      ]
+    },
+    {
+      "id": "sav_rakuten",
+      "bank": "樂天國際銀行",
+      "account_name": "樂天優利活儲（無上限）",
+      "rate_num": 1.6,
+      "base_rate_num": 1.6,
+      "rate_text": "1.6% 無上限（舊戶 4 選 1 任務）",
+      "cap_wan": null,
+      "cap_text": "無上限",
+      "is_unlimited": true,
+      "no_task": false,
+      "task_summary": "舊戶完成 4 選 1 任務（如行動支付消費次數／Pi錢包連結等）即享次月活儲 1.6% 無上限。",
+      "free_transfer": 8,
+      "free_withdraw": 8,
+      "free_tx_text": "跨轉 8 次／跨提 8 次",
+      "end_date": "2027-03-31",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/03/31",
+      "notes": "大額資金無上限首選之一！把高利有上限帳戶塞滿後，剩餘大額現金放這最划算。",
+      "tags": [
+        "無上限",
+        "2027 Q1有效",
+        "大額主力"
+      ]
+    },
+    {
+      "id": "sav_linebank",
+      "bank": "LINE Bank",
+      "account_name": "口袋帳戶",
+      "rate_num": 1.5,
+      "base_rate_num": 1.5,
+      "rate_text": "1.5%（免任務・最高 3,000 萬）",
+      "cap_wan": 3000,
+      "cap_text": "3,000 萬元（視同無上限）",
+      "is_unlimited": true,
+      "no_task": true,
+      "task_summary": "完全免任務！把錢從主帳戶轉進「口袋帳戶」立即享 1.5%，額度高達 3,000 萬。",
+      "free_transfer": 50,
+      "free_withdraw": 8,
+      "free_tx_text": "跨轉 50 次／跨提 8 次",
+      "end_date": "2099-12-31",
+      "status_2027": "long_term",
+      "status_label": "長期有效（免任務）",
+      "notes": "免任務大額停泊首選＋50 次免費跨轉，資金調度中繼站神器。",
+      "tags": [
+        "免任務無腦存",
+        "3000萬超高額度",
+        "跨轉50次"
+      ]
+    },
+    {
+      "id": "sav_sinopac_dawho",
+      "bank": "永豐銀行",
+      "account_name": "DAWHO 大戶數位帳戶",
+      "rate_num": 1.5,
+      "base_rate_num": 1.5,
+      "rate_text": "1.5%（30 萬內・大戶等級）",
+      "cap_wan": 30,
+      "cap_text": "30 萬元",
+      "is_unlimited": false,
+      "no_task": false,
+      "task_summary": "維持大戶等級（月平均往來資產 ≥ 10 萬）享 30 萬內 1.5%，並同步解鎖大戶卡國內 3.5%／國外 4.5%（大戶 Plus 5%／6%）。",
+      "free_transfer": 20,
+      "free_withdraw": 20,
+      "free_tx_text": "跨轉提合計 20–30 次",
+      "end_date": "2027-06-30",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/06/30",
+      "notes": "必放至少 10 萬維持大戶等級（大戶投交割戶與大戶卡必備）。",
+      "tags": [
+        "2027上半年",
+        "解鎖大戶卡",
+        "跨轉提20次"
+      ]
+    },
+    {
+      "id": "sav_fubon",
+      "bank": "台北富邦",
+      "account_name": "富邦數位帳戶（1991/9/1 後出生既有戶）",
+      "rate_num": 1.5,
+      "base_rate_num": 1.5,
+      "rate_text": "1.5%（100 萬內）",
+      "cap_wan": 100,
+      "cap_text": "100 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "符合 1991/9/1 後出生既有戶條件即享 100 萬內 1.5%，無須額外刷卡任務。",
+      "free_transfer": 5,
+      "free_withdraw": 5,
+      "free_tx_text": "跨轉 5 次／跨提 5 次",
+      "end_date": "2027-01-11",
+      "status_2027": "active_2027",
+      "status_label": "至 2027/01/11（快到期留意續期）",
+      "notes": "2027/1/11 即將到期，屆期後請確認富邦是否延續方案，否則可轉停泊 LINE Bank 或樂天。",
+      "tags": [
+        "免任務無腦存",
+        "百萬額度",
+        "1/11到期留意"
+      ]
+    },
+    {
+      "id": "sav_tcb",
+      "bank": "合作金庫",
+      "account_name": "合庫數位帳戶",
+      "rate_num": 1.5,
+      "base_rate_num": 1.5,
+      "rate_text": "1.5%（12 萬內）",
+      "cap_wan": 12,
+      "cap_text": "12 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "12 萬內享 1.5% 活儲利率，搭配合庫卡納赫拉卡自動扣繳。",
+      "free_transfer": 6,
+      "free_withdraw": 6,
+      "free_tx_text": "跨轉 6 次／跨提 6 次",
+      "end_date": "2026-12-31",
+      "status_2027": "pending_check",
+      "status_label": "待確認 2027 續期公告",
+      "notes": "適合留存小額備用金支應合庫信用卡帳單扣款。",
+      "tags": [
+        "免任務無腦存",
+        "待確認2027續期"
+      ]
+    },
+    {
+      "id": "sav_feib_bankee",
+      "bank": "遠東商銀",
+      "account_name": "Bankee 數位帳戶",
+      "rate_num": 1.435,
+      "base_rate_num": 1.435,
+      "rate_text": "1.435% 無上限（免任務）",
+      "cap_wan": null,
+      "cap_text": "無上限",
+      "is_unlimited": true,
+      "no_task": true,
+      "task_summary": "完全免任務、額度無上限直接享 1.435% 活儲利率。",
+      "free_transfer": 6,
+      "free_withdraw": 6,
+      "free_tx_text": "跨轉 6 次／跨提 6 次",
+      "end_date": "2027-12-31",
+      "status_2027": "confirmed_2027",
+      "status_label": "2027 已確認（免任務）",
+      "notes": "2026/12/21–2027/12/31 方案：基本 1.435% 無上限免任務；推薦成功雙方 5 萬元內享 3.435%（6 個月）。與 LINE Bank 口袋帳戶同屬無腦大額備援池，且可搭配遠銀樂家+卡自扣。",
+      "tags": [
+        "免任務無腦存",
+        "無上限"
+      ]
+    },
+    {
+      "id": "sav_mega_lite",
+      "bank": "兆豐銀行",
+      "account_name": "MegaLite 數位帳戶",
+      "rate_num": 1.2,
+      "base_rate_num": 1.2,
+      "rate_text": "1.2%（10 萬內）",
+      "cap_wan": 10,
+      "cap_text": "10 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "10 萬內 1.2% 活儲，主要搭配兆豐 e 秒 Happy 卡自扣使用。",
+      "free_transfer": 10,
+      "free_withdraw": 10,
+      "free_tx_text": "跨轉 10 次／跨提 10 次",
+      "end_date": "2026-12-31",
+      "status_2027": "pending_check",
+      "status_label": "待確認 2027 續期公告",
+      "notes": "利率較低，建議放剛好夠扣兆豐卡費的金額即可。",
+      "tags": [
+        "免任務無腦存",
+        "卡費扣繳備用"
+      ]
+    },
+    {
+      "id": "sav_yuanta",
+      "bank": "元大銀行",
+      "account_name": "鑽金數位帳戶（舊戶）",
+      "rate_num": 1.125,
+      "base_rate_num": 1.125,
+      "rate_text": "1.125%（舊戶）",
+      "cap_wan": 30,
+      "cap_text": "30 萬元",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "舊戶免任務 1.125%，最大亮點為每月跨轉提合計 99 次免費。",
+      "free_transfer": 99,
+      "free_withdraw": 99,
+      "free_tx_text": "跨轉提合計 99 次",
+      "end_date": "2027-03-31",
+      "status_2027": "active_2027",
+      "status_label": "已公告至 2027/03/31",
+      "notes": "跨轉提 99 次王者！適合當高頻轉帳工具戶，大額資金另放高利帳戶。",
+      "tags": [
+        "跨轉提99次",
+        "2027 Q1有效"
+      ]
+    },
+    {
+      "id": "sav_post",
+      "bank": "中華郵政",
+      "account_name": "郵政存簿儲金（免稅）",
+      "rate_num": 0.83,
+      "base_rate_num": 0.83,
+      "rate_text": "0.83%（合併 100 萬內免所得稅）",
+      "cap_wan": 100,
+      "cap_text": "100 萬元（免稅上限）",
+      "is_unlimited": false,
+      "no_task": true,
+      "task_summary": "郵局存簿儲金 100 萬內利息免計入綜所稅儲蓄投資特別扣除額。",
+      "free_transfer": 0,
+      "free_withdraw": 0,
+      "free_tx_text": "依郵局規定",
+      "end_date": "2099-12-31",
+      "status_2027": "long_term",
+      "status_label": "長期免稅帳戶",
+      "notes": "一般情況優先放高利數位帳戶；僅當年度利息超過 27 萬免稅額時才具節稅優勢。",
+      "tags": [
+        "免稅額度",
+        "免任務無腦存"
+      ]
     }
   ]
 };
@@ -14217,39 +15026,19 @@
       "全家代收"
     ],
     "path": "全家超商櫃檯 → 出示全盈+PAY 付款碼 → 綁定永豐三井聯名卡",
-    "card_name": "永豐三井聯名卡（全家全盈+PAY 7%）",
+    "card_name": "永豐三井聯名卡（全家全盈+PAY 7%・2027 H1 續期）",
     "rate_num": 7,
-    "trust_level": "🧪 2026實測",
-    "note": "2026 實測全家全盈+PAY 繳水電瓦斯／公所健保／停車／稅費（不含中華電信）可認列特選通路 7% 刷卡金，每期上限 NT$100（封頂 NT$1,428），須登錄（不限名額）＋電子帳單＋永豐/京城自扣，至 2026/12/31。繞道攻略：需留意銀行是否最新封鎖超商代收。",
-    "source_url": "https://www.beurlife.com/2018/10/pay-water-power-tele-bill-via-credit-card.html",
-    "min_spend": "無低消（須登錄＋自扣）",
+    "trust_level": "🧪 2027待實測（2026有效）",
+    "note": "永豐三井特選 7% 已確定續期至 2027/06/30（每期上限 NT$100，封頂 NT$1,428，須重新登錄＋電子帳單＋永豐自扣）。2026 實測全家全盈+PAY 繳水電瓦斯／健保／停車／稅費（不含中華電信）可認列，但官網條款明列排除超商代收，2027 建議先小額實測確認未封鎖。",
+    "source_url": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/mitsui-outlet-park-card.html",
+    "min_spend": "無低消（須 2027 重新登錄＋自扣）",
     "min_spend_per_tx_num": 0,
     "per_tx_cap_spend": "無單筆上限",
     "per_tx_cap_num": 0,
     "monthly_cap_spend": "每期最高刷 $1,428（上限 $100）",
     "monthly_cap_num": 1428,
-    "cap_group_id": "sinopac_mitsui_7"
-  },
-  {
-    "id": "trick_default_2",
-    "keywords": [
-      "台電",
-      "電費",
-      "歐付寶",
-      "繳費"
-    ],
-    "path": "台灣電力 App 查帳單 → 行動支付跳轉歐付寶 App → 綁定永豐大戶卡（3.5%–5%）或玉山 UBear 卡（3%）",
-    "card_name": "永豐大戶卡／玉山 UBear 卡（台電跳轉歐付寶 3%–5%）",
-    "rate_num": 5,
-    "trust_level": "🧪 2026實測",
-    "note": "僅限台電電費（務必由台灣電力 App 跳轉）。永豐大戶等級 3.5%（封頂 NT$16,000）／大戶 Plus 5%（封頂 NT$25,000，至 12/31）；玉山 UBear 3%（封頂 NT$7,500，至 2027/2/28）。繞道攻略：年中偶有零星失敗案例，建議先小額測試。",
-    "source_url": "https://pokem.tw/pay-bills-credit-card/",
-    "min_spend": "無低消（須大戶／自扣）",
-    "min_spend_per_tx_num": 0,
-    "per_tx_cap_spend": "無單筆上限",
-    "per_tx_cap_num": 0,
-    "monthly_cap_spend": "大戶 $16,000／Plus $25,000／UBear $7,500",
-    "monthly_cap_num": 25000
+    "cap_group_id": "sinopac_mitsui_7",
+    "updated_at": "2027-01-01T17:25:00+08:00"
   },
   {
     "id": "trick_default_3",
@@ -14275,19 +15064,20 @@
       "繳費",
       "大額繳費"
     ],
-    "path": "7-11 櫃檯 → OPEN 錢包 → 綁定富邦台哥大聯名卡（或全家 FamiPay 單筆千元內）",
-    "card_name": "富邦台哥大（Open Possible）聯名卡（7-11 OPEN 錢包大額 2%）",
-    "rate_num": 2,
-    "trust_level": "🧪 2026實測",
-    "note": "大額繳費主力！當期帳單新增消費滿 NT$5,000 享 2% 現金回饋（加碼上限 NT$600，封頂 NT$60,000／期；未滿 5 千享 1% 無上限），不含中華電信，至 2026/12/31。繞道攻略：需留意銀行是否最新封鎖超商代收。",
-    "source_url": "https://pokem.tw/fubon-open-possible-card/",
-    "min_spend": "當期帳單滿 $5,000（未滿 1%）",
+    "path": "7-11 櫃檯 → OPEN 錢包 → 綁定富邦台哥大聯名卡（2027 H1 僅剩自扣 1%）",
+    "card_name": "富邦台哥大（Open Possible）聯名卡（2027 H1 超商 2% 已移除・僅剩 1%）",
+    "rate_num": 1,
+    "trust_level": "⚠️ 2027縮水提醒",
+    "note": "⚠️ 2027/01/01–06/30 富邦已正式將「兩大超商 2%」移出加碼通路！目前僅剩自扣一般消費 1% 無上限，且仍須留意銀行是否封鎖超商代收，大額繳費建議改評估其他 2027 繳費主力卡。",
+    "source_url": "https://www.taiwanmobile.com/csonline/plcc/open_possible.html",
+    "min_spend": "無低消（須北富銀自扣享 1%）",
     "min_spend_per_tx_num": 0,
     "per_tx_cap_spend": "7-11 單筆 $2萬／全家 $1,000",
     "per_tx_cap_num": 20000,
-    "monthly_cap_spend": "每期最高刷 $60,000（上限 $600）",
-    "monthly_cap_num": 60000,
-    "cap_group_id": "fubon_op_2"
+    "monthly_cap_spend": "1% 無上限（2027 已無超商 2% 加碼）",
+    "monthly_cap_num": 0,
+    "cap_group_id": "fubon_op_2",
+    "updated_at": "2027-01-01T17:25:00+08:00"
   },
   {
     "id": "trick_default_4",
@@ -14299,29 +15089,33 @@
       "電費",
       "瓦斯",
       "瓦斯費",
-      "台哥大",
-      "遠傳",
-      "電信費",
       "健保費",
       "國民年金",
+      "停車費",
       "地方稅",
-      "稅款",
+      "汽燃費",
+      "燃料費",
       "繳稅",
       "繳費",
-      "台灣Pay"
+      "超商代收",
+      "台灣Pay",
+      "台灣行動支付",
+      "NFC"
     ],
-    "path": "Android NFC 台灣行動支付 App 感應 → 綁定台新 Richart／大全聯／富邦台哥大卡（7-11與全家）或華南 SnY／i網購卡（7-11）→ 超商感應付款",
-    "card_name": "Android NFC 台灣行動支付 App（超商感應代收 2%）",
+    "path": "超商櫃檯 → Android 台灣行動支付 App → 選擇金融卡／信用卡 NFC 感應扣款",
+    "card_name": "Android NFC 台灣行動支付 App（超商感應代收 2%・2027 待公告）",
     "rate_num": 2,
-    "trust_level": "🧪 2026實測",
-    "note": "由台灣 Pay 主辦發放 2% 刷卡金，每張實體卡每月上限 NT$100（封頂 NT$5,000／卡／月，全站月上限 60 萬），免登錄，限 Android NFC 手機，至 2026/12/31。繞道攻略：官方條款排除代收，須留意隨時封鎖。",
-    "source_url": "https://www.twmp.com.tw/News_detail/a7246a500b3248bf87b9e30cfe3c1534",
-    "min_spend": "無低消（限 Android NFC）",
+    "trust_level": "⏳ 2027待公告",
+    "note": "2026 活動已於 12/31 到期，目前僅第一銀行傳出 2027 續辦 2%，多數公股銀行完整 2027 公告尚未出爐；待財金公司與各行公告確認後再使用。",
+    "source_url": "https://www.mobile01.com/topicdetail.php?f=801&t=7327652",
+    "min_spend": "依 2027 各行公告為準",
     "min_spend_per_tx_num": 0,
-    "per_tx_cap_spend": "無單筆上限",
+    "per_tx_cap_spend": "依 2027 各行公告為準",
     "per_tx_cap_num": 0,
-    "monthly_cap_spend": "每卡每月最高刷 $5,000（上限 $100）",
-    "monthly_cap_num": 5000
+    "monthly_cap_spend": "待 2027 完整公告",
+    "monthly_cap_num": 0,
+    "cap_group_id": "twmp_nfc_2",
+    "updated_at": "2027-01-01T17:25:00+08:00"
   }
 ]/*__SECRET_TRICKS_END__*/;
 
@@ -14420,6 +15214,11 @@
       aiResult: null,
       calFilter: "all",
       bankQuery: "",
+      savingsSort: "rate",
+      savingsFilter: "all",
+      savingsQuery: "",
+      savingsAmountWan: 100,
+      savingsAllocNoTaskOnly: false,
       secretTricks: [],
       deletedTrickIds: [],
       dailyRules: [],
@@ -18152,9 +18951,14 @@
       state.activeTab = tabName;
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
       document.getElementById("panel-search").classList.toggle("hidden", tabName !== "search");
+      document.getElementById("panel-savings").classList.toggle("hidden", tabName !== "savings");
       document.getElementById("panel-tricks").classList.toggle("hidden", tabName !== "tricks");
       document.getElementById("panel-calendar").classList.toggle("hidden", tabName !== "calendar");
       document.getElementById("panel-accounts").classList.toggle("hidden", tabName !== "accounts");
+      if (tabName === "savings") {
+        renderSavingsAllocator();
+        renderSavingsRanking();
+      }
     }
 
     function openAiModal(msg, isError) {
@@ -18772,7 +19576,276 @@
     updateSmartSyncStatusUI();
     renderSearchResults();
     renderCalendar();
+
+    // ==================== 2027 SAVINGS RANKING & ALLOCATOR ====================
+    function getFilteredSavingsList() {
+      const list = Array.isArray(CARD_DB.savings_ranking) ? CARD_DB.savings_ranking.slice() : [];
+      const q = (state.savingsQuery || "").trim().toLowerCase();
+      const filtered = list.filter(item => {
+        if (state.savingsFilter === "no_task" && !item.no_task) return false;
+        if (state.savingsFilter === "big_cap" && !item.is_unlimited && (Number(item.cap_wan) || 0) < 30) return false;
+        if (state.savingsFilter === "unlimited" && !item.is_unlimited) return false;
+        if (state.savingsFilter === "active_2027" && item.status_2027 !== "active_2027" && item.status_2027 !== "long_term") return false;
+        if (q) {
+          const hay = [
+            item.bank, item.account_name, item.rate_text, item.cap_text,
+            item.task_summary, item.free_tx_text, item.status_label, item.notes,
+            ...(item.tags || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const sortBy = state.savingsSort || "rate";
+      filtered.sort((a, b) => {
+        if (sortBy === "cap") {
+          const ca = a.is_unlimited ? 999999 : (Number(a.cap_wan) || 0);
+          const cb = b.is_unlimited ? 999999 : (Number(b.cap_wan) || 0);
+          if (cb !== ca) return cb - ca;
+          return (Number(b.rate_num) || 0) - (Number(a.rate_num) || 0);
+        }
+        if (sortBy === "transfer") {
+          const ta = Number(a.free_transfer) || 0;
+          const tb = Number(b.free_transfer) || 0;
+          if (tb !== ta) return tb - ta;
+          return (Number(b.rate_num) || 0) - (Number(a.rate_num) || 0);
+        }
+        const ra = Number(a.rate_num) || 0;
+        const rb = Number(b.rate_num) || 0;
+        if (rb !== ra) return rb - ra;
+        const ca = a.is_unlimited ? 999999 : (Number(a.cap_wan) || 0);
+        const cb = b.is_unlimited ? 999999 : (Number(b.cap_wan) || 0);
+        return cb - ca;
+      });
+      return filtered;
+    }
+
+    function computeSavingsAllocation(amountWan, noTaskOnly) {
+      const totalWan = Math.max(0, Number(amountWan) || 0);
+      const pool = (Array.isArray(CARD_DB.savings_ranking) ? CARD_DB.savings_ranking : [])
+        .filter(item => !noTaskOnly || item.no_task)
+        .map(item => ({
+          ...item,
+          effective_rate: (noTaskOnly && item.no_task && item.base_rate_num) ? Number(item.base_rate_num) : Number(item.rate_num) || 0
+        }))
+        .sort((a, b) => {
+          if (b.effective_rate !== a.effective_rate) return b.effective_rate - a.effective_rate;
+          const ca = a.is_unlimited ? 999999 : (Number(a.cap_wan) || 0);
+          const cb = b.is_unlimited ? 999999 : (Number(b.cap_wan) || 0);
+          return cb - ca;
+        });
+
+      let remaining = totalWan;
+      const allocations = [];
+      let totalAnnualInterest = 0;
+
+      for (const acc of pool) {
+        if (remaining <= 0) break;
+        const cap = acc.is_unlimited ? remaining : (Number(acc.cap_wan) || 0);
+        if (cap <= 0) continue;
+        const putWan = Math.min(remaining, cap);
+        const annualInterest = Math.round(putWan * 10000 * (acc.effective_rate / 100));
+        allocations.push({
+          bank: acc.bank,
+          account_name: acc.account_name,
+          put_wan: putWan,
+          rate: acc.effective_rate,
+          annual_interest: annualInterest,
+          no_task: acc.no_task,
+          status_2027: acc.status_2027
+        });
+        totalAnnualInterest += annualInterest;
+        remaining -= putWan;
+      }
+
+      const allocatedWan = totalWan - remaining;
+      const weightedApr = allocatedWan > 0 ? (totalAnnualInterest / (allocatedWan * 10000)) * 100 : 0;
+      return {
+        totalWan,
+        allocatedWan,
+        remainingWan: remaining,
+        totalAnnualInterest,
+        monthlyAvgInterest: Math.round(totalAnnualInterest / 12),
+        weightedApr,
+        allocations
+      };
+    }
+
+    function renderSavingsAllocator() {
+      const summaryEl = document.getElementById("savingsAllocatorSummary");
+      const breakdownEl = document.getElementById("savingsAllocatorBreakdown");
+      if (!summaryEl || !breakdownEl) return;
+
+      const res = computeSavingsAllocation(state.savingsAmountWan, state.savingsAllocNoTaskOnly);
+      summaryEl.innerHTML = `
+        <div class="bg-slate-950/40 rounded-xl p-2.5 border border-white/10">
+          <div class="text-[10px] text-emerald-200/80">預估年領利息</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">$${res.totalAnnualInterest.toLocaleString()}</div>
+        </div>
+        <div class="bg-slate-950/40 rounded-xl p-2.5 border border-white/10">
+          <div class="text-[10px] text-emerald-200/80">平均每月加薪</div>
+          <div class="text-sm sm:text-base font-extrabold text-white mt-0.5">$${res.monthlyAvgInterest.toLocaleString()}</div>
+        </div>
+        <div class="bg-slate-950/40 rounded-xl p-2.5 border border-white/10">
+          <div class="text-[10px] text-emerald-200/80">加權平均年利率</div>
+          <div class="text-sm sm:text-base font-extrabold text-amber-300 mt-0.5">${res.weightedApr.toFixed(2)}%</div>
+        </div>
+      `;
+
+      if (!res.allocations.length) {
+        breakdownEl.innerHTML = `<div class="text-emerald-200/80 text-xs py-1">請輸入大於 0 的金額（萬元）以試算最佳擺放順序。</div>`;
+        return;
+      }
+
+      breakdownEl.innerHTML = res.allocations.map((a, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white/10 rounded-lg px-2.5 py-1.5 border border-white/10">
+          <div class="min-w-0 flex items-center gap-1.5">
+            <span class="shrink-0 w-4 h-4 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
+            <span class="font-bold text-white truncate">${escapeHtml(a.bank)}</span>
+            <span class="text-[11px] text-emerald-200/90 truncate hidden sm:inline">${escapeHtml(a.account_name)}</span>
+            ${a.status_2027 === "pending_check" ? '<span class="shrink-0 text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-200 border border-amber-300/30">待確認續期</span>' : ""}
+          </div>
+          <div class="shrink-0 flex items-center gap-2 text-right">
+            <span class="font-bold text-amber-300">${a.put_wan}萬</span>
+            <span class="text-[11px] text-emerald-200">@ ${a.rate}%</span>
+            <span class="text-[11px] font-semibold text-white">約 $${a.annual_interest.toLocaleString()}/年</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSavingsRanking() {
+      const container = document.getElementById("savingsRankingList");
+      if (!container) return;
+      const items = getFilteredSavingsList();
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">
+            沒有符合條件的活存帳戶，試試切換篩選條件或清除關鍵字。
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => {
+        const rank = idx + 1;
+        const rankCls = rank === 1
+          ? "bg-amber-400 text-slate-950"
+          : rank === 2
+            ? "bg-slate-300 text-slate-900"
+            : rank === 3
+              ? "bg-amber-700/20 text-amber-900 border border-amber-400/50"
+              : "bg-slate-100 text-slate-600";
+
+        const statusBadge = item.status_2027 === "active_2027"
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(item.status_label)}</span>`
+          : item.status_2027 === "long_term"
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-50 text-teal-700 border border-teal-200">${escapeHtml(item.status_label)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${escapeHtml(item.status_label)}</span>`;
+
+        const taskBadge = item.no_task
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">免任務無腦存</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">需完成任務</span>`;
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 space-y-2 hover:border-teal-300 transition">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="shrink-0 w-7 h-7 rounded-xl ${rankCls} font-extrabold text-xs flex items-center justify-center mt-0.5">
+                  #${rank}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(item.bank)}</h3>
+                    <span class="text-xs font-semibold text-slate-600">${escapeHtml(item.account_name)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    ${taskBadge}
+                    ${statusBadge}
+                  </div>
+                </div>
+              </div>
+              <div class="shrink-0 text-right">
+                <div class="text-lg sm:text-xl font-black text-emerald-600 leading-none">${Number(item.rate_num).toFixed(item.rate_num % 1 === 0 ? 1 : (String(item.rate_num).split(".")[1].length))}%</div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-1">額度 ${escapeHtml(item.cap_text)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+              <div><span class="font-semibold text-slate-500">利率方案：</span><span class="font-semibold text-slate-800">${escapeHtml(item.rate_text)}</span></div>
+              <div><span class="font-semibold text-slate-500">免費跨轉提：</span><span class="font-semibold text-slate-800">${escapeHtml(item.free_tx_text)}</span></div>
+              <div class="sm:col-span-2"><span class="font-semibold text-slate-500">條件任務：</span><span class="text-slate-700">${escapeHtml(item.task_summary)}</span></div>
+              ${item.notes ? `<div class="sm:col-span-2 text-[11px] text-teal-800 bg-teal-50/70 rounded-lg px-2 py-1 border border-teal-100">💡 ${escapeHtml(item.notes)}</div>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    const savingsSearchInput = document.getElementById("savingsSearchInput");
+    const savingsSortSelect = document.getElementById("savingsSortSelect");
+    const savingsAmountInput = document.getElementById("savingsAmountInput");
+    const savingsAllocNoTaskOnly = document.getElementById("savingsAllocNoTaskOnly");
+
+    if (savingsSearchInput) {
+      savingsSearchInput.addEventListener("input", e => {
+        state.savingsQuery = e.target.value;
+        renderSavingsRanking();
+      });
+    }
+    if (savingsSortSelect) {
+      savingsSortSelect.addEventListener("change", e => {
+        state.savingsSort = e.target.value;
+        renderSavingsRanking();
+      });
+    }
+    if (savingsAmountInput) {
+      savingsAmountInput.addEventListener("input", e => {
+        state.savingsAmountWan = Math.max(0, Number(e.target.value) || 0);
+        document.querySelectorAll(".savings-wan-btn").forEach(btn => {
+          const active = Number(btn.dataset.wan) === state.savingsAmountWan;
+          btn.className = active
+            ? "savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500 text-slate-950 transition"
+            : "savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white transition";
+        });
+        renderSavingsAllocator();
+      });
+    }
+    document.querySelectorAll(".savings-wan-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const wan = Number(btn.dataset.wan) || 100;
+        state.savingsAmountWan = wan;
+        if (savingsAmountInput) savingsAmountInput.value = String(wan);
+        document.querySelectorAll(".savings-wan-btn").forEach(b => {
+          const active = Number(b.dataset.wan) === wan;
+          b.className = active
+            ? "savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500 text-slate-950 transition"
+            : "savings-wan-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white transition";
+        });
+        renderSavingsAllocator();
+      });
+    });
+    if (savingsAllocNoTaskOnly) {
+      savingsAllocNoTaskOnly.addEventListener("change", e => {
+        state.savingsAllocNoTaskOnly = !!e.target.checked;
+        renderSavingsAllocator();
+      });
+    }
+    document.querySelectorAll(".sav-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.savingsFilter = btn.dataset.savFilter;
+        document.querySelectorAll(".sav-filter-btn").forEach(b => {
+          b.className = b.dataset.savFilter === state.savingsFilter
+            ? "sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white"
+            : "sav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        renderSavingsRanking();
+      });
+    });
+
     renderAccountTips();
+    renderSavingsAllocator();
+    renderSavingsRanking();
   </script>
 </body>
 </html>
